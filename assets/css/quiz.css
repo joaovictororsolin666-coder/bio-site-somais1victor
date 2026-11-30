@@ -577,11 +577,11 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 
 /* Tela inicial: hierarquia mais leve no celular (título menor, selo discreto, texto respirando) */
 .qz-is-intro .qz-title--lg {
-  max-width: 14ch;
+  max-width: 18ch;
   margin: 0 auto;
-  font-size: clamp(31px, 8.8vw, 40px);
+  font-size: clamp(27px, 7.4vw, 36px);
   font-weight: 750;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -.022em;
 }
 .qz-is-intro .qz-intro-sub { max-width: 34ch; margin: 12px auto 0; color: var(--muted); font-size: 15.5px; line-height: 1.45; text-wrap: pretty; }

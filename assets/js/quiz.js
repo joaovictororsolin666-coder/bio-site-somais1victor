@@ -777,7 +777,9 @@
       // 2) Por que combina: experiência + objeção + idade + base
       var fit = [];
       var ex = optId("experiencia");
-      if (ex && s.fit && s.fit[ex]) fit.push(s.fit[ex]);
+      var vd = optId("video");
+      if (vd && s.videoFit && s.videoFit[vd]) fit.push(s.videoFit[vd]);
+      else if (ex && s.fit && s.fit[ex]) fit.push(s.fit[ex]);
       var ob = optId("objecao");
       if (ob && s.objection && s.objection[ob]) fit.push(s.objection[ob]);
       if (optId("idade") === "30+" && s.over30) fit.push(s.over30);
@@ -786,7 +788,7 @@
       var mq = Q.filter(function (x) { return x.key === "meta"; })[0], mi = state.answers.meta;
       var goal = mq && mi != null && mq.options[mi] ? mq.options[mi].goal : null;
       var title = goal
-        ? s.title.replace("{meta}", goal).replace("{fim}", (s.titleEnd || {})[ex] || s.titleEnd.zero)
+        ? s.title.replace("{meta}", goal).replace("{video}", (s.titleVideo || {})[vd] || "").replace("{fim}", (s.titleEnd || {})[ex] || s.titleEnd.zero)
         : s.titleFallback.replace("{nicho}", answerOf("nicho") || "");
       var nq = Q.filter(function (x) { return x.key === "nicho"; })[0];
       return '<section class="qz-screen qz-center qz-result' + (s.compact ? " qz-result--compact" : "") + '">' +

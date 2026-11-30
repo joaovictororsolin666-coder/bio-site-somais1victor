@@ -5,7 +5,7 @@
 window.QUIZ_DATA = {
 
   intro: {
-    title: 'Fature <span class="hl">R$300 ou mais por dia</span> sem precisar aparecer!',
+    title: 'Transforme <span class="hl">vídeos curtos em R$300 ou mais por dia</span>, sem aparecer!',
     tag: 'Mesmo que você seja totalmente iniciante',
     image: { src: 'assets/img/quiz/capa-v2.webp', w: 800, h: 450, alt: 'Victor Gomes com notificações de vendas aprovadas' },
     sub: 'Os mesmos vídeos que você assiste o dia inteiro estão <strong>vendendo produtos digitais</strong> em perfis que não mostram o rosto de ninguém.',
@@ -91,13 +91,17 @@ window.QUIZ_DATA = {
     },
     // Fase 4: solução
     {
-      // Apresenta o mecanismo depois da dor e do desejo
-      key: 'metodo',
-      title: 'Você sabia que dá para vender produtos digitais usando vídeos simples, sem precisar aparecer?',
+      // Apresenta o mecanismo depois da dor e do desejo: o tipo de vídeo é o "veículo" das vendas
+      // (liga o conteúdo que a pessoa viu — IA, cortes, frases, dark — com o método). Entra no diagnóstico.
+      key: 'video',
+      title: 'Que tipo de vídeo você quer usar para vender?',
+      subtitle: 'Todos funcionam sem você precisar aparecer 👇',
       options: [
-        { emoji: '🤯', label: 'Não sabia, quero entender', id: 'nao-sabia' },
-        { emoji: '👀', label: 'Já ouvi falar, mas não sei como funciona', id: 'ouviu' },
-        { emoji: '😓', label: 'Sei, mas nunca consegui fazer funcionar', id: 'tentou' }
+        { emoji: '🤖', label: 'Vídeos com IA', short: 'Vídeos com IA', id: 'ia' },
+        { emoji: '✂️', label: 'Cortes de vídeos', short: 'Cortes', id: 'cortes' },
+        { emoji: '💬', label: 'Vídeos com frases', short: 'Vídeos com frases', id: 'frases' },
+        { emoji: '🕶️', label: 'Perfil dark (sem mostrar o rosto)', short: 'Perfil dark', id: 'dark' },
+        { emoji: '🤔', label: 'Ainda não sei', short: 'Ainda escolhendo', id: 'nao-sei' }
       ]
     },
     {
@@ -116,7 +120,7 @@ window.QUIZ_DATA = {
         badge: '💡 A verdade é que…',
         // Título usado só se a resposta não tiver "virada"
         title: 'Para começar, você <span class="hl">não precisa</span> do que a maioria pensa.',
-        text: 'No Método Primeira Venda você aprende a vender produtos digitais usando <strong>perfis dark e cortes de vídeos</strong>, mesmo começando do zero.',
+        text: 'No Método Primeira Venda você aprende a vender produtos digitais usando <strong>vídeos simples (com IA, cortes, frases ou perfil dark)</strong>, mesmo começando do zero.',
         points: [
           '❌ Não precisa ter muitos seguidores',
           '❌ Não precisa aparecer nos vídeos',
@@ -175,7 +179,9 @@ window.QUIZ_DATA = {
     // Tela de resultado em formato de diagnóstico: respostas → bloqueio → por que combina → prova → botão
     badge: 'Diagnóstico pronto!',
     // Título pela meta escolhida ({meta}) + final pela experiência (id da opção)
-    title: 'Sua meta de <span class="hl">{meta}</span> é possível, {fim}',
+    title: 'Sua meta de <span class="hl">{meta}</span>{video} é possível, {fim}',
+    // Complemento do título pelo tipo de vídeo (vazio em "Ainda não sei")
+    titleVideo: { ia: ' com vídeos de IA', cortes: ' com cortes', frases: ' com vídeos de frases', dark: ' com um perfil dark' },
     titleEnd: {
       zero: 'mas só com o caminho certo',
       tentou: 'mas não do jeito que você vem tentando',
@@ -187,6 +193,7 @@ window.QUIZ_DATA = {
     diagTitle: 'Seu diagnóstico',
     diagRows: [
       { key: 'experiencia', label: 'Ponto de partida' },
+      { key: 'video', label: 'Tipo de vídeo' },
       { key: 'tempo', label: 'Tempo por dia' },
       { key: 'meta', label: 'Meta' }
     ],
@@ -198,6 +205,13 @@ window.QUIZ_DATA = {
       vende: '<strong>Estrutura</strong> para vender todos os dias'
     },
     cta: 'QUERO APRENDER ESSE MÉTODO',
+    // Item pelo tipo de vídeo (entra no lugar do item da experiência; "Ainda não sei" usa o da experiência)
+    videoFit: {
+      ia: 'Seus <strong>vídeos com IA</strong> vão vender, não só monetizar visualização',
+      cortes: 'Seus <strong>cortes</strong> vão vender, não só gerar visualização',
+      frases: 'Seus <strong>vídeos com frases</strong> vão vender todos os dias',
+      dark: 'Seu <strong>perfil dark</strong> vira vitrine pra vender, sem mostrar o rosto'
+    },
     // Item pela resposta da pergunta "objecao" (id da opção)
     objection: {
       comeco: '<strong>Passo a passo</strong>, aula por aula',
@@ -239,7 +253,7 @@ window.QUIZ_DATA = {
   offer: {
     banner: { src: 'assets/img/mpv-painel-800.webp', w: 800, h: 336, alt: 'Victor Gomes ao lado de um painel de criador com visualizações e monetização em dólar crescendo' },
     eyebrow: 'MPV · Método Primeira Venda',
-    title: 'Aprenda a faturar <span class="hl">R$300 ou mais por dia</span> vendendo produtos digitais sem precisar aparecer!',
+    title: 'Aprenda a transformar <span class="hl">vídeos curtos em R$300 ou mais por dia</span> vendendo produtos digitais, sem aparecer!',
     subtitle: 'Mesmo que você esteja começando do absoluto zero.',
     // Resumo das respostas logo abaixo do título (continua a conversa do quiz)
     plan: {

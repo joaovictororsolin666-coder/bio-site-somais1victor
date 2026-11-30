@@ -27,7 +27,7 @@
   /* ───────────── Etapas do quiz (mesma ordem do quiz.js) ───────────── */
 
   var Q = D.questions || [];
-  var QSHORT = { metodo: "Conhece o método", idade: "Idade", experiencia: "Experiência", crenca: "Crença", rosto: "Sem aparecer", tempo: "Tempo/dia", situacao: "Situação", meta: "Meta", mudanca: "O que mudaria", objecao: "Objeção", disposicao: "Disposição" };
+  var QSHORT = { video: "Tipo de vídeo", metodo: "Conhece o método", idade: "Idade", experiencia: "Experiência", crenca: "Crença", rosto: "Sem aparecer", tempo: "Tempo/dia", situacao: "Situação", meta: "Meta", mudanca: "O que mudaria", objecao: "Objeção", disposicao: "Disposição" };
   var TAIL = ["about", "loading", "result", "gift", "bonus", "offer"];
 
   // Etapas por NOME (independente da versão do quiz). Versão 4 = fluxo atual, montado igual ao quiz.js.
