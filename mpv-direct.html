@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Abrindo…</title>
+  <style>html,body{margin:0;height:100%;background:#0b0b0c;color:#9a9aa0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center}</style>
+</head>
+<body>
+  <p>Abrindo…</p>
+  <script>
+    // Botão final da automação do MPV (VicChat).
+    // Black Friday: até 30/11/2026 23:59:59 (Brasília) vai para o checkout da Cakto com 30% OFF;
+    // depois disso volta sozinho para o quiz do MPV (checkout NeonPay). As UTMs seguem junto.
+    (function () {
+      var FIM_BLACK = Date.UTC(2026, 11, 1, 2, 59, 59); // 30/11 23:59:59 em Brasília (UTC-3)
+      var q = location.search || "";
+      var destino = Date.now() <= FIM_BLACK
+        ? "https://pay.cakto.com.br/p3xa4j8" + q
+        : "/quiz" + q;
+      location.replace(destino);
+    })();
+  </script>
+  <noscript><a href="/quiz">Continuar</a></noscript>
+</body>
+</html>
