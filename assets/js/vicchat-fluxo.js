@@ -75,6 +75,10 @@
   }
 
   function corpo(no, dm, palavras) {
+    if (no.tipo === "gatilho" && no.origem === "stories") return '<div class="fe-gatcard">' + icone("mensagem") + '<p>O usuário responde ' + (no.posts && no.posts.length ? "um storie <b>específico</b>" : "<b>qualquer</b> storie") + " e a mensagem inclui</p></div>" +
+      '<div class="fe-kws">' + (no.palavras || []).slice(0, 6).map(function (p) { return '<span class="vc-kw">' + esc(p) + "</span>"; }).join(" ") + "</div>" +
+      (no.palavras && no.palavras.length ? "" : '<p class="fe-mini vc-erro">Escolha a palavra-chave do storie.</p>') +
+      (no.posts && no.posts.length ? '<div class="fe-posts">' + no.posts.slice(0, 5).map(function (x) { return x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : "<span>▶</span>"; }).join("") + "</div>" : "");
     if (no.tipo === "gatilho") return '<div class="fe-gatcard">' + icone("mensagem") + '<p>O usuário comenta em ' + (no.posts && no.posts.length ? "um post ou reel <b>específico</b>" : "<b>qualquer</b> post ou reel") + " e o comentário inclui</p></div>" +
       '<div class="fe-kws">' + (no.palavras && no.palavras.length ? no.palavras : palavras || []).slice(0, 6).map(function (p) { return '<span class="vc-kw">' + esc(p) + "</span>"; }).join(" ") + "</div>" +
       (no.posts && no.posts.length ? '<p class="fe-mini">' + no.posts.length + (no.posts.length > 1 ? " posts escolhidos" : " post escolhido") + "</p>" : "") +
@@ -242,10 +246,17 @@
       return;
     }
     var t = TIPOS[no.tipo], h = '<span class="fe-tipo fe-tipo--' + t.cor + '">' + t.nome + "</span><h3>" + esc(t.titulo) + "</h3>";
-    if (no.tipo === "gatilho") {
+    if (no.tipo === "gatilho" && no.origem === "stories") {
+      h += '<div class="fe-passo"><span class="fe-passo__n">1</span><b>Quando alguém responde</b></div>' +
+        '<div class="fe-campo"><span class="vc-sr">Origem</span>' + selOrigem(no) +
+          (no.posts && no.posts.length ? '<div class="fe-posts">' + no.posts.map(function (x) { return x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" title="' + esc(x.legenda || "") + '" referrerpolicy="no-referrer">' : "<span>▶</span>"; }).join("") + "</div>" : "") +
+          (no.posts && no.posts.length ? '<button type="button" class="vc-btn vc-btn--ghost" data-acao="escolher-stories">Trocar stories escolhidos</button>' : "") +
+          "</div>" +
+        '<div class="fe-passo"><span class="fe-passo__n">2</span><b>E a mensagem</b></div>' +
+        campo("Contém uma destas palavras-chave", '<textarea class="vc-input" rows="3" data-k="palavras" data-lista="1" placeholder="black">' + esc((no.palavras || []).join("\n")) + "</textarea>", "Obrigatório. Uma por linha (ex.: black). A pessoa manda a palavra respondendo o storie e o fluxo começa no Direct na hora, sem resposta pública.");
+    } else if (no.tipo === "gatilho") {
       h += '<div class="fe-passo"><span class="fe-passo__n">1</span><b>Quando alguém comenta em</b></div>' +
-        '<div class="fe-campo"><span class="vc-sr">Posts e reels</span>' +
-          '<select class="vc-input" data-acao-sel="posts"><option value="todos"' + (no.posts && no.posts.length ? "" : " selected") + '>Todos os vídeos e posts</option><option value="escolher"' + (no.posts && no.posts.length ? " selected" : "") + ">Só os vídeos que eu escolher (1 ou mais)</option></select>" +
+        '<div class="fe-campo"><span class="vc-sr">Posts e reels</span>' + selOrigem(no) +
           (no.posts && no.posts.length ? '<div class="fe-posts">' + no.posts.map(function (x) { return x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" title="' + esc(x.legenda || "") + '" referrerpolicy="no-referrer">' : "<span>▶</span>"; }).join("") + "</div>" : "") +
           (no.posts && no.posts.length ? '<button type="button" class="vc-btn vc-btn--ghost" data-acao="escolher-posts">Trocar posts escolhidos</button>' : "") +
           "</div>" +
@@ -284,27 +295,42 @@
     box.innerHTML = h;
   }
 
-  // Janela com os últimos posts e reels para marcar quais disparam o Direct
-  function escolherPosts(g) {
+  // Origem do gatilho: comentários (todos os posts ou escolhidos) ou respostas aos stories (todos ou escolhidos)
+  function selOrigem(no) {
+    var st = no.origem === "stories", esc1 = no.posts && no.posts.length;
+    var op = function (v, t, on) { return '<option value="' + v + '"' + (on ? " selected" : "") + ">" + t + "</option>"; };
+    return '<select class="vc-input" data-acao-sel="posts"><optgroup label="Comentários">' +
+      op("todos", "Todos os vídeos e posts", !st && !esc1) + op("escolher", "Só os vídeos que eu escolher (1 ou mais)", !st && esc1) +
+      '</optgroup><optgroup label="Stories">' +
+      op("stories", "Resposta a qualquer storie", st && !esc1) + op("stories-escolher", "Resposta aos stories que eu escolher", st && esc1) +
+      "</optgroup></select>";
+  }
+
+  // Janela com os últimos posts e reels (ou os stories no ar) para marcar quais disparam o Direct
+  function escolherPosts(g, stories) {
     var marcados = {}; (g.posts || []).forEach(function (x) { marcados[x.id] = x; });
     var caixa = document.createElement("div");
     caixa.className = "vc-modal";
-    caixa.innerHTML = '<div class="vc-modal__caixa" role="dialog" aria-modal="true" aria-label="Escolher posts"><h3>Escolha os posts e reels</h3><div class="vc-grade"><div class="vc-esqueleto"></div><div class="vc-esqueleto"></div><div class="vc-esqueleto"></div></div>' +
-      '<div class="vc-modal__rodape"><span class="vc-muted" data-n></span><span><button type="button" class="vc-btn vc-btn--ghost" data-x>Cancelar</button> <button type="button" class="vc-btn vc-btn--primary" data-ok>Usar estes posts</button></span></div></div>';
+    caixa.innerHTML = '<div class="vc-modal__caixa" role="dialog" aria-modal="true" aria-label="Escolher ' + (stories ? "stories" : "posts") + '"><h3>' + (stories ? "Escolha os stories (só aparecem os que estão no ar)" : "Escolha os posts e reels") + '</h3><div class="vc-grade"><div class="vc-esqueleto"></div><div class="vc-esqueleto"></div><div class="vc-esqueleto"></div></div>' +
+      '<div class="vc-modal__rodape"><span class="vc-muted" data-n></span><span><button type="button" class="vc-btn vc-btn--ghost" data-x>Cancelar</button> <button type="button" class="vc-btn vc-btn--primary" data-ok>Usar ' + (stories ? "estes stories" : "estes posts") + "</button></span></div></div>";
     document.body.appendChild(caixa);
     var lista = [], grade = $(".vc-grade", caixa), conta = function () { $("[data-n]", caixa).textContent = Object.keys(marcados).length + " escolhidos"; };
     var fechar2 = function () { caixa.remove(); painel(); };
     conta();
-    VC.request({ action: "vicchat_posts", senha: VC.state.senha }).then(function (r) {
-      if (!r || !r.ok) { grade.innerHTML = '<p class="vc-erro">Não deu para carregar os posts' + (r && /obrigat|desconhec/i.test(r.error || "") ? ": falta publicar a versão nova do Apps Script." : ".") + "</p>"; return; }
+    VC.request({ action: stories ? "vicchat_stories" : "vicchat_posts", senha: VC.state.senha }).then(function (r) {
+      if (!r || !r.ok) { grade.innerHTML = '<p class="vc-erro">Não deu para carregar ' + (stories ? "os stories" : "os posts") + (r && /obrigat|desconhec/i.test(r.error || "") ? ": falta publicar a versão nova do Apps Script." : ".") + "</p>"; return; }
       lista = r.posts || [];
       grade.innerHTML = lista.map(function (x) {
         var d = new Date(x.data);
+        if (stories) return '<button type="button" class="vc-post' + (marcados[x.id] ? " is-on" : "") + '" data-id="' + esc(x.id) + '">' +
+          (x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="vc-post__sem"></span>') +
+          "<b>Storie · " + d.getDate() + "/" + (d.getMonth() + 1) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + "</b>" +
+          "<small>" + (x.tipo === "VIDEO" ? "Vídeo" : "Foto") + "</small></button>";
         return '<button type="button" class="vc-post' + (marcados[x.id] ? " is-on" : "") + '" data-id="' + esc(x.id) + '">' +
           (x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="vc-post__sem"></span>') +
           "<b>" + (x.tipo === "VIDEO" ? "Reel" : x.tipo === "CAROUSEL_ALBUM" ? "Carrossel" : "Post") + " · " + d.getDate() + "/" + (d.getMonth() + 1) + "</b>" +
           "<small>" + esc(x.legenda || "Sem legenda") + " · " + nf.format(x.comentarios) + " coment.</small></button>";
-      }).join("") || '<p class="vc-muted">Nenhum post encontrado.</p>';
+      }).join("") || '<p class="vc-muted">' + (stories ? "Nenhum storie no ar agora." : "Nenhum post encontrado.") + "</p>";
     }, function () { grade.innerHTML = '<p class="vc-erro">Sem conexão.</p>'; });
     caixa.addEventListener("click", function (e) {
       var b = e.target.closest(".vc-post");
@@ -490,8 +516,11 @@
       if (e.target.matches("select[data-k]")) editarCampo(e.target);
       if (e.target.matches('[data-acao-sel="posts"]')) {
         var g = acharNo(ed.sel);
-        if (e.target.value === "todos") { g.posts = []; mudou(); painel(); redesenhar(); }
-        else escolherPosts(g);
+        var v = e.target.value, eraSt = g.origem === "stories", st = /^stories/.test(v);
+        if (st !== eraSt) g.posts = []; // trocou entre comentários e stories: a escolha anterior não vale
+        if (st) g.origem = "stories"; else delete g.origem;
+        if (v === "todos" || v === "stories") { g.posts = []; mudou(); painel(); redesenhar(); }
+        else { if (st !== eraSt) { mudou(); redesenhar(); } escolherPosts(g, st); }
       }
     });
     $("#fe-props").addEventListener("click", function (e) {
@@ -500,6 +529,7 @@
       var no = acharNo(ed.sel), acao = b.dataset.acao;
       if (acao === "palavras") { e.preventDefault(); if (!ed.sujo || confirm("Sair do editor sem salvar?")) { ed.sujo = false; fechar(); location.hash = "comentarios"; setTimeout(function () { VC.abrirTab("config"); }, 0); } return; }
       if (acao === "escolher-posts") { escolherPosts(acharNo(ed.sel)); return; }
+      if (acao === "escolher-stories") { escolherPosts(acharNo(ed.sel), true); return; }
       if (acao === "apagar-liga") { ed.f.ligas.splice(ed.liga, 1); ed.liga = -1; mudou(); setas(camada, ed.f, true); painel(); return; }
       if (!no) return;
       if (acao === "apagar") {

@@ -157,6 +157,8 @@
     return { exec: (fm[gatDe(a.fluxo).id] || {}).p || 0, env: env, ctr: comLink ? (Math.round(cliques / comLink * 1000) / 10).toString().replace(".", ",") + "%" : "—" };
   }
   function descGatilho(g) {
+    if (g.origem === "stories") return "O usuário responde " + (g.posts && g.posts.length ? "<b>" + g.posts.length + (g.posts.length > 1 ? " stories escolhidos" : " storie escolhido") + "</b>" : "<b>qualquer storie</b>") +
+      " com " + (g.palavras || []).slice(0, 8).map(function (k) { return '<span class="mc-chip">' + esc(k) + "</span>"; }).join("");
     var kws = (g.palavras && g.palavras.length ? g.palavras : (state.dados.config || {}).palavras || []).slice(0, 8);
     return "O usuário comenta em " + (g.posts && g.posts.length ? "<b>" + g.posts.length + (g.posts.length > 1 ? " posts escolhidos" : " post escolhido") + "</b>" : "<b>qualquer post ou reel</b>") +
       " e o comentário inclui " + kws.map(function (k) { return '<span class="mc-chip">' + esc(k) + "</span>"; }).join("");
