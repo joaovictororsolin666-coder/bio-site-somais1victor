@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Abrindo…</title>
+  <style>html,body{margin:0;height:100%;background:#0b0b0c;color:#9a9aa0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center}</style>
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+  <p>Abrindo o link…</p>
+  <script>
+    // Ponte dos botões de link do Direct (vicChat): anota quem clicou (para o remarketing) e segue para o destino na hora.
+    // Só redireciona para destinos conhecidos, para a página não virar um redirecionamento aberto.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var to = q.get("to") || "";
+      var ok = /^https:\/\/(pay\.cakto\.com\.br|pay\.kiwify\.com\.br|checkout\.neonpay\.com\.br|www\.ovictorgomes\.com\.br)\//.test(to);
+      var u = q.get("u") || "", n = q.get("n") || "";
+      try {
+        var api = window.SITE_CONFIG && SITE_CONFIG.form && SITE_CONFIG.form.endpoint;
+        if (api && /^[0-9]{5,30}$/.test(u) && /^[A-Za-z0-9_-]{1,20}$/.test(n)) {
+          navigator.sendBeacon(api, new URLSearchParams({ action: "vicchat_clique", u: u, n: n }));
+        }
+      } catch (e) { /* o clique não é anotado, mas a pessoa segue normalmente */ }
+      location.replace(ok ? to : "https://www.ovictorgomes.com.br/");
+    })();
+  </script>
+</body>
+</html>

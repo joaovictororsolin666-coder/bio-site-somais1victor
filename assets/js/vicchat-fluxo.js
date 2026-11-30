@@ -282,7 +282,10 @@
             '<button type="button" class="vc-icone" data-acao="tirar-link" data-i="' + i + '" aria-label="Remover botão">×</button></div>' +
             '<input class="vc-input" type="url" placeholder="https://..." data-link="' + i + '" data-c="url" value="' + esc(l.url) + '"></div>';
         }).join("") + (no.links.length < 3 ? '<button type="button" class="vc-btn vc-btn--ghost" data-acao="add-link">+ Adicionar botão de link</button>' : "") +
-          '<small>Texto do botão: até 20 letras. Os cliques nos links do quiz aparecem no bloco.</small></div>';
+          '<small>Texto do botão: até 20 letras. Os cliques nos links do quiz aparecem no bloco.</small></div>' +
+          '<div class="fe-passo"><b>Remarketing para quem clicou no link</b></div>' +
+          campo("Mensagem (opcional)", '<textarea class="vc-input" rows="4" maxlength="900" data-k="rmk.texto" placeholder="Ex.: {nome}, o acesso chega no seu e-mail…">' + esc((no.rmk && no.rmk.texto) || "") + "</textarea>", "Só vai para quem tocou no botão de link, uma vez. Em branco: não manda nada.") +
+          campo("Minutos depois do clique", '<input class="vc-input" type="number" min="1" max="720" data-k="rmk.min" value="' + ((no.rmk && no.rmk.min) || 10) + '">');
       } else if (no.botao === "respostas") {
         h += '<div class="fe-campo"><span>Botões (até 3). Cada um ganha uma saída própria.</span>' +
           resp.map(function (r, i) { return '<div class="fe-linha"><input class="vc-input" maxlength="20" data-resp="' + i + '" value="' + esc(r) + '"><button type="button" class="vc-icone" data-acao="tirar-resp" data-i="' + i + '" aria-label="Remover botão">×</button></div>'; }).join("") +
@@ -352,7 +355,9 @@
     else {
       var k = el.dataset.k, v = el.dataset.lista ? el.value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) : el.value;
       if (k === "seg") v = Math.max(0, Math.min(60, parseInt(v, 10) || 0));
-      if (k.indexOf("link.") === 0) { no.link = no.link || {}; no.link[k.slice(5)] = v; } else no[k] = v;
+      if (k === "rmk.min") v = Math.max(1, Math.min(720, parseInt(v, 10) || 10));
+      if (k.indexOf("rmk.") === 0) { no.rmk = no.rmk || { min: 10 }; no.rmk[k.slice(4)] = v; }
+      else if (k.indexOf("link.") === 0) { no.link = no.link || {}; no.link[k.slice(5)] = v; } else no[k] = v;
       if (k === "botao") {
         if (v === "respostas" && !(no.respostas || []).length) no.respostas = ["Quero"];
         if (v === "link" && !linksDe(no).length) no.links = [{ titulo: "Abrir", url: (dm().link || "") }];
