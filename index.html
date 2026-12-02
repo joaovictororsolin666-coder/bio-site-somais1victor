@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Victor Gomes | Marketing Digital e Criação de Conteúdo</title>
-  <meta name="description" content="Aprenda a vender na internet com o Método Primeira Venda ou aplique para a Mentoria de Criação de Conteúdo com Victor Gomes.">
-  <meta name="theme-color" content="#080808">
+  <!-- Bio "Obsidian & Verde" (redesign de 02/12/2026). Estilos em assets/css/bio-nova.css (classes b2-) -->
+  <title>Victor Gomes | Ganhe dinheiro com vídeos curtos</title>
+  <meta name="description" content="O passo a passo para criar, postar e vender produtos digitais com vídeos curtos, sem precisar aparecer.">
+  <meta name="theme-color" content="#09090B">
   <meta name="color-scheme" content="dark">
 
   <!-- Endereço do site. Se usar domínio próprio, troque aqui, no og:url, og:image e no JSON-LD -->
@@ -28,13 +29,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+  <!-- Fonte sem travar a primeira pintura: a página aparece com a fonte do sistema e troca quando a Inter Tight chega -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap"></noscript>
+  <script>document.documentElement.classList.add("js-rolar")</script>
+  <!-- style.css segue servindo o banner de cookies, o toast e os botões pequenos -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/indicacoes.css?v=3">
+  <link rel="stylesheet" href="assets/css/bio-nova.css?v=5">
+  <link rel="preload" as="image" href="assets/img/mpv-painel-800.webp" imagesrcset="assets/img/mpv-painel-800.webp 800w, assets/img/mpv-painel-1200.webp 1200w" imagesizes="(min-width: 520px) 444px, calc(100vw - 38px)">
 
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,287 +50,108 @@
   }
   </script>
 </head>
-<body>
-  <div class="bg-glow" aria-hidden="true"></div>
+<body class="b2">
+  <div class="b2-glow" aria-hidden="true"></div>
 
-  <main class="page">
-    <!-- ─────────── Cabeçalho ─────────── -->
-    <header class="hero">
-      <div class="avatar reveal" style="--i:0">
-        <!-- Foto: 400×400. Para trocar, substitua assets/img/victor.webp e victor.jpg (fallback) -->
+  <!-- Selo de verificado (azul do Instagram), reaproveitado no perfil e na barra -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="selo" viewBox="0 0 40 40">
+      <path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/>
+      <path fill="#fff" d="m17.11 26.82-6.18-6.18 2.12-2.12 4.06 4.06 9.06-9.07 2.12 2.13z"/>
+    </symbol>
+  </svg>
+
+  <main class="b2-page">
+    <!-- ─────────── Perfil ─────────── -->
+    <header class="b2-hero" id="b2-hero">
+      <div class="b2-avatar b2-in" style="--i:0">
         <picture>
           <source srcset="assets/img/victor.webp" type="image/webp">
           <img src="assets/img/victor.jpg" alt="Foto de Victor Gomes" width="400" height="400" fetchpriority="high" decoding="async">
         </picture>
+        <span class="b2-avatar__on" aria-hidden="true"></span>
       </div>
-
-      <h1 class="hero__name reveal" style="--i:1">Victor Gomes</h1>
-      <p class="hero__sub reveal" style="--i:2">Viu no reel? O link tá aqui embaixo 👇</p>
+      <h1 class="b2-nome b2-in" style="--i:1">Victor Gomes <svg class="b2-selo" role="img" aria-label="Verificado"><use href="#selo"/></svg></h1>
+      <p class="b2-pill b2-in" style="--i:2">Viu no reel? O link tá aqui embaixo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
     </header>
 
-    <!-- ─────────── Ofertas ─────────── -->
-    <section class="offers" aria-label="Como posso te ajudar">
-
-      <!-- Card 01 — Método Primeira Venda: banner + título + texto + botão embaixo (modelo de card, de volta em 26/11).
-           A versão só-banner com o botão por cima (23/11) usava mpv-titulo-800/1200.webp e a classe .bn--mpv-banner -->
-      <article class="card card--featured reveal" style="--i:4" data-card>
-        <div class="card__media">
-          <!-- Banner: proporção 1200×504, sem a logo (painel de visualizações e monetização, 27/11).
-               O banner anterior com a logo do MPV é mpv-800.webp / mpv-1200.webp -->
-          <img src="assets/img/mpv-painel-1200.webp"
-               srcset="assets/img/mpv-painel-800.webp 800w, assets/img/mpv-painel-1200.webp 1200w"
-               sizes="(min-width: 900px) 520px, calc(100vw - 34px)"
-               alt="Victor Gomes ao lado de um painel de criador com visualizações e monetização em dólar crescendo"
-               width="1200" height="504" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="card__body">
-          <!-- Título só para leitor de tela: o nome já está no banner (tirado da tela de novo em 26/11) -->
-          <h2 class="card__title sr-only">Método Primeira Venda</h2>
-          <p class="card__desc card__desc--lead">Aprenda a <strong>ganhar dinheiro com vídeos curtos</strong> e vender produtos digitais, <strong>sem precisar aparecer</strong>.</p>
-          <div class="card__cta">
-            <!-- O link é definido em assets/js/config.js → links.metodoPrimeiraRenda -->
-            <a class="btn btn--primary" href="#" data-link="metodoPrimeiraRenda" data-track="mprClick" data-clique="mpr" data-card-action>
-              <span class="btn__label">QUERO COMEÇAR A LUCRAR</span>
-              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card EditFlow AI: só o banner (o banner inteiro é o link) + seta. Página: /editflow
-           Fora da bio desde 26/11 (o EditFlow vai só pelo Direct): para voltar, tire o atributo hidden -->
-      <a class="bn bn--editflow reveal" style="--i:5" href="editflow" data-clique="editflow" aria-label="EditFlow AI: transforme o Claude numa máquina de edição" hidden>
-        <img src="assets/img/editflow-1200.webp?v=4" srcset="assets/img/editflow-800.webp?v=4 800w, assets/img/editflow-1200.webp?v=4 1200w"
-             sizes="(min-width: 900px) 520px, calc(100vw - 34px)" alt="" width="1200" height="504" decoding="async">
-        <span class="bn__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <!-- Card 02 — Clube Dark Viral -->
-      <!-- Fora da bio desde 16/11: para voltar, tire o atributo hidden -->
-      <article class="card card--dark reveal" style="--i:5" data-card hidden>
-        <div class="card__media">
-          <!-- Banner: proporção 2:1 (1200×600). Para trocar, substitua clube-gta-800.webp e clube-gta-1200.webp -->
-          <img src="assets/img/clube-gta-1200.webp"
-               srcset="assets/img/clube-gta-800.webp 800w, assets/img/clube-gta-1200.webp 1200w"
-               sizes="(min-width: 900px) 970px, calc(100vw - 34px)"
-               alt="Clube Dark Viral: em breve, grupo de lançamento"
-               width="1200" height="600" decoding="async">
-        </div>
-
-        <div class="card__body">
-          <h2 class="card__title">Clube Dark Viral</h2>
-          <p class="card__desc">Aprenda a criar, editar e viralizar cortes de conteúdos como o GTA 6 e outros assuntos em alta, e monetizar nas redes sociais, sem precisar aparecer.</p>
-          <div class="card__cta">
-            <!-- O link é definido em assets/js/config.js → links.clubeDarkViral -->
-            <a class="btn btn--dark" href="#" data-link="clubeDarkViral" data-track="clubeClick" data-clique="clube" data-card-action>
-              <span class="btn__label">QUERO ENTRAR NO GRUPO VIP</span>
-              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 03 — Mentoria de Criação de Conteúdo -->
-      <!-- Em stand-by: para voltar, tire o atributo hidden -->
-      <article class="card card--premium reveal" style="--i:6" data-card hidden>
-        <div class="card__media">
-          <!--
-            IMAGEM DA MENTORIA (1200×525, proporção 16:7). Troque o bloco .ph abaixo por:
-            <picture>
-              <source srcset="assets/img/mentoria.avif" type="image/avif">
-              <img src="assets/img/mentoria.webp" alt="Mentoria de Criação de Conteúdo" width="1200" height="525" loading="lazy" decoding="async">
-            </picture>
-          -->
-          <div class="ph ph--premium" aria-hidden="true">
-            <span class="ph__mark">MENTORIA</span>
-            <span class="ph__label">Criação de Conteúdo</span>
-          </div>
-        </div>
-
-        <div class="card__body">
-          <span class="card__eyebrow">03 · Acompanhamento personalizado</span>
-          <h2 class="card__title">Mentoria de Criação de Conteúdo</h2>
-          <p class="card__desc">Tenha uma estratégia personalizada para melhorar seus conteúdos, aumentar seu alcance e fortalecer seu posicionamento nas redes sociais.</p>
-          <div class="card__cta">
-            <button class="btn btn--ghost" type="button" data-open-form data-card-action aria-haspopup="dialog" aria-controls="apply-dialog">
-              <span class="btn__label">QUERO APLICAR PARA A MENTORIA</span>
-              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ─────────── EditFlow AI (produto próprio): card discreto logo abaixo do MPV, acima das indicações de IA ─────────── -->
-    <section class="ef-solo reveal" style="--i:7" aria-label="EditFlow AI">
-      <a class="ia-card ia-card--editflow" href="editflow" data-clique="editflow">
-        <img src="assets/img/editflow-icone.webp?v=2" alt="" width="192" height="192" loading="lazy" decoding="async">
-        <span class="ia-card__text">
-          <strong>EditFlow AI</strong>
-          <span>Transforme o Claude numa máquina de criação de vídeos curtos.</span>
-        </span>
-      </a>
-    </section>
-
-    <!-- ─────────── Indicação de sites de IA ───────────
-         Para indicar outro site, copie o bloco <a class="ia-card"> abaixo, dentro de .ia-lista -->
-    <section class="ia reveal" style="--i:7" aria-labelledby="ia-title">
-      <h2 class="ia__title" id="ia-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><circle cx="12" cy="2.5" r="1"/><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M1.5 11.5v4M22.5 11.5v4"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><path d="M9.5 16h5"/></svg>
-        Indicação de sites de IA
-      </h2>
-      <div class="ia-lista">
-        <a class="ia-card ia-card--kooko" href="https://www.kooko.ai/?fr=somais1victor" target="_blank" rel="noopener sponsored" data-clique="kooko">
-          <img src="assets/img/kooko-ai.svg" alt="" width="192" height="192" loading="lazy" decoding="async">
-          <span class="ia-card__text">
-            <strong>Kooko AI</strong>
-            <span>Pesquisas, apresentações, imagens e vídeos com IA, tudo num só lugar.</span>
-          </span>
-        </a>
-        <a class="ia-card ia-card--vicescale" href="https://cakto.app/4VqdZMj/?affiliate=3eGZG8DD" target="_blank" rel="noopener sponsored" data-clique="vicescale">
-          <img src="assets/img/vice-scale.png" alt="" width="180" height="180" loading="lazy" decoding="async">
-          <span class="ia-card__text">
-            <strong>ViceScale</strong>
-            <span>Multiplique seus vídeos de GTA 6 e poste em todas as redes em minutos.</span>
-          </span>
-        </a>
+    <!-- ─────────── Oferta principal: Método Primeira Venda ─────────── -->
+    <article class="b2-oferta b2-in" style="--i:3" data-card>
+      <div class="b2-oferta__media">
+        <img src="assets/img/mpv-painel-1200.webp"
+             srcset="assets/img/mpv-painel-800.webp 800w, assets/img/mpv-painel-1200.webp 1200w"
+             sizes="(min-width: 520px) 444px, calc(100vw - 38px)"
+             alt="Victor Gomes ao lado de um painel de criador com visualizações e monetização em dólar crescendo"
+             width="1200" height="504" fetchpriority="high" decoding="async">
       </div>
+      <div class="b2-oferta__body">
+        <h2>Ganhe dinheiro com <em>vídeos curtos</em> sem precisar aparecer.</h2>
+        <p class="b2-oferta__desc">O passo a passo para criar, postar e vender produtos digitais com conteúdo que roda sozinho.</p>
+        <ul class="b2-checks">
+          <li>Do zero ao primeiro vídeo monetizado</li>
+          <li>Produtos digitais prontos pra vender</li>
+        </ul>
+        <!-- O link é definido em assets/js/config.js → links.metodoPrimeiraRenda -->
+        <a class="b2-cta" href="#" data-link="metodoPrimeiraRenda" data-track="mprClick" data-clique="mpr" data-card-action>
+          <span>Quero começar a lucrar</span>
+          <span class="b2-cta__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <p class="b2-prova"><b aria-hidden="true">★★★★★</b>Acesso imediato · 7 dias de garantia</p>
+      </div>
+    </article>
+
+    <!-- ─────────── Sites de IA que eu uso ─────────── -->
+    <section class="b2-ia" aria-labelledby="b2-ia-titulo">
+      <div class="b2-ia__topo b2-rolar" style="--r:0">
+        <h2 id="b2-ia-titulo">Sites de IA que eu uso</h2>
+        <span class="b2-ia__qtd">2 ferramentas</span>
+      </div>
+      <ul class="b2-lista">
+        <li class="b2-rolar" style="--r:1">
+          <a class="b2-item" href="editflow" data-clique="editflow">
+            <img src="assets/img/editflow-icone.webp?v=2" alt="" width="192" height="192" loading="lazy" decoding="async">
+            <span class="b2-item__txt">
+              <span class="b2-item__nome">EditFlow AI <span class="b2-tag">Favorito</span></span>
+              <span class="b2-item__desc">Transforme o Claude numa máquina de criação de vídeos curtos.</span>
+            </span>
+            <svg class="b2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li class="b2-rolar" style="--r:2">
+          <a class="b2-item b2-item--kooko" href="https://www.kooko.ai/?fr=somais1victor" target="_blank" rel="noopener sponsored" data-clique="kooko">
+            <img src="assets/img/kooko-ai.svg" alt="" width="192" height="192" loading="lazy" decoding="async">
+            <span class="b2-item__txt">
+              <span class="b2-item__nome">Kooko AI</span>
+              <span class="b2-item__desc">Pesquisas, apresentações, imagens e vídeos com IA, tudo num só lugar.</span>
+            </span>
+            <svg class="b2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      </ul>
     </section>
+
+    <!-- ─────────── Rodapé ─────────── -->
+    <footer class="b2-rodape b2-rolar" style="--r:1">
+      <p><strong>Victor Gomes</strong> · © 2026</p>
+      <p class="b2-rodape__aviso">Links podem conter indicação de afiliado.</p>
+      <nav aria-label="Links legais">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <button type="button" data-consent-open hidden>Cookies</button>
+      </nav>
+    </footer>
   </main>
 
-  <!-- ─────────── Rodapé ─────────── -->
-  <footer class="footer">
-    <p>© 2026 Victor Gomes.<br>Todos os direitos reservados.</p>
-    <nav class="footer__nav" aria-label="Links legais">
-      <a href="privacidade.html">Política de Privacidade</a>
-      <a href="termos.html">Termos de Uso</a>
-      <button type="button" class="footer__btn" data-consent-open hidden>Cookies</button>
-    </nav>
-  </footer>
-
-  <!-- ─────────── Formulário de aplicação (modal) ─────────── -->
-  <dialog class="sheet" id="apply-dialog" aria-labelledby="apply-title">
-    <div class="sheet__panel">
-      <span class="sheet__grip" aria-hidden="true"></span>
-      <button class="sheet__close" type="button" data-close aria-label="Fechar formulário">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-
-      <div data-view="form">
-        <p class="sheet__eyebrow">Mentoria de Criação de Conteúdo</p>
-        <h2 class="sheet__title" id="apply-title">Aplicação para a mentoria</h2>
-        <p class="sheet__intro">Responda com atenção. Vou analisar sua aplicação e, se fizer sentido, entro em contato pelo WhatsApp.</p>
-
-        <form class="form" id="apply-form" novalidate>
-          <div class="field">
-            <label class="field__label" for="f-nome">Nome completo</label>
-            <input class="input" id="f-nome" name="nome" type="text" autocomplete="name" maxlength="120" placeholder="Seu nome e sobrenome" required aria-describedby="e-nome">
-            <p class="field__error" id="e-nome" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="f-instagram">Instagram</label>
-            <input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="31" placeholder="@seuperfil" required aria-describedby="e-instagram">
-            <p class="field__error" id="e-instagram" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="f-whatsapp">WhatsApp <span class="field__hint">(com DDD)</span></label>
-            <input class="input" id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(11) 91234-5678" required aria-describedby="e-whatsapp">
-            <p class="field__error" id="e-whatsapp" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="f-objetivo">Qual seu principal objetivo?</label>
-            <select class="input" id="f-objetivo" name="objetivo" required aria-describedby="e-objetivo">
-              <option value="" selected disabled>Selecione uma opção</option>
-              <option>Crescer meu perfil e aumentar o alcance</option>
-              <option>Vender mais através do conteúdo</option>
-              <option>Construir autoridade no meu nicho</option>
-              <option>Começar a criar conteúdo do zero</option>
-              <option>Profissionalizar meu posicionamento</option>
-              <option>Outro</option>
-            </select>
-            <p class="field__error" id="e-objetivo" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="f-dificuldade">Qual sua maior dificuldade com criação de conteúdo?</label>
-            <select class="input" id="f-dificuldade" name="dificuldade" required aria-describedby="e-dificuldade">
-              <option value="" selected disabled>Selecione uma opção</option>
-              <option>Não sei o que postar</option>
-              <option>Falta de constância</option>
-              <option>Baixo alcance e engajamento</option>
-              <option>Gravar, editar ou aparecer nos vídeos</option>
-              <option>Transformar seguidores em clientes</option>
-              <option>Outra</option>
-            </select>
-            <p class="field__error" id="e-dificuldade" aria-live="polite"></p>
-          </div>
-
-          <!-- Edite as faixas conforme sua oferta -->
-          <fieldset class="field" aria-describedby="e-investimento">
-            <legend class="field__label">Qual sua faixa de investimento disponível para uma mentoria?</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="investimento" value="Até R$ 500" required><span>Até R$ 500</span></label>
-              <label class="chip"><input type="radio" name="investimento" value="R$ 500 a R$ 1.000"><span>R$ 500 a 1.000</span></label>
-              <label class="chip"><input type="radio" name="investimento" value="R$ 1.000 a R$ 2.000"><span>R$ 1.000 a 2.000</span></label>
-              <label class="chip"><input type="radio" name="investimento" value="R$ 2.000 a R$ 5.000"><span>R$ 2.000 a 5.000</span></label>
-              <label class="chip chip--wide"><input type="radio" name="investimento" value="Acima de R$ 5.000"><span>Acima de R$ 5.000</span></label>
-            </div>
-            <p class="field__error" id="e-investimento" aria-live="polite"></p>
-          </fieldset>
-
-          <div class="field">
-            <label class="field__label" for="f-projeto">Conte um pouco sobre seu projeto</label>
-            <textarea class="input" id="f-projeto" name="projeto" rows="4" maxlength="1500" placeholder="Seu nicho, há quanto tempo cria conteúdo, o que já tentou e onde quer chegar." required aria-describedby="e-projeto"></textarea>
-            <p class="field__error" id="e-projeto" aria-live="polite"></p>
-          </div>
-
-          <!-- Anti-spam (campo invisível para pessoas) -->
-          <div class="hp" aria-hidden="true">
-            <label for="f-website">Website</label>
-            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label class="consent">
-              <input type="checkbox" name="consentimento" value="sim" required aria-describedby="e-consentimento">
-              <span>Autorizo o contato de Victor Gomes pelo WhatsApp e Instagram informados e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
-            </label>
-            <p class="field__error" id="e-consentimento" aria-live="polite"></p>
-          </div>
-
-          <div class="form__status" role="alert" hidden></div>
-
-          <button class="btn btn--primary btn--submit" type="submit">
-            <span class="spinner" aria-hidden="true"></span>
-            <span class="btn__label">ENVIAR MINHA APLICAÇÃO</span>
-            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-
-          <p class="form__privacy">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            Seus dados são enviados com segurança e usados apenas para avaliar sua aplicação e entrar em contato.
-          </p>
-        </form>
-      </div>
-
-      <div class="success" data-view="success" hidden tabindex="-1">
-        <span class="success__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        </span>
-        <h2 class="sheet__title">Aplicação recebida!</h2>
-        <p class="sheet__intro">Obrigado por compartilhar seu projeto. Vou analisar suas respostas e, se houver encaixe, entro em contato pelo WhatsApp informado.</p>
-        <button class="btn btn--ghost" type="button" data-close>
-          <span class="btn__label">FECHAR</span>
-        </button>
-      </div>
+  <!-- 04 · Barra de ação: aparece embaixo só quando o botão principal do MPV já passou (rolou pra baixo dele) -->
+  <div class="b2-acao" id="b2-acao" aria-hidden="true">
+    <div class="b2-acao__in">
+      <p class="b2-acao__txt"><strong>Ganhe com vídeos curtos</strong><span>Acesso imediato · 7 dias de garantia</span></p>
+      <a class="b2-acao__btn" href="#" data-link="metodoPrimeiraRenda" data-track="mprClick" data-clique="mpr_barra" tabindex="-1">
+        Começar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
-  </dialog>
+  </div>
 
-  <!-- ─────────── Consentimento de cookies (só aparece se houver Pixel/GA configurado) ─────────── -->
   <div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferências de cookies" hidden>
     <p>Usamos cookies de medição (Google Analytics e Meta) para entender o desempenho da página. Você pode aceitar ou recusar. <a href="privacidade.html">Saiba mais</a>.</p>
     <div class="cookie__actions">
@@ -335,5 +161,29 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    // Ao rolar: cada bloco .b2-rolar aparece quando entra na tela (uma vez só)
+    (function () {
+      var els = document.querySelectorAll(".b2-rolar");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-vis"); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-vis"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: .15 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+    // Barra de ação: aparece só depois que o botão principal saiu da tela por cima (a pessoa rolou além dele)
+    (function () {
+      var bar = document.getElementById("b2-acao"), cta = document.querySelector(".b2-cta");
+      if (!bar || !cta || !("IntersectionObserver" in window)) return;
+      var link = bar.querySelector("a");
+      new IntersectionObserver(function (es) {
+        var e = es[0], on = !e.isIntersecting && e.boundingClientRect.top < 0;
+        bar.classList.toggle("is-on", on);
+        bar.setAttribute("aria-hidden", on ? "false" : "true");
+        link.tabIndex = on ? 0 : -1;
+      }).observe(cta);
+    })();
+  </script>
 </body>
 </html>
