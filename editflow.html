@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>EditFlow AI | Vídeos que prendem, viralizam e vendem</title>
-  <meta name="description" content="Plugin plug and play para o Claude: você pede o vídeo em português e recebe roteiro, cortes, legenda palavra por palavra, animações em 12 estilos e som. Sem saber editar.">
+  <title>EditFlow AI | Vídeos que viralizam sem você aparecer</title>
+  <meta name="description" content="Plugin para o Claude que cria vídeos sem rosto: você diz o assunto e recebe roteiro, animação em 12 estilos, legenda palavra por palavra e som. Sem câmera, sem editor.">
   <meta name="theme-color" content="#07060d">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://www.ovictorgomes.com.br/editflow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Victor Gomes">
-  <meta property="og:title" content="EditFlow AI: vídeos que prendem, viralizam e vendem. Sem você editar nada.">
-  <meta property="og:description" content="Vídeos que prendem, sem você saber editar. Roteiro, cortes, legenda, animação e som: você só aprova.">
+  <meta property="og:title" content="EditFlow AI: vídeos que viralizam sem você aparecer.">
+  <meta property="og:description" content="Diga o assunto e receba o vídeo animado pronto. Sem câmera, sem editor, sem mostrar o rosto.">
   <meta property="og:url" content="https://www.ovictorgomes.com.br/editflow">
-  <meta property="og:image" content="https://www.ovictorgomes.com.br/assets/img/editflow/vsl-poster.webp">
+  <meta property="og:image" content="https://www.ovictorgomes.com.br/assets/img/editflow/vsl-semrosto-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/editflow.css">
-  <link rel="preload" as="image" href="assets/img/editflow/vsl-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/editflow/vsl-semrosto-poster.webp" fetchpriority="high">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/editflow.js" defer></script>
@@ -36,63 +36,25 @@
       </span>
       <span>EditFlow <b>AI</b></span>
     </div>
-    <p class="ef-tag ef-r"><span class="ef-dot"></span> Plugin plug and play para o Claude</p>
-    <h1 class="ef-r">Vídeos que prendem, viralizam e vendem. <em>Sem você <span class="ef-nq">editar nada.</span></em></h1>
-    <p class="ef-sub ef-r">Transforme o Claude numa máquina de edição: você pede o vídeo em português e o EditFlow AI faz roteiro, cortes, legenda palavra por palavra, animação e som. <strong>Você só aprova.</strong></p>
+    <p class="ef-tag ef-r"><span class="ef-dot"></span> Vídeos sem rosto, feitos dentro do Claude</p>
+    <h1 class="ef-r">Vídeos que viralizam <em>sem você <span class="ef-nq">aparecer.</span></em></h1>
+    <p class="ef-sub ef-r">Diga o assunto. O EditFlow AI cria roteiro, animação, legenda palavra por palavra e som dentro do Claude. Sem câmera, sem editor, sem mostrar o rosto. <strong>Você só aprova.</strong></p>
 
     <div class="ef-vsl ef-r">
-      <video id="ef-vsl" src="assets/img/editflow/vsl.mp4?v=5" poster="assets/img/editflow/vsl-poster.webp?v=5" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação do EditFlow AI"></video>
+      <video id="ef-vsl" src="assets/img/editflow/vsl-semrosto.mp4?v=1" poster="assets/img/editflow/vsl-semrosto-poster.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação do EditFlow AI"></video>
       <button class="ef-som" id="ef-som" type="button">🔊 Toque para ouvir</button>
-      <span class="ef-vsl__selo">feito 100% pelo EditFlow AI</span>
-      <div class="ef-vsl__bruto" id="ef-vsl-bruto" hidden>
-        <span class="ef-vsl__mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <b>Gravação bruta</b>
-        <small>só a voz, sem editar, com pausas e erros</small>
-        <span class="ef-vsl__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      </div>
-      <audio id="ef-bruto-audio" src="assets/img/editflow/vsl-bruto.mp3?v=1" preload="none"></audio>
-    </div>
-
-    <div class="ef-tl ef-r" id="ef-tl" aria-label="Linha do tempo deste vídeo: a gravação bruta e o vídeo pronto">
-      <p class="ef-tl__rot">Pronto para postar</p>
-      <h2 class="ef-tl__tit">Assim o EditFlow entregou.</h2>
-      <div class="ef-tl__area">
-        <div class="ef-tl__nomes" aria-hidden="true">
-          <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>Vídeo</span>
-          <span><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>Fala</span>
-          <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h4M13 11h4M7 15h10"/></svg>Legenda</span>
-        </div>
-        <div class="ef-tl__janela" title="Arraste para navegar">
-          <div class="ef-tl__rolo">
-            <div class="ef-tl__faixa ef-tl__faixa--video"></div>
-            <div class="ef-tl__faixa ef-tl__faixa--fala"></div>
-            <div class="ef-tl__faixa ef-tl__faixa--leg"></div>
-          </div>
-          <span class="ef-tl__cabeca" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="ef-tl__info"><span class="ef-tl__motivo"></span><span class="ef-tl__total">1:12</span></div>
-      <div class="ef-tl__ctrl">
-        <button class="ef-tl__play" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
-        <span class="ef-tl__tempo">0:00</span>
-        <div class="ef-tl__modo" role="group" aria-label="Ver a gravação">
-          <button type="button" data-modo="bruto" aria-pressed="false">Bruto</button>
-          <button type="button" data-modo="pronto" aria-pressed="true">Pronto</button>
-        </div>
-        <button class="ef-tl__repete" type="button" aria-label="Recomeçar"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
-      </div>
-      <p class="ef-tl__dica">Toque em <b>Bruto</b> pra ver como a gravação chegou</p>
+      <span class="ef-vsl__selo">ninguém na câmera · feito 100% pelo EditFlow AI</span>
     </div>
 
     <a class="ef-btn ef-r" href="#oferta">Quero o EditFlow <span aria-hidden="true">→</span></a>
     <p class="ef-micro ef-r">R$ 47 · Pagamento único · 7 dias de garantia<br><span class="ef-micro__req">Requer computador e Claude Pro</span></p>
     <ul class="ef-chips ef-r">
-      <li>🙈 Sem aparecer</li><li>12 estilos</li><li>Corte automático</li><li>Legenda dinâmica</li><li>Você só aprova</li>
+      <li>🙈 Sem rosto</li><li>Sem gravar</li><li>12 estilos</li><li>Legenda dinâmica</li><li>Você só aprova</li>
     </ul>
 
     <section class="ef-conv ef-demo">
       <h2 class="ef-h2 ef-r">Editar virou <span class="ef-h2__roxo">conversa.</span></h2>
-      <p class="ef-demo__sub ef-r">Você escreve pro Claude como escreveria pra uma pessoa. Ele cuida da edição, e você não precisa aparecer.</p>
+      <p class="ef-demo__sub ef-r">Você escreve pro Claude como escreveria pra uma pessoa. Ele cria o vídeo inteiro, e você não precisa aparecer em nenhum momento.</p>
       <ol class="ef-conv__passos ef-r" id="ef-conv-passos">
         <li data-passo="1"><b>1</b>Solte o arquivo na conversa.</li>
         <li data-passo="2"><b>2</b>Peça o vídeo, sem aparecer.</li>
@@ -120,46 +82,60 @@
   <main>
     <!-- ─────────── 3 · Abertura ─────────── -->
     <section class="ef-sec ef-abertura ef-r">
-      <p>Você não precisa virar editor para ter vídeos que prendem.</p>
-      <p>Precisa de alguém que edite <strong>por você</strong>, no seu estilo, em minutos, toda vez que você tiver uma ideia.</p>
-      <p>O EditFlow AI coloca esse editor dentro do Claude.</p>
-    </section>
-
-    <!-- ─────────── 5 · Dor ─────────── -->
-    <section class="ef-sec">
-      <h2 class="ef-h2 ef-r">Você grava. <span>E aí trava.</span></h2>
-      <ul class="ef-dor">
-        <li class="ef-r">Passa horas no editor para entregar um vídeo de 30 segundos.</li>
-        <li class="ef-r">Posta e o vídeo morre nos primeiros 3 segundos.</li>
-        <li class="ef-r">Vê vídeos com animação e legenda dinâmica e pensa: "nunca vou conseguir fazer isso".</li>
-        <li class="ef-r">Já pensou em pagar um editor, mas R$ 100 por vídeo não fecha a conta.</li>
-        <li class="ef-r">Tem ideia de conteúdo todo dia, mas não tem tempo de editar todo dia.</li>
-      </ul>
-      <p class="ef-virada ef-r">O problema nunca foi a sua ideia. <strong>É a edição.</strong></p>
+      <p>Você não precisa mostrar o rosto para postar todo dia.</p>
+      <p>Precisa de alguém que transforme a sua ideia em vídeo animado <strong>por você</strong>, no seu estilo, em minutos.</p>
+      <p>O EditFlow AI coloca esse criador de vídeos sem rosto dentro do Claude.</p>
     </section>
 
     <!-- ─────────── Sem aparecer ─────────── -->
     <section class="ef-sec ef-anon">
       <div class="ef-anon__box ef-r">
-        <span class="ef-anon__selo">🙈 Pra quem não quer mostrar o rosto</span>
-        <h2 class="ef-h2">Você <span>não precisa aparecer.</span><br>Nem gravar, se não quiser.</h2>
+        <span class="ef-anon__selo">🙈 Feito pra quem não quer mostrar o rosto</span>
+        <h2 class="ef-h2">Três jeitos de criar <span>sem aparecer.</span></h2>
         <p class="ef-anon__sub">O vídeo do topo desta página não tem ninguém na câmera. Escolha como você quer começar:</p>
         <ul class="ef-anon__lista">
-          <li><b>✍️ Só um texto</b><span>Diga o assunto. Ele cria roteiro, animação, legenda e som, sem rosto nenhum.</span></li>
+          <li><b>✍️ Só um texto</b><span>Diga o assunto. Ele cria roteiro, animação, legenda e efeitos sonoros, sem rosto nenhum.</span></li>
+          <li><b>🔇 Sem a sua voz</b><span>Texto na tela e efeitos sonoros. Se quiser, põe a sua música por baixo.</span></li>
           <li><b>🎙️ Só a sua voz</b><span>Grave um áudio no celular. Cada frase vira uma cena animada no tempo da sua fala.</span></li>
-          <li><b>🎥 Seu vídeo, se quiser</b><span>Se um dia quiser aparecer, ele corta, legenda e anima a sua gravação também.</span></li>
         </ul>
       </div>
+    </section>
+
+    <!-- ─────────── Nichos sem rosto ─────────── -->
+    <section class="ef-sec">
+      <h2 class="ef-h2 ef-r">Ideias de canal <span>sem rosto</span></h2>
+      <p class="ef-centro ef-suave ef-r">É só copiar o pedido e trocar o assunto.</p>
+      <div class="ef-modos">
+        <article class="ef-r"><span>🧠</span><h3>Curiosidades</h3><p>"Faz um reel de 30s com 3 curiosidades sobre o oceano, estilo 3D."</p></article>
+        <article class="ef-r"><span>💰</span><h3>Finanças</h3><p>"Faz um reel de 30s sobre 3 hábitos de quem economiza, estilo gráfico subindo."</p></article>
+        <article class="ef-r"><span>🤖</span><h3>Tecnologia</h3><p>"Faz um reel de 25s sobre 3 sites de IA, estilo neon."</p></article>
+        <article class="ef-r"><span>📖</span><h3>Histórias</h3><p>"Conta em 40s a história de como surgiu o Pix, estilo quadro branco."</p></article>
+        <article class="ef-r"><span>🔥</span><h3>Motivação</h3><p>"Faz um reel de 20s com uma frase sobre disciplina, estilo texto impacto."</p></article>
+        <article class="ef-r"><span>🍳</span><h3>Receitas</h3><p>"Faz um passo a passo de 30s de bolo de caneca, estilo recorte de papel."</p></article>
+      </div>
+    </section>
+
+    <!-- ─────────── 5 · Dor ─────────── -->
+    <section class="ef-sec">
+      <h2 class="ef-h2 ef-r">Você quer postar. <span>Mas não quer aparecer.</span></h2>
+      <ul class="ef-dor">
+        <li class="ef-r">Trava só de pensar em ligar a câmera.</li>
+        <li class="ef-r">Vê canais sem rosto com animação e legenda dinâmica e não faz ideia de como fazem.</li>
+        <li class="ef-r">Tentou montar um vídeo animado e perdeu a tarde inteira no editor.</li>
+        <li class="ef-r">Já pensou em pagar um editor, mas R$ 100 por vídeo não fecha a conta.</li>
+        <li class="ef-r">Tem ideia de conteúdo todo dia, mas nenhum jeito rápido de virar vídeo.</li>
+      </ul>
+      <p class="ef-virada ef-r">O problema nunca foi o seu rosto. <strong>É a produção.</strong></p>
     </section>
 
     <!-- ─────────── Modos ─────────── -->
     <section class="ef-sec">
       <h2 class="ef-h2 ef-r">4 jeitos de criar</h2>
       <div class="ef-modos">
-        <article class="ef-r"><span>🎙️</span><h3>Editar meu vídeo</h3><p>Manda sua gravação. Ele tira silêncios, "éé" e erros, dá zoom no seu rosto a cada frase, legenda e anima as palavras-chave.</p></article>
         <article class="ef-r"><span>✨</span><h3>Do zero</h3><p>Só o assunto, sem você aparecer. Roteiro e animação completos, com efeitos sonoros ou sem som.</p></article>
         <article class="ef-r"><span>🔊</span><h3>Só voz</h3><p>Manda um áudio e cada frase vira uma cena animada, no tempo exato da sua fala.</p></article>
         <article class="ef-r"><span>💡</span><h3>Me dá ideias</h3><p>Diga seu nicho e receba 3 roteiros com gancho pronto. Escolha um e ele faz.</p></article>
+        <article class="ef-r"><span>🎥</span><h3>Editar meu vídeo</h3><p>Se um dia quiser aparecer: ele tira silêncios e erros, dá zoom no seu rosto, legenda e anima as palavras-chave.</p></article>
       </div>
     </section>
 
@@ -267,7 +243,7 @@
         <article class="ef-r"><h3>"Mas eu tenho que pagar o Claude Pro."</h3><p>Tem, e ele já vale por si: você ganha um assistente que escreve, pesquisa e agora edita os seus vídeos. Um único vídeo encomendado a um editor custa mais que um mês de Claude.</p></article>
         <article class="ef-r"><h3>"Mas eu não sei instalar nada."</h3><p>Você envia um arquivo no app e escreve "instala pra mim". O próprio Claude instala o resto. Tem guia passo a passo e aula de instalação.</p></article>
         <article class="ef-r"><h3>"Mas vai ficar com cara de IA."</h3><p>Você escolhe o estilo, a cor e a fonte, aprova o roteiro e a prévia, e pede ajustes à vontade. O resultado é do seu jeito.</p></article>
-        <article class="ef-r"><h3>"Mas eu não quero aparecer."</h3><p>Não precisa. No modo "Do zero" você só diz o assunto e recebe um vídeo animado completo, sem rosto. Se quiser, também dá para usar só a sua voz.</p></article>
+        <article class="ef-r"><h3>"Mas vídeo sem rosto funciona?"</h3><p>Tem canal sem rosto em praticamente todo nicho. O que segura a pessoa no vídeo é algo mudando na tela a cada 3 segundos: animação, legenda e corte. É isso que o EditFlow faz. O resto é constância, e constância fica fácil quando o vídeo sai em minutos.</p></article>
         <article class="ef-r"><h3>"Mas eu só tenho celular."</h3><p>Aí ainda não é para você: a edição roda no computador. Depois é só mandar o MP4 para o celular e postar.</p></article>
       </div>
     </section>
@@ -299,8 +275,8 @@
 
     <!-- ─────────── 14-15 · Fechamento ─────────── -->
     <section class="ef-sec ef-fim">
-      <h2 class="ef-r">Sua próxima ideia pode virar vídeo <em>ainda hoje.</em></h2>
-      <p class="ef-r ef-suave">Sem editar. Sem programar. Você pede, aprova e posta.</p>
+      <h2 class="ef-r">Seu primeiro vídeo sem rosto pode sair <em>ainda hoje.</em></h2>
+      <p class="ef-r ef-suave">Sem câmera. Sem editor. Sem aparecer. Você pede, aprova e posta.</p>
       <a class="ef-btn ef-btn--grande ef-r" href="#oferta">Quero o EditFlow AI por R$ 47 <span aria-hidden="true">→</span></a>
       <p class="ef-ps ef-r"><strong>P.S.:</strong> um único vídeo animado encomendado custa mais que o EditFlow AI inteiro. E você ainda tem 7 dias para testar sem risco nenhum.</p>
     </section>
