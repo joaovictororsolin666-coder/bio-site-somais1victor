@@ -315,7 +315,7 @@
       ["v", "f", "l"].forEach(function (k) {
         var el = document.createElement("div"); el.className = cls; el.style.width = w + "px"; el.style.setProperty("--w", w + "px");
         if (k === "v") {
-          if (sg.t !== "pausa") { el.style.backgroundImage = "url(assets/img/editflow/vsl-quadros.webp?v=2)"; el.style.backgroundSize = (D.n * PX) + "px auto"; el.style.backgroundPosition = (-sg.s * PX) + "px 50%"; }
+          if (sg.t !== "pausa") { el.style.backgroundImage = "url(assets/img/editflow/vsl-quadros.webp?v=3)"; el.style.backgroundSize = (D.n * PX) + "px auto"; el.style.backgroundPosition = (-sg.s * PX) + "px 50%"; }
           fv.appendChild(el); sg.ev = el;
         } else if (k === "f") {
           if (sg.t === "pausa") el.innerHTML = '<span class="ef-tl__pausa"></span>';
