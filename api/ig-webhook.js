@@ -48,6 +48,10 @@ async function handler(req, res) {
 
   const cru = await lerCorpo(req);
   if (!assinaturaValida(cru, req.headers['x-hub-signature-256'], env.META_APP_SECRET)) {
+    // Diagnóstico sem expor o segredo: a chave secreta da Meta tem 32 caracteres hexadecimais
+    const s = env.META_APP_SECRET;
+    console.log('assinatura recusada: cabeçalho ' + (req.headers['x-hub-signature-256'] ? 'presente' : 'ausente') +
+      ', META_APP_SECRET com ' + s.length + ' caracteres' + (/^[0-9a-f]{32}$/i.test(s) ? ' (formato ok)' : ' (formato estranho)'));
     res.statusCode = 401;
     return res.end('assinatura');
   }
