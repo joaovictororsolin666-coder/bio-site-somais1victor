@@ -29,7 +29,9 @@ function assinaturaValida(cru, cabecalho, segredo) {
 }
 
 async function handler(req, res) {
-  const env = process.env;
+  // Valores colados no painel da Vercel às vezes vêm com espaço ou quebra de linha no fim
+  const env = {};
+  ['META_APP_SECRET', 'IG_WEBHOOK_VERIFY', 'APPS_SCRIPT_URL', 'VICCHAT_WEBHOOK_KEY'].forEach((k) => { env[k] = String(process.env[k] || '').trim(); });
 
   if (req.method === 'GET') {
     const q = new URL(req.url, 'http://x').searchParams;
