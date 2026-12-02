@@ -285,7 +285,7 @@
   var tocar = function (m) { var q = m.play(); if (q && q.catch) q.catch(function () {}); };
   var icPausa = '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>', icPlay = '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
 
-  fetch("assets/img/editflow/vsl-trilhas.json?v=2").then(function (r) { return r.json(); }).then(function (D) {
+  fetch("assets/img/editflow/vsl-trilhas.json?v=3").then(function (r) { return r.json(); }).then(function (D) {
     var PX = parseFloat(getComputedStyle(tl).getPropertyValue("--px")) || 62;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     // trechos: tempo no bruto (rs..re) e, quando ficam, tempo no vídeo final (s..e)
@@ -315,7 +315,7 @@
       ["v", "f", "l"].forEach(function (k) {
         var el = document.createElement("div"); el.className = cls; el.style.width = w + "px"; el.style.setProperty("--w", w + "px");
         if (k === "v") {
-          if (sg.t !== "pausa") { el.style.backgroundImage = "url(assets/img/editflow/vsl-quadros.webp?v=1)"; el.style.backgroundSize = (D.n * PX) + "px auto"; el.style.backgroundPosition = (-sg.s * PX) + "px 50%"; }
+          if (sg.t !== "pausa") { el.style.backgroundImage = "url(assets/img/editflow/vsl-quadros.webp?v=2)"; el.style.backgroundSize = (D.n * PX) + "px auto"; el.style.backgroundPosition = (-sg.s * PX) + "px 50%"; }
           fv.appendChild(el); sg.ev = el;
         } else if (k === "f") {
           if (sg.t === "pausa") el.innerHTML = '<span class="ef-tl__pausa"></span>';
