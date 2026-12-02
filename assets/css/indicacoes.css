@@ -3,6 +3,8 @@
    ========================================================================== */
 
 .ia { margin-top: 36px; }
+/* EditFlow AI sozinho entre o card do MPV e as indicações de IA */
+.ef-solo { margin-top: 28px; }
 
 .ia__title {
   display: flex;
@@ -51,18 +53,17 @@
 .ia-card__text span { color: #c9c9c9; font-size: 13.5px; line-height: 1.35; }
 
 /* Kooko AI e ViceScale: mesmo card neutro (padronizados em 23/11) */
-.ia-card--kooko, .ia-card--vicescale { border-color: rgba(255, 255, 255, .2); background: linear-gradient(120deg, #1c1c1f, #0b0b0c 70%); }
+.ia-card--kooko, .ia-card--vicescale, .ia-card--editflow { border-color: rgba(255, 255, 255, .2); background: linear-gradient(120deg, #1c1c1f, #0b0b0c 70%); }
 .ia-card--kooko img { background: #fff; }
-.ia-card--editflow { border-color: rgba(139, 92, 246, .5); background: linear-gradient(120deg, #1b1433, #0b0b0c 70%); }
 
 @media (hover: hover) {
   .ia-card:hover { transform: translateY(-2px); border-color: rgba(239, 68, 68, .6); }
-  .ia-card--kooko:hover, .ia-card--vicescale:hover { border-color: rgba(255, 255, 255, .5); }
-  .ia-card--editflow:hover { border-color: rgba(167, 139, 250, .9); }
+  .ia-card--kooko:hover, .ia-card--vicescale:hover, .ia-card--editflow:hover { border-color: rgba(255, 255, 255, .5); }
 }
 
 @media (min-width: 900px) {
   .ia { max-width: 520px; margin: 48px auto 0; }
+  .ef-solo { max-width: 520px; margin: 36px auto 0; }
 }
 
 /* ───────────── Bio: banners clicáveis "Aprenda comigo" (19/11) ───────────── */
