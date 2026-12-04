@@ -89,9 +89,9 @@ window.SITE_CONFIG = {
   /* ── Rastreamento (fica desligado enquanto os IDs estiverem vazios) ── */
   tracking: {
     gaId: "",          // Google Analytics 4, ex.: "G-XXXXXXXXXX"
-    // Meta Pixel desligado em 13/11 (sem campanha rodando; sem ID, o aviso de cookies também não aparece).
-    // Para religar quando voltar a anunciar: "1708930687553103" (Pixel "Site MPR - Claude", BM victor_orsolinofc)
-    metaPixelId: "",
+    // Meta Pixel "Site MPR - Claude" (BM victor_orsolinofc). Religado em 04/12 para a campanha de remarketing.
+    // Para desligar, deixe vazio: sem ID, o aviso de cookies também não aparece.
+    metaPixelId: "1708930687553103",
 
     // true = só carrega GA/Pixel depois que o visitante aceitar os cookies (recomendado / LGPD)
     requireConsent: true,
