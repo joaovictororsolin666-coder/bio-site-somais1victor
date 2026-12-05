@@ -26,10 +26,12 @@
   <link rel="stylesheet" href="assets/css/quiz.css?v=15">
   <link rel="preload" as="image" href="assets/img/quiz/capa-v2.webp" fetchpriority="high">
 
+  <!-- versão publicada pelo /painel-quiz: a consulta começa já, enquanto o resto carrega -->
+  <script>window.QUIZ_NO_AR = window.fetch && fetch("/api/quiz-publicado").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); if (window.QUIZ_NO_AR) window.QUIZ_NO_AR.catch(function () {});</script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/quiz-data.js?v=12" defer></script>
-  <script src="assets/js/quiz.js?v=14" defer></script>
+  <script src="assets/js/quiz-no-ar.js?v=1" defer></script>
 </head>
 <body class="qz">
   <div class="bg-glow" aria-hidden="true"></div>

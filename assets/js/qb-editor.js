@@ -431,7 +431,8 @@
       if (lista.some(function (q) { return q !== quiz && q.id === s; })) s += "-" + QB.uid();
       quiz.id = s; refazer();
     } });
-    var saida = [el("h2", { textContent: "Configurações do quiz" }), rotulo("Nome", nome), rotulo("Endereço depois de publicar: /q?s=", slug)];
+    var saida = [el("h2", { textContent: "Configurações do quiz" }), rotulo("Nome", nome),
+      vaiParaOQuiz() ? el("p", { className: "ed-ajuda", textContent: "Ao publicar, esta cópia vira o ovictorgomes.com.br/quiz." }) : rotulo("Endereço depois de publicar: /q?s=", slug)];
     if (original()) {
       var C = window.SITE_CONFIG || {}, p = C.ofertaNeon || {};
       quiz.preco = quiz.preco || {}; quiz.links = quiz.links || {};
@@ -439,7 +440,7 @@
         el("p", { className: "ed-ajuda", textContent: "Em branco, a cópia usa o preço e os checkouts do site." }),
         cfg("Preço à vista", quiz.preco, "precoVista", "", p.precoVista), cfg("Preço riscado", quiz.preco, "precoDe", "", p.precoDe), cfg("Parcelamento", quiz.preco, "parcelas", "", p.parcelas),
         cfg("Checkout Brasil (link https)", quiz.links, "brasil"), cfg("Checkout fora do Brasil (link https)", quiz.links, "fora"),
-        el("p", { className: "ed-ajuda", textContent: "Esta cópia não envia números para o /painel. Anúncios e bio continuam no /quiz." })
+        el("p", { className: "ed-ajuda", textContent: vaiParaOQuiz() ? "No /quiz publicado, o painel do funil e o Pixel continuam registrando. A prévia e o botão Testar não enviam números." : "Esta cópia não envia números para o /painel. Anúncios e bio continuam no /quiz." })
       ]);
     }
     return saida.concat([cfg("Link geral do checkout", quiz, "checkout"), cfg("Checkout para quem está fora do Brasil (opcional)", quiz, "checkoutExterior"),
@@ -464,6 +465,7 @@
     $('[data-acao="anterior"]').disabled = etapa === 0;
     $('[data-acao="proxima"]').disabled = etapa === telas().length - 1;
     $("#restaurar").hidden = !original();
+    $("#voltar-original").hidden = !vaiParaOQuiz();
   }
 
   /* ───────────── Online (Apps Script) ───────────── */
@@ -489,9 +491,42 @@
 
   function falhou(e) { estado("Não foi: " + e.message); alert("Não foi: " + e.message); }
 
+  // A cópia principal do MPV publica direto no /quiz; os outros quizzes continuam em /q?s=
+  var NO_AR = "quiz-no-ar";
+  function vaiParaOQuiz() { return original() && quiz.id === "mpv"; }
+
+  // Pede a versão nova duas vezes depois do prazo da borda, para o primeiro visitante já receber a atualizada
+  function renovarNoAr() {
+    [18000, 24000].forEach(function (ms) { setTimeout(function () { fetch("/api/quiz-publicado").catch(function () {}); }, ms); });
+  }
+
+  function publicarNoQuiz(json) {
+    var errado = ["brasil", "fora"].filter(function (k) { var u = (quiz.links || {})[k]; return u && !/^https:\/\//i.test(u); })[0];
+    if (errado) return alert("O link de checkout em Configurações precisa começar com https://");
+    if (!confirm('Publicar "' + quiz.nome + '" no ovictorgomes.com.br/quiz? Todo mundo que entrar, inclusive pelos anúncios, passa a ver esta versão.')) return;
+    estado("Publicando...");
+    var nome = quiz.nome;
+    pedir({ action: "qb_save", id: quiz.id, nome: nome, quiz: json, publicar: "" })
+      .then(function () { return pedir({ action: "qb_save", id: NO_AR, nome: "Versão no ar em /quiz", quiz: json, publicar: "sim" }); })
+      .then(function () {
+        renovarNoAr();
+        estado("✓ Publicado no /quiz (aparece em cerca de 30 segundos)");
+        alert("Publicado. Em cerca de 30 segundos a versão nova aparece em " + location.origin + "/quiz");
+      }).catch(falhou);
+  }
+
+  function voltarOriginal() {
+    if (!confirm("Tirar do ar a versão do painel e voltar o /quiz para a versão original do site? Sua cópia no editor continua salva.")) return;
+    estado("Voltando para a original...");
+    pedir({ action: "qb_save", id: NO_AR, nome: "Versão no ar em /quiz", quiz: JSON.stringify({ desligado: true }), publicar: "sim" })
+      .then(function () { renovarNoAr(); estado("✓ O /quiz volta à original em cerca de 30 segundos"); })
+      .catch(falhou);
+  }
+
   function enviar(publicar) {
     var json = JSON.stringify(quiz);
     if (json.length > 400000) return alert("Quiz grande demais para salvar online. Troque imagens enviadas por links.");
+    if (publicar && vaiParaOQuiz()) return publicarNoQuiz(json);
     if (publicar && !confirm('Publicar "' + quiz.nome + '"? Quem abrir /q?s=' + quiz.id + " verá esta versão.")) return;
     estado(publicar ? "Publicando..." : "Salvando online...");
     pedir({ action: "qb_save", id: quiz.id, nome: quiz.nome, quiz: json, publicar: publicar ? "sim" : "" }).then(function () {
@@ -503,6 +538,7 @@
   function buscar() {
     estado("Buscando...");
     pedir({ action: "qb_list" }).then(function (r) {
+      r.quizzes = r.quizzes.filter(function (q) { return q.id !== NO_AR; });
       if (!r.quizzes.length) return estado("Nenhum quiz salvo online");
       var n = prompt("Qual abrir?\n" + r.quizzes.map(function (q, i) { return (i + 1) + ". " + q.nome + " (" + q.id + ")"; }).join("\n"), "1");
       var alvo = r.quizzes[+n - 1];
@@ -573,6 +609,7 @@
     testar: function () { guardar(); window.open((original() ? "/quiz-copia.html" : "/q.html") + "?previa=" + encodeURIComponent(quiz.id), "_blank"); },
     salvar: function () { enviar(false); },
     publicar: function () { enviar(true); },
+    original: voltarOriginal,
     nuvem: buscar
   };
 
