@@ -448,6 +448,41 @@
       "</div>";
   }
 
+  // Barra do caminho até começar; enche (com o número subindo junto) quando a pessoa chega nela
+  function barraHtml(b) {
+    if (!b || !b.title) return "";
+    var pct = Math.max(0, Math.min(100, +b.pct || 0));
+    return '<div class="qz-barra" data-barra><p class="qz-barra__top"><strong>' + b.title + "</strong><span>" + pct + "%</span></p>" +
+      '<div class="qz-barra__trilho" role="progressbar" aria-label="' + "Seu caminho até começar" + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+      (b.sub ? '<p class="qz-barra__sub">' + b.sub + "</p>" : "") + "</div>";
+  }
+  function bindBarra(root) {
+    var box = $("[data-barra]", root);
+    if (!box || reduceMotion || !("IntersectionObserver" in window)) return;
+    var trilho = $(".qz-barra__trilho", box), fio = $("i", trilho), num = $(".qz-barra__top span", box);
+    var alvo = +trilho.getAttribute("aria-valuenow") || 0, duracao = 2200;
+    function pintar(v) { fio.style.width = v + "%"; num.textContent = Math.round(v) + "%"; }
+    pintar(0);
+    function encher() {
+      var inicio = null;
+      box.classList.add("is-enchendo");
+      requestAnimationFrame(function passo(agora) {
+        if (inicio === null) inicio = agora;
+        var t = Math.min(1, (agora - inicio) / duracao);
+        pintar(alvo * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) return requestAnimationFrame(passo);
+        box.classList.remove("is-enchendo");
+        box.classList.add("is-cheia");
+      });
+    }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(encher, 250);
+    }, { threshold: 1, rootMargin: "0px 0px -12% 0px" });
+    io.observe(box);
+  }
+
   // Menor de 18: no lugar do botão de compra, um convite para enviar o link a um responsável
   function minorBlock(m) {
     var link = location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=responsavel";
@@ -927,6 +962,7 @@
         bonusSectionHtml(s.bonusSection) +
 
         '<div class="qz-stack" id="qz-price">' +
+        barraHtml(s.barra) +
         '<h2 class="qz-h2 qz-center">' + (blackAtiva() && s.black.stackTitle ? s.black.stackTitle : s.stackTitle) + "</h2>" +
         '<ul class="qz-stack__list">' + s.stack.map(function (it) {
           return "<li>" + (it.image ? '<img src="' + it.image + '" alt="" width="48" height="60" loading="lazy" decoding="async">' : '<span class="qz-stack__check" aria-hidden="true">✓</span>') +
@@ -1195,6 +1231,7 @@
     Journey.flush();
     bindModules(root);
     bindCountdown(root);
+    bindBarra(root);
 
     $$("[data-checkout]", root).forEach(function (a) { bindCheckout(a); });
   }

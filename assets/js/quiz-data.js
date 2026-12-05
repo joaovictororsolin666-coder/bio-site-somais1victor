@@ -333,6 +333,8 @@ window.QUIZ_DATA = {
     },
     // Preço fixo (R$ 67 sempre visível) com um brilho pulsando; a animação de queda saiu em 20/11
     priceGlow: true,
+    // Barra fina acima do resumo: mostra o caminho da própria pessoa até começar (não é contagem de vagas)
+    barra: { title: 'Você está a 1 passo de começar', pct: 91, sub: 'Quiz concluído e bônus liberados: falta só garantir o seu acesso.' },
     // Resumo da oferta logo acima do preço: títulos + valor de referência riscado ("de")
     stackTitle: '🎁 Tudo o que você recebe hoje',
     stack: [

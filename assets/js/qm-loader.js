@@ -88,7 +88,7 @@
 
     window.QUIZ_DATA = D;
     script("/assets/js/main.js", function () {
-      script("/assets/js/quiz.js?v=12", function () {
+      script("/assets/js/quiz.js?v=14", function () {
         if (!noEditor) return;
         var ed = window.parent.QB_PREVIA;
         if (ed.rolagem) setTimeout(function () { window.scrollTo(0, ed.rolagem); }, 60);

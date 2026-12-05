@@ -80,7 +80,7 @@
     proofTitle: "Título dos resultados", proofs: "Prints de resultados", tour: "Área de membros", bar: "Barra do topo", introText: "Texto de abertura", covers: "Capas dos módulos", chips: "Cartões de destaque",
     bonusSection: "Bônus em destaque", extrasTitle: "Título dos extras", extras: "Bônus extras", de: "Preço riscado", por: "Preço novo", black: "Black November", stackTitle: "Título do resumo", stack: "Resumo da oferta", inc: "Texto no lugar do preço",
     modules: "Módulos", n: "Número", topics: "Tópicos", more: "Card final", payNote: "Aviso de pagamento", trust: "Linha de segurança", objectionNotes: "Frase abaixo do preço por objeção",
-    guarantee: "Garantia", list: "Lista", footer: "Rodapé", faq: "Perguntas frequentes", q: "Pergunta", a: "Resposta", priceLabel: "Rótulo do preço", priceSuffix: "Complemento do preço", priceToday: "Antes do preço",
+    guarantee: "Garantia", list: "Lista", footer: "Rodapé", faq: "Perguntas frequentes", q: "Pergunta", a: "Resposta", barra: "Barra acima do resumo", pct: "Porcentagem da barra", priceLabel: "Rótulo do preço", priceSuffix: "Complemento do preço", priceToday: "Antes do preço",
     zero: "Começando do zero", tentou: "Já tentou", vende: "Já vende", ia: "Vídeos com IA", cortes: "Cortes", frases: "Frases", dark: "Perfil dark", comeco: "Por onde começar", medo: "Medo de investir", tempo: "Pouco tempo", minor: "Aviso para menor de idade", message: "Mensagem do WhatsApp"
   };
   var OCULTOS = { id: 1, key: 1, anim: 1, w: 1, h: 1, layout: 1, compact: 1, priceGlow: 1, travaVolta: 1, colors: 1, painel: 1, ate: 1, hideAnswer: 1, insight: 1, proof_: 1, reveal: 1 };
