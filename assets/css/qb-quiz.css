@@ -11,7 +11,7 @@
 .qq-titulo { margin: 0; font-size: 26px; line-height: 1.22; font-weight: 800; text-align: center; }
 .qq-titulo strong, .qq-texto strong { color: var(--qq-cor); }
 .qq-texto { margin: 0; font-size: 16px; line-height: 1.55; text-align: center; opacity: .85; }
-.qq-img, .qq-depo img { display: block; width: 100%; border-radius: 16px; }
+.qq-img, .qq-depo img { display: block; width: 100%; max-height: 460px; object-fit: contain; border-radius: 16px; }
 .qq-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
 .qq-video--v { max-width: 320px; margin: 0 auto; aspect-ratio: 9 / 16; }
 .qq-video iframe, .qq-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

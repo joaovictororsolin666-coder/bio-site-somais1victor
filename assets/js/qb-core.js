@@ -155,7 +155,7 @@
   // raiz: elemento .qq; opts: { inicio, aoComecar(), aoCheckout(url), urlFinal(url) }
   QB.rodar = function (raiz, quiz, opts) {
     opts = opts || {};
-    var respostas = {}, historico = [], atual = 0, timer = null, comecou = false;
+    var respostas = Object.assign({}, opts.respostas), historico = [], atual = 0, timer = null, comecou = false, parado = !!opts.parado;
     QB.aplicarTema(raiz, quiz.tema);
 
     function indice(id) { for (var i = 0; i < quiz.etapas.length; i++) if (quiz.etapas[i].id === id) return i; return -1; }
@@ -166,21 +166,22 @@
       if (i >= quiz.etapas.length) return;
       if (!voltando) historico.push(atual);
       atual = i;
+      parado = false;
       if (!comecou) { comecou = true; if (opts.aoComecar) opts.aoComecar(); }
       pintar();
+      if (opts.aoMudar) opts.aoMudar(atual);
     }
 
     function pintar() {
       clearTimeout(timer);
       var e = quiz.etapas[atual] || { blocos: [] };
       var pct = quiz.etapas.length > 1 ? Math.round(atual / (quiz.etapas.length - 1) * 100) : 100;
-      // No editor (mostrarTudo), blocos com condição aparecem mesmo sem resposta, para poder editar
-      var blocos = e.blocos.filter(function (b) { return visivel(b, respostas) || (opts.mostrarTudo && !(String(b.se || "").split("=")[0] in respostas)); });
+      var blocos = e.blocos.filter(function (b) { return visivel(b, respostas); });
       raiz.innerHTML = '<div class="qq-topo"><button type="button" class="qq-voltar" aria-label="Voltar"' + (historico.length ? "" : " disabled") + '>‹</button><div class="qq-progresso"><i style="width:' + Math.max(4, pct) + '%"></i></div></div>' +
         '<div class="qq-tela">' + blocos.map(function (b) { return '<div class="qq-bloco" data-bloco="' + esc(b.id) + '">' + QB.htmlBloco(b, respostas) + "</div>"; }).join("") + "</div>";
       raiz.scrollTop = 0;
 
-      raiz.querySelector(".qq-voltar").onclick = function () { if (historico.length) { atual = historico.pop(); pintar(); } };
+      raiz.querySelector(".qq-voltar").onclick = function () { if (historico.length) { atual = historico.pop(); pintar(); if (opts.aoMudar) opts.aoMudar(atual); } };
 
       blocos.forEach(function (b, n) {
         var el = raiz.querySelectorAll(".qq-bloco")[n];
@@ -204,7 +205,7 @@
               if (opts.abrir) opts.abrir(url); else window.location.href = url;
             } else ir(b.acao === "etapa" ? b.destino : "");
           };
-        } else if (b.tipo === "carregando") {
+        } else if (b.tipo === "carregando" && !parado) {
           timer = setTimeout(function () { var h = atual; ir(""); if (atual !== h) historico.pop(); }, Math.max(1, Math.min(30, +b.segundos || 4)) * 1000);
         }
       });

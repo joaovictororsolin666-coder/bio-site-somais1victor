@@ -47,7 +47,9 @@
     var saved = JSON.parse(sessionStorage.getItem(STORE));
     if (saved && typeof saved.step === "number" && saved.step < FLOW.length) state = saved;
   } catch (e) { /* sem storage: começa do zero */ }
-  if (TRANSIENT[FLOW[state.step]]) state.step = FLOW.indexOf("result");
+  // Prévia do /painel-quiz (qm-loader.js); no /quiz normal fica indefinido
+  var PREVIA = window.QUIZ_PREVIA;
+  if (TRANSIENT[FLOW[state.step]] && !PREVIA) state.step = FLOW.indexOf("result");
 
   function save() {
     try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
@@ -989,6 +991,7 @@
   function render(step, animate) {
     var name = FLOW[step];
     Journey.step(step);
+    if (PREVIA) PREVIA.aoMudar(step);
     var paint = function () {
       app.innerHTML = htmlFor(name);
       window.scrollTo(0, 0);
@@ -1123,6 +1126,7 @@
       var c = checks[i];
       if (!c) {
         $(".qz-done", root).classList.add("is-visible");
+        if (PREVIA && PREVIA.parado === state.step) return; // aberta direto no editor: fica na tela
         setTimeout(function () { if (FLOW[state.step] === "loading") go(state.step + 1, false); history.replaceState({ qz: state.step }, ""); }, reduceMotion ? 300 : 900);
         return;
       }

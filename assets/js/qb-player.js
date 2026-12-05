@@ -11,6 +11,8 @@
   function aviso(t) { raiz.innerHTML = '<p class="qq-carregando">' + QB.esc(t) + "</p>"; }
 
   function abrir(quiz) {
+    // A cópia do MPV usa o motor e o visual do /quiz
+    if (quiz.motor === "original") return location.replace("/quiz-copia.html" + location.search);
     document.title = quiz.nome;
     QB.aplicarTema(document.body, quiz.tema);
     document.body.style.background = QB.corSegura((quiz.tema || {}).fundo, "#080808");

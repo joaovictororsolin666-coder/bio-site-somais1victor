@@ -4,53 +4,73 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
   <title>Painel Quiz | Victor Gomes</title>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/assets/css/qb-quiz.css">
-  <link rel="stylesheet" href="/assets/css/qb-editor.css">
+  <link rel="stylesheet" href="/assets/css/qb-editor.css?v=2">
   <script src="/assets/js/config.js" defer></script>
-  <script src="/assets/js/quiz-data.js" defer></script>
-  <script src="/assets/js/qb-core.js" defer></script>
-  <script src="/assets/js/qb-mpv.js" defer></script>
-  <script src="/assets/js/qb-editor.js" defer></script>
+  <script src="/assets/js/quiz-data.js?v=11" defer></script>
+  <script src="/assets/js/qb-core.js?v=2" defer></script>
+  <script src="/assets/js/qb-mpv.js?v=2" defer></script>
+  <script src="/assets/js/qb-form.js?v=2" defer></script>
+  <script src="/assets/js/qb-editor.js?v=2" defer></script>
 </head>
 <body>
   <header class="ed-top">
     <strong class="ed-marca">Painel Quiz</strong>
     <select id="quizzes" aria-label="Quiz aberto"></select>
-    <button type="button" data-acao="novo">+ Novo</button>
-    <button type="button" data-acao="duplicar">Duplicar</button>
-    <button type="button" data-acao="apagar">Apagar</button>
+    <details class="ed-menu" id="menu">
+      <summary>Mais ▾</summary>
+      <div>
+        <button type="button" data-acao="novo">Novo quiz em blocos</button>
+        <button type="button" data-acao="duplicar">Duplicar este quiz</button>
+        <button type="button" data-acao="importar">Importar arquivo</button>
+        <button type="button" data-acao="exportar">Exportar arquivo</button>
+        <button type="button" data-acao="nuvem">Buscar versão online</button>
+        <button type="button" data-acao="restaurar" id="restaurar">Recomeçar do /quiz atual</button>
+        <button type="button" data-acao="apagar" class="ed-perigo">Apagar este quiz</button>
+      </div>
+    </details>
     <span class="ed-estado" id="estado" role="status"></span>
     <span class="ed-vao"></span>
-    <button type="button" data-acao="importar">Importar</button>
-    <button type="button" data-acao="exportar">Exportar</button>
-    <button type="button" data-acao="testar">Testar</button>
-    <button type="button" data-acao="nuvem">Buscar online</button>
+    <button type="button" data-acao="testar">Testar ↗</button>
     <button type="button" data-acao="salvar">Salvar online</button>
     <button type="button" data-acao="publicar" class="ed-principal">Publicar</button>
     <input type="file" id="arquivo" accept="application/json,.json" hidden>
   </header>
 
   <main class="ed">
-    <aside class="ed-col" aria-label="Etapas">
+    <aside class="ed-col ed-esq" aria-label="Etapas">
       <h2>Etapas</h2>
       <ol id="etapas"></ol>
-      <button type="button" class="ed-add" data-acao="etapa">+ Adicionar etapa</button>
-      <h2>Quiz</h2>
-      <div id="config"></div>
+      <button type="button" class="ed-add" data-acao="etapa" id="nova-etapa">+ Adicionar etapa</button>
     </aside>
 
-    <section class="ed-palco" aria-label="Prévia">
-      <div class="ed-fone"><div class="qq" id="previa"></div></div>
+    <section class="ed-meio" aria-label="Prévia">
+      <div class="ed-aparelhos">
+        <div class="ed-grupo" id="tipos-aparelho">
+          <button type="button" data-tipo="celular">📱 Celular</button>
+          <button type="button" data-tipo="tablet">Tablet</button>
+          <button type="button" data-tipo="computador">💻 Computador</button>
+        </div>
+        <select id="aparelho" aria-label="Modelo do aparelho"></select>
+        <button type="button" data-acao="recarregar" title="Repetir as animações desta tela">↻ Repetir</button>
+      </div>
+      <div class="ed-palco" id="palco"><div class="ed-caixa" id="caixa"><div class="ed-aparelho" id="moldura"><iframe id="previa" title="Prévia do quiz"></iframe></div></div></div>
+      <nav class="ed-passos" aria-label="Passar de etapa">
+        <button type="button" data-acao="anterior">‹ Anterior</button>
+        <div><strong id="passo-nome"></strong><small id="passo-num"></small></div>
+        <button type="button" data-acao="proxima" class="ed-principal">Próxima ›</button>
+      </nav>
     </section>
 
-    <aside class="ed-col" aria-label="Blocos da etapa">
-      <h2>Adicionar bloco</h2>
-      <div class="ed-tipos" id="tipos"></div>
-      <h2>Blocos desta etapa</h2>
-      <div id="blocos"></div>
+    <aside class="ed-col ed-dir" aria-label="Edição">
+      <div class="ed-abas" role="tablist">
+        <button type="button" data-aba="tela">Esta tela</button>
+        <button type="button" data-aba="quiz">Configurações</button>
+      </div>
+      <div id="painel"></div>
     </aside>
   </main>
 </body>
