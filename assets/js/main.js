@@ -108,15 +108,15 @@
     function init() {
       if (!enabled) return;
       $$("[data-consent-open]").forEach(function (b) {
-        b.hidden = !TRK.requireConsent;
+        b.hidden = false; // sempre disponível para quem quiser recusar
         b.addEventListener("click", function () { banner.hidden = false; });
       });
       $$("[data-consent]", banner).forEach(function (b) {
         b.addEventListener("click", function () { setConsent(b.getAttribute("data-consent")); });
       });
 
-      if (!TRK.requireConsent) return load();
       var c = getConsent();
+      if (!TRK.requireConsent) { if (c !== "denied") load(); return; } // sem aviso, mas respeita quem já recusou
       if (c === "granted") load();
       else if (c !== "denied") banner.hidden = false;
     }

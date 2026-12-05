@@ -93,8 +93,9 @@ window.SITE_CONFIG = {
     // Para desligar, deixe vazio: sem ID, o aviso de cookies também não aparece.
     metaPixelId: "1708930687553103",
 
-    // true = só carrega GA/Pixel depois que o visitante aceitar os cookies (recomendado / LGPD)
-    requireConsent: true,
+    // false desde 05/12 (pedido do Victor): sem aviso na tela; o link "Cookies" do rodapé continua permitindo recusar.
+    // true = só carrega GA/Pixel depois que o visitante aceitar os cookies (mais seguro pela LGPD).
+    requireConsent: false,
 
     // Nomes dos eventos enviados. "meta" usa evento padrão quando o nome for um evento padrão da Meta (ex.: Lead).
     events: {
