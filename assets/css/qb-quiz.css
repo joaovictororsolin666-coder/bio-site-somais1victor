@@ -1,0 +1,54 @@
+/* Visual do quiz criado no construtor (página pública /q e prévia do editor) */
+.qq { --qq-cor: #34d98a; --qq-fundo: #080808; --qq-texto: #f5f5f4; background: var(--qq-fundo); color: var(--qq-texto); font-family: Manrope, system-ui, sans-serif; overflow-y: auto; overflow-wrap: anywhere; }
+.qq * { box-sizing: border-box; }
+.qq-topo { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: 520px; margin: 0 auto; padding: 14px 16px; background: var(--qq-fundo); }
+.qq-voltar { width: 32px; height: 32px; flex: none; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--qq-texto) 10%, transparent); color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.qq-voltar:disabled { visibility: hidden; }
+.qq-progresso { flex: 1; height: 6px; border-radius: 9px; overflow: hidden; background: color-mix(in srgb, var(--qq-texto) 12%, transparent); }
+.qq-progresso i { display: block; height: 100%; background: var(--qq-cor); transition: width .35s; }
+.qq-tela { max-width: 520px; margin: 0 auto; padding: 4px 16px 48px; animation: qq-entra .3s ease both; }
+.qq-bloco { margin-top: 14px; }
+.qq-titulo { margin: 0; font-size: 26px; line-height: 1.22; font-weight: 800; text-align: center; }
+.qq-titulo strong, .qq-texto strong { color: var(--qq-cor); }
+.qq-texto { margin: 0; font-size: 16px; line-height: 1.55; text-align: center; opacity: .85; }
+.qq-img, .qq-depo img { display: block; width: 100%; border-radius: 16px; }
+.qq-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.qq-video--v { max-width: 320px; margin: 0 auto; aspect-ratio: 9 / 16; }
+.qq-video iframe, .qq-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.qq-vazio { padding: 28px; border: 2px dashed color-mix(in srgb, var(--qq-texto) 25%, transparent); border-radius: 16px; text-align: center; opacity: .6; }
+.qq-opcoes { display: grid; gap: 10px; }
+.qq-opcao { display: flex; align-items: center; gap: 12px; width: 100%; padding: 17px 16px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--qq-texto) 16%, transparent); background: color-mix(in srgb, var(--qq-texto) 5%, transparent); color: inherit; font: 700 16px/1.35 inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.qq-opcao:hover, .qq-opcao.is-on { border-color: var(--qq-cor); background: color-mix(in srgb, var(--qq-cor) 14%, transparent); }
+.qq-botao { width: 100%; padding: 19px 18px; border: 0; border-radius: 16px; background: var(--qq-cor); color: #06130c; font-family: inherit; font-size: 16px; font-weight: 800; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 30px color-mix(in srgb, var(--qq-cor) 35%, transparent); }
+.qq-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.qq-lista li { position: relative; padding-left: 32px; font-weight: 700; line-height: 1.45; }
+.qq-lista li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 7px; background: var(--qq-cor); color: #06130c; font-size: 13px; text-align: center; line-height: 22px; }
+.qq-preco { display: grid; gap: 4px; padding: 18px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--qq-cor) 40%, transparent); text-align: center; }
+.qq-preco small { text-transform: uppercase; letter-spacing: .06em; font-weight: 800; opacity: .65; }
+.qq-preco s { opacity: .6; }
+.qq-preco b { color: var(--qq-cor); font-size: 52px; line-height: 1.05; }
+.qq-depo { margin: 0; padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--qq-texto) 6%, transparent); }
+.qq-depo blockquote { margin: 10px 0 6px; line-height: 1.5; }
+.qq-depo figcaption { font-weight: 800; color: var(--qq-cor); }
+.qq-garantia { display: flex; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--qq-texto) 16%, transparent); }
+.qq-garantia > span { font-size: 30px; }
+.qq-garantia p { margin: 4px 0 0; opacity: .8; line-height: 1.5; }
+.qq-faq details { margin-bottom: 8px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--qq-texto) 6%, transparent); }
+.qq-faq summary { font-weight: 800; cursor: pointer; }
+.qq-faq p { margin: 10px 0 0; opacity: .8; line-height: 1.5; }
+.qq-carregando { padding: 40px 0; text-align: center; font-weight: 800; }
+.qq-giro { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; border: 6px solid color-mix(in srgb, var(--qq-texto) 12%, transparent); border-top-color: var(--qq-cor); animation: qq-gira .9s linear infinite; }
+.qq-trilho { height: 10px; border-radius: 9px; overflow: hidden; background: color-mix(in srgb, var(--qq-texto) 12%, transparent); }
+.qq-trilho i { display: block; height: 100%; background: var(--qq-cor); animation: qq-enche var(--s) linear both; }
+.qq-card { display: grid; gap: 10px; padding: 14px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--qq-cor) 30%, transparent); background: color-mix(in srgb, var(--qq-texto) 5%, transparent); }
+.qq-card img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; }
+.qq-card small { display: inline-block; margin-bottom: 6px; padding: 3px 9px; border-radius: 8px; background: var(--qq-cor); color: #06130c; font-weight: 800; text-transform: uppercase; }
+.qq-card strong { display: block; font-size: 17px; line-height: 1.35; }
+.qq-card p { margin: 8px 0 0; opacity: .8; line-height: 1.5; }
+.qq-galeria { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.qq-galeria img { width: 66%; flex: none; align-self: flex-start; border-radius: 14px; scroll-snap-align: center; }
+.qq-audio { width: 100%; }
+@keyframes qq-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes qq-gira { to { transform: rotate(360deg); } }
+@keyframes qq-enche { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .qq-tela { animation: none; } }

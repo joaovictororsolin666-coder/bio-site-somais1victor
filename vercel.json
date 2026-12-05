@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/painel/quiz", "destination": "/painel-quiz", "permanent": false },
     { "source": "/plugin-play", "destination": "/editflow", "permanent": false }
   ]
 }

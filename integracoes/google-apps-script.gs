@@ -48,6 +48,7 @@ const QUIZ_COLUMNS = ['id', 'inicio', 'atualizado', 'dispositivo', 'etapa_max', 
 function doPost(e) {
   try {
     const p = (e && e.parameter) || {};
+    if (/^qb_/.test(p.action || '')) return quizBuilder_(p); // construtor /painel-quiz (quiz-builder.gs)
     if (p.action === 'quiz') return saveQuiz_(p);
     if (p.action === 'stats') return stats_(p);
     if (p.action === 'aplicacoes') return aplicacoes_(p);

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Quiz | Victor Gomes</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/qb-quiz.css">
+  <link rel="stylesheet" href="/assets/css/qb-editor.css">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/quiz-data.js" defer></script>
+  <script src="/assets/js/qb-core.js" defer></script>
+  <script src="/assets/js/qb-mpv.js" defer></script>
+  <script src="/assets/js/qb-editor.js" defer></script>
+</head>
+<body>
+  <header class="ed-top">
+    <strong class="ed-marca">Painel Quiz</strong>
+    <select id="quizzes" aria-label="Quiz aberto"></select>
+    <button type="button" data-acao="novo">+ Novo</button>
+    <button type="button" data-acao="duplicar">Duplicar</button>
+    <button type="button" data-acao="apagar">Apagar</button>
+    <span class="ed-estado" id="estado" role="status"></span>
+    <span class="ed-vao"></span>
+    <button type="button" data-acao="importar">Importar</button>
+    <button type="button" data-acao="exportar">Exportar</button>
+    <button type="button" data-acao="testar">Testar</button>
+    <button type="button" data-acao="nuvem">Buscar online</button>
+    <button type="button" data-acao="salvar">Salvar online</button>
+    <button type="button" data-acao="publicar" class="ed-principal">Publicar</button>
+    <input type="file" id="arquivo" accept="application/json,.json" hidden>
+  </header>
+
+  <main class="ed">
+    <aside class="ed-col" aria-label="Etapas">
+      <h2>Etapas</h2>
+      <ol id="etapas"></ol>
+      <button type="button" class="ed-add" data-acao="etapa">+ Adicionar etapa</button>
+      <h2>Quiz</h2>
+      <div id="config"></div>
+    </aside>
+
+    <section class="ed-palco" aria-label="Prévia">
+      <div class="ed-fone"><div class="qq" id="previa"></div></div>
+    </section>
+
+    <aside class="ed-col" aria-label="Blocos da etapa">
+      <h2>Adicionar bloco</h2>
+      <div class="ed-tipos" id="tipos"></div>
+      <h2>Blocos desta etapa</h2>
+      <div id="blocos"></div>
+    </aside>
+  </main>
+</body>
+</html>
