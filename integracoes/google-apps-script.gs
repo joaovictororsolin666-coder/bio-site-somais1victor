@@ -75,10 +75,10 @@ function saveApplication_(p) {
     return json_({ ok: false, error: 'Campos obrigatórios ausentes: ' + missing.join(', ') });
   }
 
-  const lock = LockService.getScriptLock();
+  const lock = LockService.getDocumentLock(); // não é a trava do script: o Instagram a segura por até 2 min
   lock.waitLock(10000);
   try {
-    const sheet = getSheet_(SHEET_NAME, COLUMNS.map(function (c) { return c[1]; }));
+    const sheet = getSheet_(SHEET_NAME,COLUMNS.map(function (c) { return c[1]; }));
     sheet.appendRow(COLUMNS.map(function (c) {
       return c[0] === 'recebido_em' ? new Date() : clean_(p[c[0]]);
     }));
@@ -102,10 +102,10 @@ function saveQuiz_(p) {
   if (!/^[A-Za-z0-9]{6,16}$/.test(p.id || '')) return json_({ ok: false, error: 'id inválido' });
 
   const inicio = new Date(p.inicio);
-  const lock = LockService.getScriptLock();
+  const lock = LockService.getDocumentLock();
   lock.waitLock(10000);
   try {
-    const sheet = getSheet_(QUIZ_SHEET, QUIZ_COLUMNS);
+    const sheet = getSheet_(QUIZ_SHEET,QUIZ_COLUMNS);
     const last = sheet.getLastRow();
     const found = last > 1
       ? sheet.getRange(2, 1, last - 1, 1).createTextFinder(p.id).matchEntireCell(true).findNext()
