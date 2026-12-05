@@ -42,7 +42,8 @@ function quizBuilder_(p) {
     if (quiz.length > QB_PARTES * QB_TAM) return qbJson_({ ok: false, error: 'quiz_grande_demais' });
     JSON.parse(quiz); // recusa conteúdo quebrado
 
-    const lock = LockService.getScriptLock();
+    // trava própria: a do script fica presa enquanto a rodada do Instagram responde comentários
+    const lock = LockService.getDocumentLock();
     lock.waitLock(10000);
     try {
       qbGravar_(p.id, 'rascunho', p.nome, quiz);
