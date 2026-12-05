@@ -49,6 +49,8 @@
     function montar() { if (!montado) { montado = true; conteudo().forEach(function (c) { if (c) corpo.append(c); }); } }
     if (d.open) montar();
     d.append(corpo);
+    d.abrir = function () { abertos[chave] = true; montar(); d.open = true; };
+    d.setAttribute("data-c", chave);
     d.ontoggle = function () { abertos[chave] = d.open; if (d.open) montar(); };
     return d;
   };
@@ -146,7 +148,7 @@
         caixa.append(F.cartao(caminho + "." + i, resumo(item, i), acoes(i), function () { return F.campos(item, caminho + "." + i, api); }));
       } else {
         var campo = ehImagem(chave, item) ? campoImagem(String(i + 1), arr, i, api) : campoTexto(String(i + 1), arr, i, api);
-        caixa.append(el("div", { className: "ed-linha" }, [campo, el("div", {}, acoes(i))]));
+        caixa.append(marcar(el("div", { className: "ed-linha" }, [campo, el("div", {}, acoes(i))]), caminho + "." + i));
       }
     });
     caixa.append(F.botao("+ Adicionar", "Adicionar item", function () {
@@ -160,13 +162,17 @@
     return caixa;
   }
 
+  // data-c liga cada campo ao caminho do texto (usado ao selecionar um elemento na prévia)
+  function marcar(no, caminho) { if (no) no.setAttribute("data-c", caminho); return no; }
+
+  F.oculto = function (obj, k) {
+    if (OCULTOS[k]) return true;
+    if (k === "proof" && typeof obj[k] === "object") return true; // a prova social tem tela própria
+    return k === "modules" && !!obj.tour; // não aparece quando a área de membros está ligada
+  };
+
   F.campos = function (obj, caminho, api) {
-    return Object.keys(obj).filter(function (k) {
-      if (OCULTOS[k]) return false;
-      if (k === "proof" && typeof obj[k] === "object") return false; // a prova social tem tela própria
-      if (k === "modules" && obj.tour) return false; // não aparece quando a área de membros está ligada
-      return true;
-    }).map(function (k) {
+    function campo(k) {
       var v = obj[k], nome = NOMES[k] || k, c = caminho + "." + k;
       if (Array.isArray(v)) return v.length ? lista(nome, v, k, c, api) : null;
       if (v && typeof v === "object") {
@@ -183,6 +189,8 @@
       }
       if (k === "src") return /\.mp3|^data:audio/i.test(v) ? campoTexto("Link do áudio (.mp3)", obj, k, api) : campoImagem(nome === k ? "Imagem" : nome, obj, k, api);
       return ehImagem(k, v) ? campoImagem(nome, obj, k, api) : campoTexto(nome, obj, k, api);
-    });
+    }
+    return Object.keys(obj).filter(function (k) { return !F.oculto(obj, k); })
+      .map(function (k) { return marcar(campo(k), caminho + "." + k); });
   };
 })();

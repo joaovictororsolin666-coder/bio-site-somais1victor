@@ -154,6 +154,97 @@
     return r;
   }
 
+  /* ───────────── Selecionar um elemento na prévia ───────────── */
+
+  var selecionando = false, marcado = null;
+
+  function modoSelecionar(liga) {
+    selecionando = liga;
+    var b = $('[data-acao="selecionar"]');
+    b.classList.toggle("is-on", liga);
+    b.setAttribute("aria-pressed", String(liga));
+    destacar(null);
+    try { quadro.contentDocument.documentElement.classList.toggle("ed-selecionando", liga); } catch (e) { /* ignore */ }
+    estado(liga ? "Toque no elemento da prévia que quer editar (Esc cancela)" : "");
+  }
+
+  function destacar(n) {
+    if (marcado) marcado.classList.remove("ed-alvo");
+    marcado = n;
+    if (n) n.classList.add("ed-alvo");
+  }
+
+  // Roda a cada vez que a prévia carrega: escuta antes do quiz, para o toque não responder perguntas nem abrir links
+  function prepararSelecao() {
+    var w = quadro.contentWindow, d = quadro.contentDocument;
+    if (!d || !d.head) return;
+    var css = d.createElement("style");
+    css.textContent = "html.ed-selecionando * { cursor: crosshair !important; } .ed-alvo { outline: 2px solid #4c8dff !important; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(76, 141, 255, .22) !important; }";
+    d.head.appendChild(css);
+    d.documentElement.classList.toggle("ed-selecionando", selecionando);
+    function segurar(ev) { if (selecionando) { ev.preventDefault(); ev.stopImmediatePropagation(); } }
+    ["pointerdown", "pointerup", "mousedown", "mouseup", "touchend"].forEach(function (t) { w.addEventListener(t, segurar, { capture: true, passive: false }); });
+    w.addEventListener("pointerover", function (ev) { if (selecionando && ev.target !== d.body && ev.target !== d.documentElement) destacar(ev.target); }, true);
+    w.addEventListener("click", function (ev) {
+      if (!selecionando) return;
+      segurar(ev);
+      var alvo = ev.target;
+      modoSelecionar(false);
+      escolher(alvo);
+    }, true);
+    w.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && selecionando) modoSelecionar(false); });
+  }
+
+  function escolher(alvo) {
+    if (!original()) {
+      var bloco = alvo.closest(".qq-bloco");
+      if (!bloco) return estado("Toque em um bloco da tela");
+      aberto = bloco.getAttribute("data-bloco"); aba = "tela"; desenhar();
+      return mostrarCampo($(".ed-bloco.is-on"));
+    }
+    if (alvo.closest(".qz-barra__trilho, .qz-barra__top span")) return abrirCampo("t" + etapa + ".barra.pct");
+    var t = telas(), aqui = QB.S.folhas(t[etapa].obj, "t" + etapa);
+    var achado = QB.S.achar(alvo, aqui, true);
+    if (!achado) {
+      var C = (window.SITE_CONFIG || {}).ofertaNeon || {}, p = quiz.preco || {};
+      var chave = QB.S.preco(alvo, { precoVista: p.precoVista || C.precoVista, precoDe: p.precoDe || C.precoDe, parcelas: p.parcelas || C.parcelas });
+      if (chave) {
+        aba = "quiz"; desenhar();
+        return mostrarCampo($('#painel [data-preco="' + chave + '"]'), "O preço fica em Configurações");
+      }
+      achado = QB.S.achar(alvo, aqui, false);
+    }
+    if (achado) return abrirCampo(achado.caminho);
+    // o que não é desta tela pode vir de outra (ex.: o nome do autor)
+    for (var i = 0; i < t.length; i++) {
+      var fora = i !== etapa && t[i].obj && QB.S.achar(alvo, QB.S.folhas(t[i].obj, "t" + i), true);
+      if (fora) { var nome = t[i].nome; irPara(i); return abrirCampo(fora.caminho, "Esse item é editado na tela " + nome); }
+    }
+    estado("Esse elemento é fixo do modelo e não tem campo para editar");
+  }
+
+  function abrirCampo(caminho, aviso) {
+    aba = "tela"; desenhar();
+    var partes = caminho.split("."), no = null;
+    for (var i = 2; i <= partes.length; i++) {
+      var n = $('#painel [data-c="' + partes.slice(0, i).join(".") + '"]');
+      if (n) { no = n; if (n.abrir) n.abrir(); }
+    }
+    mostrarCampo(no, aviso);
+  }
+
+  function mostrarCampo(no, aviso) {
+    if (!no) return estado("Não achei o campo desse elemento");
+    var c = no.querySelector("textarea, input:not([type=file]):not([type=checkbox]), select");
+    if (c) c.focus({ preventScroll: true });
+    no.scrollIntoView({ block: "center" });
+    no.classList.remove("ed-achado"); void no.offsetWidth; no.classList.add("ed-achado");
+    estado(aviso || "✓ Campo selecionado: pode editar");
+  }
+
+  quadro.addEventListener("load", prepararSelecao);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && selecionando) modoSelecionar(false); });
+
   /* ───────────── Coluna das etapas ───────────── */
 
   var arrastando = null;
@@ -330,7 +421,9 @@
   function painelQuiz() {
     function cfg(nome, obj, k, tipo, dica) {
       var c = el("input", { type: tipo || "text", value: obj[k] || "", placeholder: dica || "", oninput: function () { obj[k] = c.value.trim(); mudou(); } });
-      return rotulo(nome, c);
+      var linha = rotulo(nome, c);
+      if (obj === quiz.preco) linha.setAttribute("data-preco", k);
+      return linha;
     }
     var nome = el("input", { value: quiz.nome, oninput: function () { quiz.nome = nome.value; $("#quizzes").selectedOptions[0].textContent = quiz.nome; guardar(); } });
     var slug = el("input", { value: quiz.id, onchange: function () {
@@ -471,6 +564,7 @@
     anterior: function () { irPara(etapa - 1); },
     proxima: function () { irPara(etapa + 1); },
     recarregar: function () { previa(false); },
+    selecionar: function () { modoSelecionar(!selecionando); },
     exportar: function () {
       var a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(quiz, null, 2)], { type: "application/json" })), download: quiz.id + ".json" });
       a.click(); URL.revokeObjectURL(a.href);

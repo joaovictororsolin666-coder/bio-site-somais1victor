@@ -115,3 +115,9 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--verde); }
   .ed-esq { max-height: 40vh; }
   .ed-meio { height: 85vh; }
 }
+
+/* Botão de selecionar elemento na prévia e destaque do campo encontrado */
+.ed-aparelhos > .ed-selecionar { display: inline-flex; align-items: center; gap: 6px; }
+.ed-aparelhos > .ed-selecionar.is-on { border-color: #4c8dff; background: #4c8dff; color: #fff; }
+.ed-achado { border-radius: 10px; animation: edAchado 2.4s ease-out; }
+@keyframes edAchado { 0%, 55% { background: rgba(76, 141, 255, .2); box-shadow: 0 0 0 4px rgba(76, 141, 255, .55); } 100% { box-shadow: 0 0 0 4px rgba(76, 141, 255, 0); } }
