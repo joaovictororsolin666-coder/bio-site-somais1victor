@@ -20,8 +20,17 @@
 
   /* ───────────── Guardar ───────────── */
 
+  // Cópias do MPV guardadas antes de uma novidade do /quiz ganham só o que falta; as edições ficam
+  function completar(q) {
+    var base = window.QUIZ_DATA && window.QUIZ_DATA.offer;
+    if (q && q.motor === "original" && q.dados && q.dados.offer && base && base.barra && !("barra" in q.dados.offer))
+      q.dados.offer.barra = JSON.parse(JSON.stringify(base.barra));
+    return q;
+  }
+
   function carregar() {
     try { lista = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { lista = []; }
+    lista.forEach(completar);
     var mpv = QB.modeloMPV && QB.modeloMPV();
     try {
       if (mpv && !localStorage.getItem("vg_qb_mpv2")) {
@@ -406,7 +415,7 @@
       var alvo = r.quizzes[+n - 1];
       if (!alvo) return estado("");
       return pedir({ action: "qb_get", id: alvo.id }).then(function (g) {
-        var novo = JSON.parse(g.quiz);
+        var novo = completar(JSON.parse(g.quiz));
         var i = lista.findIndex(function (q) { return q.id === novo.id; });
         if (i > -1 && !confirm("Substituir a cópia deste navegador pela versão online?")) return estado("");
         if (i > -1) lista[i] = novo; else lista.push(novo);
@@ -431,7 +440,7 @@
       if (!valido(q)) throw new Error();
       if (q.motor !== "original") q.tema = q.tema || {};
       if (!q.id || lista.some(function (x) { return x.id === q.id; })) q.id = "quiz-" + QB.uid();
-      adicionarQuiz(q);
+      adicionarQuiz(completar(q));
     } catch (e) { alert("Esse arquivo não é um quiz deste editor."); }
   }
 
