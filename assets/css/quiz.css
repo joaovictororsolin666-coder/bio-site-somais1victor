@@ -832,7 +832,7 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 /* Barra do caminho até começar, no alto do bloco da oferta */
 .qz-barra { margin: 0 0 20px; text-align: left; }
 .qz-barra__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 9px; font-size: 14px; line-height: 1.35; }
-.qz-barra__top span { min-width: 3.2ch; text-align: right; color: #e8767a; font-size: 17px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.qz-barra__top span { min-width: 3.2ch; text-align: right; color: #ff4a50; font-size: 17px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .qz-barra__trilho { height: 10px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .1); }
-.qz-barra__trilho i { display: block; height: 100%; border-radius: 99px; background: #d9555a; }
+.qz-barra__trilho i { display: block; height: 100%; border-radius: 99px; background: #f02d34; }
 .qz-barra__sub { margin: 9px 0 0; font-size: 12.5px; line-height: 1.45; opacity: .72; }
