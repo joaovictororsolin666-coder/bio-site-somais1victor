@@ -77,7 +77,8 @@
   function corpo(no, dm, palavras) {
     if (no.tipo === "gatilho" && no.origem === "stories") return '<div class="fe-gatcard">' + icone("mensagem") + '<p>O usuário responde ' + (no.posts && no.posts.length ? "um storie <b>específico</b>" : "<b>qualquer</b> storie") + " e a mensagem inclui</p></div>" +
       '<div class="fe-kws">' + (no.palavras || []).slice(0, 6).map(function (p) { return '<span class="vc-kw">' + esc(p) + "</span>"; }).join(" ") + "</div>" +
-      (no.palavras && no.palavras.length ? "" : '<p class="fe-mini vc-erro">Escolha a palavra-chave do storie.</p>') +
+      (no.reacao ? '<p class="fe-mini">ou reage ao storie (qualquer emoji)</p>' : "") +
+      (no.palavras && no.palavras.length || no.reacao ? "" : '<p class="fe-mini vc-erro">Escolha a palavra-chave do storie.</p>') +
       (no.posts && no.posts.length ? '<div class="fe-posts">' + no.posts.slice(0, 5).map(function (x) { return x.thumb ? '<img src="' + esc(x.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : "<span>▶</span>"; }).join("") + "</div>" : "");
     if (no.tipo === "gatilho") return '<div class="fe-gatcard">' + icone("mensagem") + '<p>O usuário comenta em ' + (no.posts && no.posts.length ? "um post ou reel <b>específico</b>" : "<b>qualquer</b> post ou reel") + " e o comentário inclui</p></div>" +
       '<div class="fe-kws">' + (no.palavras && no.palavras.length ? no.palavras : palavras || []).slice(0, 6).map(function (p) { return '<span class="vc-kw">' + esc(p) + "</span>"; }).join(" ") + "</div>" +
@@ -253,7 +254,9 @@
           (no.posts && no.posts.length ? '<button type="button" class="vc-btn vc-btn--ghost" data-acao="escolher-stories">Trocar stories escolhidos</button>' : "") +
           "</div>" +
         '<div class="fe-passo"><span class="fe-passo__n">2</span><b>E a mensagem</b></div>' +
-        campo("Contém uma destas palavras-chave", '<textarea class="vc-input" rows="3" data-k="palavras" data-lista="1" placeholder="black">' + esc((no.palavras || []).join("\n")) + "</textarea>", "Obrigatório. Uma por linha (ex.: black). A pessoa manda a palavra respondendo o storie e o fluxo começa no Direct na hora, sem resposta pública.");
+        campo("Contém uma destas palavras-chave", '<textarea class="vc-input" rows="3" data-k="palavras" data-lista="1" placeholder="black">' + esc((no.palavras || []).join("\n")) + "</textarea>", "Uma por linha (ex.: black). A pessoa manda a palavra respondendo o storie e o fluxo começa no Direct na hora, sem resposta pública. Obrigatório, a menos que a reação esteja ligada.") +
+        '<div class="fe-passo"><span class="fe-passo__n">3</span><b>Ou quando reagir</b></div>' +
+        campo("Reação com emoji no storie", '<select class="vc-input" data-k="reacao"><option value="nao"' + (no.reacao ? "" : " selected") + '>Não disparar por reação</option><option value="sim"' + (no.reacao ? " selected" : "") + ">Disparar quando a pessoa reagir (qualquer emoji)</option></select>", "Vale só para reações feitas depois de ligar a opção. O Instagram não informa qual storie nem qual emoji, então qualquer reação a qualquer storie dispara. Cada pessoa entra uma vez.");
     } else if (no.tipo === "gatilho") {
       h += '<div class="fe-passo"><span class="fe-passo__n">1</span><b>Quando alguém comenta em</b></div>' +
         '<div class="fe-campo"><span class="vc-sr">Posts e reels</span>' + selOrigem(no) +
