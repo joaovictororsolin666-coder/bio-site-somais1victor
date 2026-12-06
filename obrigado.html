@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compra confirmada | Método Primeira Venda</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+  <!-- Marca este aparelho como "já comprou": a página /espera deixa de mostrar o preço especial para quem já pagou -->
+  <script>try { localStorage.setItem("vg_comprou_mpv", String(Date.now())); } catch (e) {}</script>
+  <style>
+    .ob{min-height:100vh;min-height:100dvh;margin:0;background:#080808;color:#f4f7f5;font-family:"Manrope",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 18px}
+    .ob-card{width:100%;max-width:440px;text-align:center}
+    .ob-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 18px;display:block}
+    .ob-ok{width:64px;height:64px;border-radius:50%;background:#3ae58c;margin:0 auto 18px;position:relative}
+    .ob-ok:after{content:"";position:absolute;left:23px;top:13px;width:14px;height:26px;border:solid #03160c;border-width:0 5px 5px 0;transform:rotate(45deg)}
+    .ob h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 12px}
+    .ob h1 .hl{color:#3ae58c}
+    .ob-lead{font-size:16px;line-height:1.5;color:rgba(244,247,245,.78);margin:0 0 22px}
+    .ob-btn{display:block;box-sizing:border-box;width:100%;background:#3ae58c;color:#03160c;font-weight:800;font-size:17px;text-decoration:none;border-radius:14px;padding:17px 16px;box-shadow:0 8px 28px rgba(58,229,140,.25)}
+    .ob-passos{list-style:none;counter-reset:p;margin:24px 0 0;padding:0;display:grid;gap:10px;text-align:left;font-size:14.5px;color:rgba(244,247,245,.82)}
+    .ob-passos li{counter-increment:p;position:relative;padding:12px 14px 12px 50px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}
+    .ob-passos li:before{content:counter(p);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(58,229,140,.15);color:#3ae58c;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+    .ob-nota{font-size:12.5px;color:rgba(244,247,245,.5);margin:20px 0 0}
+    .ob-nota a{color:inherit}
+  </style>
+</head>
+<body class="ob">
+  <main class="ob-card">
+    <div class="ob-ok" aria-hidden="true"></div>
+    <h1>Compra <span class="hl">confirmada</span>!</h1>
+    <p class="ob-lead">Seu acesso ao Método Primeira Venda foi liberado. Os dados de entrada também foram enviados para o e-mail que você usou na compra.</p>
+
+    <a class="ob-btn" href="https://app.neonpay.com.br/club/cmv6shquf0yes01oitv0sw7a7/metodo-primeira-renda" rel="noopener">Acessar meu curso agora</a>
+
+    <ol class="ob-passos">
+      <li>Abra o e-mail da compra e confira os dados de acesso. Veja também a caixa de spam.</li>
+      <li>Entre na área de membros pelo botão acima e comece pelo primeiro módulo.</li>
+      <li>Se algo não funcionar, fale com o suporte pelo e-mail que aparece na compra.</li>
+    </ol>
+
+    <p class="ob-nota">Você tem 7 dias de garantia. <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p>
+  </main>
+</body>
+</html>

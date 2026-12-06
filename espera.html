@@ -7,6 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#080808">
   <meta name="color-scheme" content="dark">
+  <!-- Quem já comprou (marcado em /obrigado) não vê o preço especial: vai para a página de acesso -->
+  <script>try { if (localStorage.getItem("vg_comprou_mpv")) location.replace("obrigado"); } catch (e) {}</script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
