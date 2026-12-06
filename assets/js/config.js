@@ -24,6 +24,9 @@ window.SITE_CONFIG = {
     // Checkout do MPR (botões da oferta no fim do quiz) — Kiwify
     checkoutMPR: "https://pay.kiwify.com.br/X9MavXp",
 
+    // Página /espera (Back redirect do checkout da NeonPay): oferta MPV de R$ 47 (Acesso Completo 4.7)
+    checkoutVolta: "https://checkout.neonpay.com.br/checkout/cmv6sesvu022k01of5d632afj?offer=ADFRDCX&utm_campaign=mpr&utm_content=volta_checkout&src=espera",
+
     // UTMs fixas no link do checkout para identificar vendas vindas do quiz.
     // As UTMs do visitante (anúncio, stories etc.) têm prioridade; estas só preenchem o que faltar.
     // utm_term recebe o botão clicado: oferta ou garantia. "src" identifica o quiz nos relatórios de vendas.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antes de sair | Método Primeira Venda</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .es{min-height:100vh;min-height:100dvh;margin:0;background:#080808;color:#f4f7f5;font-family:"Manrope",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 18px}
+    .es-card{width:100%;max-width:440px;text-align:center}
+    .es-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 18px;display:block}
+    .es-pill{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3ae58c;background:rgba(58,229,140,.1);border:1px solid rgba(58,229,140,.35);border-radius:99px;padding:6px 14px;margin:0 0 16px}
+    .es h1{font-size:28px;line-height:1.15;font-weight:800;margin:0 0 12px}
+    .es h1 .hl{color:#3ae58c}
+    .es-lead{font-size:16px;line-height:1.5;color:rgba(244,247,245,.78);margin:0 0 22px}
+    .es-cupom{border:2px dashed rgba(58,229,140,.55);border-radius:18px;background:rgba(58,229,140,.06);padding:18px 16px;margin:0 0 20px}
+    .es-cupom small{display:block;font-size:13px;color:rgba(244,247,245,.65);margin-bottom:6px}
+    .es-de{font-size:17px;color:rgba(244,247,245,.55);text-decoration:line-through}
+    .es-por{display:block;font-size:46px;line-height:1.1;font-weight:800;color:#3ae58c;margin:2px 0}
+    .es-eco{font-size:13.5px;font-weight:700;color:#f4f7f5}
+    .es-btn{display:block;width:100%;box-sizing:border-box;background:#3ae58c;color:#03160c;font-weight:800;font-size:17px;text-decoration:none;border-radius:14px;padding:17px 16px;box-shadow:0 8px 28px rgba(58,229,140,.25)}
+    .es-btn:active{transform:scale(.985)}
+    .es-lista{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;text-align:left;font-size:14.5px;color:rgba(244,247,245,.82)}
+    .es-lista li{padding-left:26px;position:relative}
+    .es-lista li:before{content:"";position:absolute;left:2px;top:3px;width:16px;height:16px;border-radius:50%;background:#3ae58c}
+    .es-lista li:after{content:"";position:absolute;left:8px;top:7px;width:4px;height:8px;border:solid #03160c;border-width:0 2px 2px 0;transform:rotate(45deg)}
+    .es-nota{font-size:12.5px;color:rgba(244,247,245,.5);margin:18px 0 0}
+    .es-nota a{color:inherit}
+  </style>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body class="es">
+  <main class="es-card">
+    <img class="es-logo" src="assets/img/quiz/logo-mpv.webp" alt="Método Primeira Venda" width="64" height="64">
+    <p class="es-pill">Antes de sair</p>
+    <h1>Liberei um <span class="hl">preço especial</span> para você</h1>
+    <p class="es-lead">Vi que você chegou até o checkout. Se ficou alguma dúvida ou o valor pesou, esta é a menor condição que eu consigo oferecer pelo Método Primeira Venda.</p>
+
+    <div class="es-cupom">
+      <small>Seu acesso completo, com os 4 bônus</small>
+      <span class="es-de">De R$ 67</span>
+      <strong class="es-por">R$ 47</strong>
+      <span class="es-eco">Cupom aplicado automaticamente</span>
+    </div>
+
+    <a class="es-btn" href="#" data-link="checkoutVolta" data-clique="espera_oferta" data-track="clique_checkout">Resgatar meu cupom e finalizar</a>
+
+    <ul class="es-lista">
+      <li>Acesso imediato depois do pagamento (Pix na hora)</li>
+      <li>Garantia de 7 dias: se não gostar, devolvo seu dinheiro</li>
+      <li>Funciona só com o celular e sem aparecer</li>
+    </ul>
+
+    <p class="es-nota">Os resultados dependem da sua dedicação e não são garantidos. <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p>
+  </main>
+
+  <div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferências de cookies" hidden>
+    <p>Usamos cookies de medição (Google Analytics e Meta) para entender o desempenho da página. Você pode aceitar ou recusar. <a href="privacidade.html">Saiba mais</a>.</p>
+    <div class="cookie__actions">
+      <button class="btn btn--ghost btn--sm" type="button" data-consent="denied">Recusar</button>
+      <button class="btn btn--primary btn--sm" type="button" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
