@@ -54,6 +54,7 @@
       if (!p) return;
       ["precoDe", "precoVista", "parcelas"].forEach(function (k) { if (preco[k]) p[k] = limpar(preco[k]); });
     });
+    if (C.ofertaCakto) ["precoDe", "precoVista"].forEach(function (k) { if (preco[k]) C.ofertaCakto[k] = limpar(preco[k]); });
     C.links = C.links || {};
     if (link(links.brasil) && C.links.testeCheckout) C.links.testeCheckout.link = links.brasil;
     if (link(links.fora)) C.links.checkoutMPR = links.fora;
@@ -88,7 +89,7 @@
 
     window.QUIZ_DATA = D;
     script("/assets/js/main.js", function () {
-      script("/assets/js/quiz.js?v=14", function () {
+      script("/assets/js/quiz.js?v=15", function () {
         if (!noEditor) return;
         var ed = window.parent.QB_PREVIA;
         if (ed.rolagem) setTimeout(function () { window.scrollTo(0, ed.rolagem); }, 60);

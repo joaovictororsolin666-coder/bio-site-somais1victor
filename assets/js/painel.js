@@ -558,12 +558,12 @@
 
   // Teste de checkout: oferta e cliques de cada lado (vendas e reembolsos ficam em cada plataforma)
   function renderTesteCheckout() {
-    var nomes = { kiwify: "Kiwify", neon: "NeonPay" };
+    var nomes = { cakto: "Cakto", neon: "NeonPay", kiwify: "Kiwify" };
     var list = Object.keys(nomes).map(function (k) {
       var lado = state.cur.filter(function (o) { return o.resp.checkout_teste === k; });
       return { name: nomes[k], offer: lado.length, checkout: lado.filter(function (o) { return o.checkout; }).length };
-    });
-    var tem = list[0].offer + list[1].offer > 0;
+    }).filter(function (g) { return g.offer > 0; });
+    var tem = list.length > 0;
     $("#teste-checkout-card").hidden = !tem;
     if (!tem) return;
     $("#teste-checkout").innerHTML = "<thead><tr><th>Checkout</th><th>Viram oferta</th><th>Cliques</th><th>Taxa de clique</th></tr></thead><tbody>" +

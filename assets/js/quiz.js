@@ -217,21 +217,22 @@
     return fusoBR || idiomaBR;
   }
 
-  // Checkout do quiz: por país (Brasil → Neon, exterior → Kiwify) ou, no modo "sorteio",
-  // cada visitante é sorteado uma vez e fica sempre no mesmo lado ("kiwify" ou "neon")
+  // Checkout do quiz (desde 07/12): cada visitante é sorteado uma vez e fica sempre no mesmo lado
+  // ("cakto" ou "neon"). Quem está fora do Brasil vai sempre para a Cakto (cobra em dólar).
+  // A Kiwify deixou de receber cliques do quiz; no modo "pais" o Brasil vai todo para a Neon.
   var ladoSorteado = null;
   function ladoCheckout() {
     var t = (CFG.links || {}).testeCheckout;
     if (D.checkoutKey || !t || !t.ativo) return "";
     if (ladoSorteado) return ladoSorteado;
-    var forcado = /[?&]ck=(kiwify|neon)\b/.exec(location.search); // só para conferir cada lado
+    var forcado = /[?&]ck=(kiwify|neon|cakto)\b/.exec(location.search); // só para conferir cada lado
     if (forcado) return (ladoSorteado = forcado[1]);
-    // Fora do Brasil vai sempre para a Kiwify: a NeonPay não cobra em outras moedas
-    if (!estaNoBrasil()) return (ladoSorteado = "kiwify");
+    if (!estaNoBrasil()) return (ladoSorteado = "cakto");
     if (t.modo === "pais") return (ladoSorteado = "neon");
     var guardado = "";
     try { guardado = localStorage.getItem("vg_ck") || ""; } catch (e) { /* sem storage: sorteia nesta visita */ }
-    ladoSorteado = guardado === "kiwify" || guardado === "neon" ? guardado : (Math.random() < t.neon ? "neon" : "kiwify");
+    // quem tinha ficado com "kiwify" no teste antigo é sorteado de novo
+    ladoSorteado = guardado === "cakto" || guardado === "neon" ? guardado : (Math.random() < (t.cakto == null ? 0.6 : t.cakto) ? "cakto" : "neon");
     try { localStorage.setItem("vg_ck", ladoSorteado); } catch (e) { /* ignore */ }
     return ladoSorteado;
   }
@@ -239,12 +240,13 @@
   // Link do checkout: UTMs do visitante + UTMs fixas do funil (só onde faltar) + botão clicado em utm_term
   function checkoutUrl(term) {
     var links = CFG.links || {};
-    var neon = ladoCheckout() === "neon";
-    var checkout = neon ? links.testeCheckout.link : links[D.checkoutKey || "checkoutMPR"];
+    var lado = ladoCheckout();
+    var neon = lado === "neon", cakto = lado === "cakto";
+    var checkout = neon ? links.testeCheckout.link : cakto ? links.testeCheckout.caktoLink : links[D.checkoutKey || "checkoutMPR"];
     if (!checkout) return "#";
     try {
       var u = new URL(VG.withUtms(checkout));
-      var fixed = (neon ? links.testeCheckout.utms : links[D.checkoutUtmsKey || "checkoutUtms"]) || {};
+      var fixed = (neon ? links.testeCheckout.utms : cakto ? links.testeCheckout.caktoUtms : links[D.checkoutUtmsKey || "checkoutUtms"]) || {};
       Object.keys(fixed).forEach(function (k) {
         if (!u.searchParams.has(k)) u.searchParams.set(k, fixed[k]);
       });
@@ -387,8 +389,13 @@
     var b = D.offer && D.offer.black;
     return !!(b && b.ate && Date.now() < Date.parse(b.ate));
   }
+  // Preço mostrado na oferta: cada checkout tem o seu parcelamento (config.js)
+  function ofertaChave() {
+    var lado = ladoCheckout();
+    return D.ofertaKey || (lado === "neon" ? "ofertaNeon" : lado === "cakto" ? "ofertaCakto" : "oferta");
+  }
   function precoAtual() {
-    return CFG[D.ofertaKey || (ladoCheckout() === "neon" ? "ofertaNeon" : "oferta")] || {};
+    return CFG[ofertaChave()] || {};
   }
   function blackBar(on) {
     if (!header) return;
@@ -907,7 +914,7 @@
 
     offer: function () {
       var s = D.offer;
-      var price = CFG[D.ofertaKey || (ladoCheckout() === "neon" ? "ofertaNeon" : "oferta")] || {};
+      var price = CFG[ofertaChave()] || {};
       var isMinor = optId("idade") === "menor" && !!s.minor;
       var ctaLabel = s.cta.replace("{preco}", price.precoVista || "").replace(/\s+POR\s*$/, "");
       // Preço à vista em destaque (verde, grande) e o parcelado embaixo

@@ -40,12 +40,18 @@ window.SITE_CONFIG = {
     // Desde 18/11: teste 50/50 por 3 dias entre NeonPay e Kiwify para quem está no Brasil (exterior sempre na Kiwify).
     // Cada visitante fica sempre no mesmo lado. Compare vendas ÷ cliques de cada lado no painel (Teste de checkout).
     // 19/11: fim do teste. NeonPay converteu melhor: Brasil volta 100% para a NeonPay, exterior segue na Kiwify.
+    // 07/12: a Kiwify saiu do quiz. Novo teste: 60% dos cliques vão para a Cakto (tem recuperação de carrinho
+    // por WhatsApp e cobra em dólar) e 40% para a NeonPay. Quem está fora do Brasil vai sempre para a Cakto.
+    // Para voltar a mandar todo o Brasil para a NeonPay, troque modo: "sorteio" por modo: "pais".
+    // Para mudar a divisão, altere "cakto" (0.6 = 60% Cakto, o resto NeonPay).
     testeCheckout: {
       ativo: true,
-      modo: "pais",
-      neon: 0.5,
+      modo: "sorteio",
+      cakto: 0.6,
       link: "https://checkout.neonpay.com.br/checkout/cmv6sesvu022k01of5d632afj?offer=VNOV5FS",
-      utms: { utm_campaign: "mpr", utm_content: "funil_quiz_neonpay", src: "quiz_mpr" }
+      utms: { utm_campaign: "mpr", utm_content: "funil_quiz_neonpay", src: "quiz_mpr" },
+      caktoLink: "https://pay.cakto.com.br/p3xa4j8_606924", // Cakto · MPV R$ 67 · Checkout Principal
+      caktoUtms: { utm_campaign: "mpr", utm_content: "funil_quiz_cakto", src: "quiz_mpr" }
     },
 
     // Repassa as UTMs do visitante para o link do funil (mantém a origem rastreável)
@@ -77,6 +83,13 @@ window.SITE_CONFIG = {
     precoDe: "R$ 297",
     precoVista: "R$ 67",
     parcelas: "12x de R$ 6,85"
+  },
+
+  /* ── Preço exibido na oferta para quem cai na Cakto no teste de checkout ── */
+  ofertaCakto: {
+    precoDe: "R$ 297",
+    precoVista: "R$ 67",
+    parcelas: "12x de R$ 6,46" // conferido no checkout da Cakto em 07/12
   },
 
   /* ── Formulário de aplicação da mentoria ── */

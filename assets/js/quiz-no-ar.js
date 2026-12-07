@@ -44,6 +44,8 @@
       if (!p) return;
       ["precoDe", "precoVista", "parcelas"].forEach(function (k) { if (preco[k]) p[k] = limpar(preco[k]); });
     });
+    // Cakto: acompanha o preço do painel, mas o parcelamento é o da própria Cakto (config.js)
+    if (C.ofertaCakto) ["precoDe", "precoVista"].forEach(function (k) { if (preco[k]) C.ofertaCakto[k] = limpar(preco[k]); });
     var https = /^https:\/\//i;
     C.links = C.links || {};
     if (https.test(links.brasil || "") && C.links.testeCheckout) C.links.testeCheckout.link = links.brasil;
@@ -57,7 +59,7 @@
     aberto = true;
     try { aplicar(quiz); } catch (e) { /* segue com a original */ }
     var s = document.createElement("script");
-    s.src = "/assets/js/quiz.js?v=14";
+    s.src = "/assets/js/quiz.js?v=15";
     document.body.appendChild(s);
   }
 
