@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>EditFlow AI | Vídeos que prendem, viralizam e vendem. Sem você aparecer</title>
+  <title>Fábrica de Reels | Vídeos que prendem, viralizam e vendem. Sem você aparecer</title>
   <meta name="description" content="Plugin para o Claude que cria vídeos sem rosto: você diz o assunto e recebe roteiro, animação em 12 estilos, legenda palavra por palavra e som. Sem câmera, sem editor.">
-  <meta name="theme-color" content="#07060d">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://www.ovictorgomes.com.br/editflow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Victor Gomes">
-  <meta property="og:title" content="EditFlow AI: vídeos que prendem, viralizam e vendem. Sem você aparecer ou editar.">
+  <meta property="og:title" content="Fábrica de Reels: vídeos que prendem, viralizam e vendem. Sem você aparecer ou editar.">
   <meta property="og:description" content="Diga o assunto e receba o vídeo animado pronto. Sem câmera, sem editor, sem mostrar o rosto.">
   <meta property="og:url" content="https://www.ovictorgomes.com.br/editflow">
   <meta property="og:image" content="https://www.ovictorgomes.com.br/assets/img/editflow/vsl-semrosto-poster.webp">
@@ -19,48 +19,42 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/editflow.css">
   <link rel="preload" as="image" href="assets/img/editflow/vsl-semrosto-poster.webp" fetchpriority="high">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/editflow.js" defer></script>
+  <script src="assets/js/editflow-editor.js" defer></script>
+  <script src="assets/js/editflow-pq.js" defer></script>
+  <script src="assets/js/editflow-oferta.js" defer></script>
 </head>
 <body class="ef">
   <!-- ─────────── 1-4 · Topo ─────────── -->
   <header class="ef-hero">
-    <div class="ef-marca ef-r">
-      <span class="ef-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 5h11M4 12h8M4 19h11"/><path d="M16 9l5 3-5 3z"/></svg>
-      </span>
-      <span>EditFlow <b>AI</b></span>
-    </div>
-    <p class="ef-tag ef-r"><span class="ef-dot"></span> Vídeos sem rosto, feitos dentro do Claude</p>
-    <h1 class="ef-r">Vídeos que prendem, viralizam e vendem. <em>Sem você <span class="ef-nq">aparecer ou editar.</span></em></h1>
-    <p class="ef-sub ef-r">Diga o assunto. O EditFlow AI cria roteiro, animação, legenda palavra por palavra e som dentro do Claude. Sem câmera, sem editor, sem mostrar o rosto. <strong>Você só aprova.</strong></p>
+    <p class="ef-tag ef-tag--caps ef-r"><span class="ef-dot"></span> Plug and play</p>
+    <h1 class="ef-r">Cole essa <i class="ef-ital">skill</i> na&nbsp;IA para <b>editar</b> seus <b>vídeos</b> com apenas&nbsp;um&nbsp;<b>clique.</b></h1>
+    <p class="ef-sub ef-r">Transforme o seu Claude numa verdadeira máquina de vídeos, com ou sem rosto: <strong>roteiro, animações, legendas e som</strong>, tudo no piloto automático. Você só aprova.</p>
 
     <div class="ef-vsl ef-r">
-      <video id="ef-vsl" src="assets/img/editflow/vsl-semrosto.mp4?v=1" poster="assets/img/editflow/vsl-semrosto-poster.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação do EditFlow AI"></video>
+      <video id="ef-vsl" src="assets/img/editflow/vsl-semrosto.mp4?v=1" poster="assets/img/editflow/vsl-semrosto-poster.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação da Fábrica de Reels"></video>
       <button class="ef-som" id="ef-som" type="button">🔊 Toque para ouvir</button>
-      <span class="ef-vsl__selo">ninguém na câmera · feito 100% pelo EditFlow AI</span>
+      <span class="ef-vsl__selo">ninguém na câmera · feito 100% pela Fábrica de Reels</span>
     </div>
 
-    <a class="ef-btn ef-r" href="#oferta">Quero o EditFlow <span aria-hidden="true">→</span></a>
-    <p class="ef-micro ef-r">R$ 47 · Pagamento único · 7 dias de garantia<br><span class="ef-micro__req">Requer computador e Claude Pro</span></p>
-    <ul class="ef-chips ef-r">
-      <li>🙈 Sem rosto</li><li>Sem gravar</li><li>12 estilos</li><li>Legenda dinâmica</li><li>Você só aprova</li>
-    </ul>
+    <a class="ef-btn ef-r" href="#oferta">QUERO A FÁBRICA DE REELS <span aria-hidden="true">→</span></a>
+
+  </header>
+
+  <main>
+    <!-- ─────────── Funciona com ─────────── -->
+    <a class="ef-desce" href="#ef-ia" aria-label="Role para ver como funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 
     <section class="ef-conv ef-demo">
-      <h2 class="ef-h2 ef-r">Editar virou <span class="ef-h2__roxo">conversa.</span></h2>
-      <p class="ef-demo__sub ef-r">Você escreve pro Claude como escreveria pra uma pessoa. Ele cria o vídeo inteiro, e você não precisa aparecer em nenhum momento.</p>
-      <ol class="ef-conv__passos ef-r" id="ef-conv-passos">
-        <li data-passo="1"><b>1</b>Solte o arquivo na conversa.</li>
-        <li data-passo="2"><b>2</b>Peça o vídeo, sem aparecer.</li>
-        <li data-passo="3"><b>3</b>O vídeo volta pronto.</li>
-      </ol>
-        <div class="ef-ia ef-r" id="ef-ia" aria-label="Exemplo de conversa: instalando o EditFlow AI e pedindo um vídeo">
+      <h2 class="ef-h2 ef-r">Você <i class="ef-ital">escreve</i>,<br>a IA <b>edita.</b></h2>
+      <p class="ef-demo__sub ef-r">Você arrasta o .zip pra IA e escreve do jeito que falaria com um editor. Depois, é só mandar o vídeo: ela entende e faz o resto.</p>
+        <div class="ef-ia ef-r" id="ef-ia" aria-label="Exemplo de conversa: instalando a Fábrica de Reels e pedindo um vídeo">
         <div class="ef-ia__topo">
           <span class="ef-ia__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
           <span class="ef-ia__nome"><b>Claude</b><small>app no computador</small></span>
@@ -76,72 +70,124 @@
         </div>
       </div>
 
-    </section>
-  </header>
-
-  <main>
-    <!-- ─────────── 3 · Abertura ─────────── -->
-    <section class="ef-sec ef-abertura ef-r">
-      <p>Você não precisa mostrar o rosto para postar todo dia.</p>
-      <p>Precisa de alguém que transforme a sua ideia em vídeo animado <strong>por você</strong>, no seu estilo, em minutos.</p>
-      <p>O EditFlow AI coloca esse criador de vídeos sem rosto dentro do Claude.</p>
+      <ol class="ef-tres" id="ef-conv-passos">
+        <li class="ef-r" data-passo="1" role="button" tabindex="0"><b>1</b><div><h3>Cole o arquivo na conversa.</h3><p>A IA instala tudo sozinha e avisa quando terminar.</p></div></li>
+        <li class="ef-r" data-passo="2" role="button" tabindex="0"><b>2</b><div><h3>Envie a gravação e peça o que quer.</h3><p>Em português, do seu jeito. Sem comando pra decorar.</p></div></li>
+        <li class="ef-r" data-passo="3" role="button" tabindex="0"><b>3</b><div><h3>Receba o vídeo pronto.</h3><p>Quer mudar algo? É só pedir ali mesmo.</p></div></li>
+      </ol>
     </section>
 
-    <!-- ─────────── Sem aparecer ─────────── -->
-    <section class="ef-sec ef-anon">
-      <div class="ef-anon__box ef-r">
-        <span class="ef-anon__selo">🙈 Feito pra quem não quer mostrar o rosto</span>
-        <h2 class="ef-h2">Três jeitos de criar <span>sem aparecer.</span></h2>
-        <p class="ef-anon__sub">O vídeo do topo desta página não tem ninguém na câmera. Escolha como você quer começar:</p>
-        <ul class="ef-anon__lista">
-          <li><b>✍️ Só um texto</b><span>Diga o assunto. Ele cria roteiro, animação, legenda e efeitos sonoros, sem rosto nenhum.</span></li>
-          <li><b>🔇 Sem a sua voz</b><span>Texto na tela e efeitos sonoros. Se quiser, põe a sua música por baixo.</span></li>
-          <li><b>🎙️ Só a sua voz</b><span>Grave um áudio no celular. Cada frase vira uma cena animada no tempo da sua fala.</span></li>
+    <!-- ─────────── Veja como funciona na prática ─────────── -->
+    <section class="ef-sec ef-prat">
+      <h2 class="ef-h2 ef-r">Veja como <i class="ef-ital">funciona</i><br>na prática</h2>
+      <p class="ef-centro ef-suave ef-r">Você só precisa subir o arquivo, enviar seu vídeo e o resto ela faz sozinha.</p>
+
+      <div class="ef-ed2 ef-r" id="ef-ed2" aria-label="Animação: a IA tira as pausas de um vídeo, cola as falas e escreve a legenda">
+        <div class="ef-ed2__topo">
+          <span class="ef-ed2__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <b>Editor automático</b>
+          <span class="ef-ed2__ia">Claude</span>
+        </div>
+        <div class="ef-ed2__pedido">
+          <span class="ef-ed2__voce">VOCÊ</span>
+          <span class="ef-ed2__txt"></span>
+          <span class="ef-ed2__env" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+        </div>
+        <div class="ef-ed2__meio">
+          <div class="ef-ed2__tela">
+            <video src="assets/img/editflow/editor-bruto.mp4" data-src="assets/img/editflow/editor-bruto.mp4" poster="assets/img/editflow/editor-poster.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="ef-ed2__leg"></span>
+          </div>
+          <ol class="ef-ed2__passos">
+            <li><i><s>1</s></i><span><b>Acha as pausas</b><small>Cada silêncio sai do vídeo</small></span></li>
+            <li><i><s>2</s></i><span><b>Cola as falas</b><small>Uma emenda na outra, sem vazio</small></span></li>
+            <li><i><s>3</s></i><span><b>Escreve a legenda</b><small>Cada palavra na hora que você fala</small></span></li>
+          </ol>
+        </div>
+        <div class="ef-ed2__tl">
+          <div class="ef-ed2__dur"><span>Duração</span><b>12,0 s</b></div>
+          <div class="ef-ed2__regua"><span></span><div><i>0:00</i><i>0:06</i><i>0:12</i></div></div>
+          <div class="ef-ed2__faixas">
+            <div class="ef-ed2__f" data-f="video"><label>Vídeo</label><div class="ef-ed2__trk"></div></div>
+            <div class="ef-ed2__f" data-f="leg"><label>Legenda</label><div class="ef-ed2__trk"></div></div>
+            <div class="ef-ed2__f" data-f="audio"><label>Áudio</label><div class="ef-ed2__trk"></div></div>
+            <div class="ef-ed2__area"><div class="ef-ed2__cabeca"><span>IA</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ef-fcom ef-r">
+        <p>Funciona com</p>
+        <ul>
+          <li><span><b>Claude</b> / Claude Code</span><i aria-hidden="true"></i></li>
+          <li><span><b>ChatGPT</b> / Codex</span><i aria-hidden="true"></i></li>
         </ul>
       </div>
     </section>
+    <!-- ─────────── Para quem é ─────────── -->
+    <section class="ef-sec ef-pq">
+      <p class="ef-eyebrow ef-r">PARA QUEM É</p>
+      <h2 class="ef-h2 ef-r">Gravar você grava.<br>O problema é <i class="ef-ital">editar</i>.</h2>
+      <p class="ef-centro ef-suave ef-r">Se você se identifica com uma dessas situações, a Fábrica de Reels foi feita para você.</p>
 
-    <!-- ─────────── Nichos sem rosto ─────────── -->
-    <section class="ef-sec">
-      <h2 class="ef-h2 ef-r">Ideias de canal <span>sem rosto</span></h2>
-      <p class="ef-centro ef-suave ef-r">É só copiar o pedido e trocar o assunto.</p>
-      <div class="ef-modos">
-        <article class="ef-r"><span>🧠</span><h3>Curiosidades</h3><p>"Faz um reel de 30s com 3 curiosidades sobre o oceano, estilo 3D."</p></article>
-        <article class="ef-r"><span>💰</span><h3>Finanças</h3><p>"Faz um reel de 30s sobre 3 hábitos de quem economiza, estilo gráfico subindo."</p></article>
-        <article class="ef-r"><span>🤖</span><h3>Tecnologia</h3><p>"Faz um reel de 25s sobre 3 sites de IA, estilo neon."</p></article>
-        <article class="ef-r"><span>📖</span><h3>Histórias</h3><p>"Conta em 40s a história de como surgiu o Pix, estilo quadro branco."</p></article>
-        <article class="ef-r"><span>🔥</span><h3>Motivação</h3><p>"Faz um reel de 20s com uma frase sobre disciplina, estilo texto impacto."</p></article>
-        <article class="ef-r"><span>🍳</span><h3>Receitas</h3><p>"Faz um passo a passo de 30s de bolo de caneca, estilo recorte de papel."</p></article>
-      </div>
+      <article class="ef-pq__item ef-r">
+        <div class="ef-pq__card" aria-hidden="true">
+          <div class="ef-pq__box">
+            <div class="ef-pq__top"><span>📱 Galeria · Vídeos</span><b>12 sem editar</b></div>
+            <div class="ef-pq__grade">
+              <div><i>▶</i><s></s><em>1:12</em></div>
+              <div><i>▶</i><s></s><em>0:48</em></div>
+              <div><i>▶</i><s></s><em>2:05</em></div>
+              <div><i>▶</i><s></s><em>0:59</em></div>
+              <div><i>▶</i><s></s><em>1:31</em></div>
+              <div><i>▶</i><s></s><em>0:37</em></div>
+            </div>
+            <div class="ef-pq__linha"><span>🗓️ Gravado há <b>3 semanas</b></span><b>92% cheio</b></div>
+            <div class="ef-pq__barra"><i style="width:92%"></i></div>
+          </div>
+        </div>
+        <h3>Tem vídeo gravado há<br>semanas no seu celular.</h3>
+        <p>Você gravou empolgado, mas só de pensar em abrir o CapCut, cortar cada respiro e legendar palavra por palavra... deixa pra amanhã.</p>
+      </article>
+
+      <article class="ef-pq__item ef-r">
+        <div class="ef-pq__card" aria-hidden="true">
+          <div class="ef-pq__box">
+            <div class="ef-pq__top"><span>🎬 reels_v3.mp4</span><span>😩</span></div>
+            <div class="ef-pq__hora"><div class="ef-pq__relogio"><i></i><i></i></div><b>18:00</b></div>
+            <div class="ef-pq__linha"><span>⏳ Editando 1 vídeo de 1 min</span><b>99%</b></div>
+            <div class="ef-pq__barra"><i style="width:99%"></i></div>
+          </div>
+        </div>
+        <h3>Perde a tarde inteira pra<br>editar um vídeo de 1 min.</h3>
+        <p>Cortar, ajustar a legenda, achar a música, exportar, ver um erro, exportar de novo. Quando termina, já não tem energia para gravar o próximo.</p>
+      </article>
+
+      <article class="ef-pq__item ef-r">
+        <div class="ef-pq__card ef-pq__card--azul" aria-hidden="true">
+          <div class="ef-pq__box">
+            <div class="ef-pq__top"><span class="ef-pq__caps">🧾 Editor · Freela</span><span>💸</span></div>
+            <div class="ef-pq__precos"><span>Vídeo 1 <b>R$ 150</b></span><span>Vídeo 2 <b>R$ 150</b></span><span>Vídeo 3 <b>R$ 150</b></span><span>Vídeo 4 <b>R$ 150</b></span><span>Vídeo 5 <b>R$ 150</b></span><span>Vídeo 6 <b>R$ 150</b></span><span>Vídeo 7 <b>R$ 150</b></span><span>Vídeo 8 <b>R$ 150</b></span></div>
+            <div class="ef-pq__linha ef-pq__linha--tracejada"><span>Total do mês</span><b>R$ 1.200</b></div>
+          </div>
+        </div>
+        <h3>Paga caro pra um editor,<br>ou posta de qualquer jeito.</h3>
+        <p>Editor bom custa caro e demora pra devolver. Sem ele, o vídeo sai sem legenda, sem corte, e some no feed.</p>
+      </article>
     </section>
 
-    <!-- ─────────── 5 · Dor ─────────── -->
-    <section class="ef-sec">
-      <h2 class="ef-h2 ef-r">Você quer postar. <span>Mas não quer aparecer.</span></h2>
-      <ul class="ef-dor">
-        <li class="ef-r">Trava só de pensar em ligar a câmera.</li>
-        <li class="ef-r">Vê canais sem rosto com animação e legenda dinâmica e não faz ideia de como fazem.</li>
-        <li class="ef-r">Tentou montar um vídeo animado e perdeu a tarde inteira no editor.</li>
-        <li class="ef-r">Já pensou em pagar um editor, mas R$ 100 por vídeo não fecha a conta.</li>
-        <li class="ef-r">Tem ideia de conteúdo todo dia, mas nenhum jeito rápido de virar vídeo.</li>
-      </ul>
-      <p class="ef-virada ef-r">O problema nunca foi o seu rosto. <strong>É a produção.</strong></p>
-    </section>
-
-    <!-- ─────────── Modos ─────────── -->
-    <section class="ef-sec">
-      <h2 class="ef-h2 ef-r">4 jeitos de criar</h2>
-      <div class="ef-modos">
-        <article class="ef-r"><span>✨</span><h3>Do zero</h3><p>Só o assunto, sem você aparecer. Roteiro e animação completos, com efeitos sonoros ou sem som.</p></article>
-        <article class="ef-r"><span>🔊</span><h3>Só voz</h3><p>Manda um áudio e cada frase vira uma cena animada, no tempo exato da sua fala.</p></article>
-        <article class="ef-r"><span>💡</span><h3>Me dá ideias</h3><p>Diga seu nicho e receba 3 roteiros com gancho pronto. Escolha um e ele faz.</p></article>
-        <article class="ef-r"><span>🎥</span><h3>Editar meu vídeo</h3><p>Se um dia quiser aparecer: ele tira silêncios e erros, dá zoom no seu rosto, legenda e anima as palavras-chave.</p></article>
+    <!-- ─────────── Faixa branca: a saída é uma só ─────────── -->
+    <section class="ef-branca">
+      <div class="ef-branca__bloco ef-r">
+        <h2>Nos três casos, a saída é uma só: você pede e a Fábrica de Reels edita.</h2>
+        <p>A IA foi treinada para cortar, legendar e animar. Você só diz o que quer.</p>
+        <a class="ef-btn" href="#oferta">QUERO A FÁBRICA DE REELS <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <!-- ─────────── Estilos (carrossel infinito) ─────────── -->
     <section class="ef-sec ef-sec--larga">
-      <h2 class="ef-h2 ef-r">12 estilos. Todos com a sua marca.</h2>
+      <h2 class="ef-h2 ef-r"><b>12 estilos.</b> Todos com a <i class="ef-ital">sua</i> marca.</h2>
       <p class="ef-centro ef-suave ef-r">Sua cor, sua fonte e seu @ salvos uma vez e usados em todo vídeo.</p>
       <div class="ef-carrossel-box">
         <div class="ef-carrossel" id="ef-carrossel" aria-label="Exemplos dos 12 estilos. Arraste para ver mais.">
@@ -156,81 +202,106 @@
     </section>
 
     <!-- ─────────── 7 · Benefícios ─────────── -->
-    <section class="ef-sec">
-      <h2 class="ef-h2 ef-r">O que muda no seu conteúdo</h2>
-      <ul class="ef-ben">
-        <li class="ef-r"><b>Feitos para prender até o fim.</b> Algo muda na tela a cada 3 segundos: é isso que segura o dedo.</li>
-        <li class="ef-r"><b>Horas viram minutos.</b> O vídeo que levava a tarde inteira sai enquanto você toma um café.</li>
-        <li class="ef-r"><b>Constância sem esforço.</b> Teve ideia? Em minutos ela vira um vídeo pronto para postar.</li>
-        <li class="ef-r"><b>Cara de profissional.</b> Animações e legenda que parecem feitas por editor, não por template.</li>
-        <li class="ef-r"><b>Zero curva de aprendizado.</b> Nada de linha do tempo ou keyframe. Você conversa em português.</li>
-        <li class="ef-r"><b>Seu estilo, sempre.</b> Sua marca em todo vídeo, sem configurar de novo.</li>
-        <li class="ef-r"><b>Os vídeos são seus.</b> Poste, venda e use em anúncios.</li>
-      </ul>
-    </section>
+    
 
     <!-- ─────────── O que você recebe (clicável) ─────────── -->
     <section class="ef-sec ef-rec" id="ef-rec">
-      <h2 class="ef-h2 ef-r">O que você recebe.</h2>
-      <p class="ef-demo__sub ef-r">Quatro peças. O acesso chega no seu e-mail, na hora.</p>
+      <p class="ef-eyebrow ef-r">PLUG AND PLAY</p>
+      <h2 class="ef-h2 ef-r">Configure em <i class="ef-ital">minutos.</i><br><b>Edite todo dia.</b></h2>
+      <p class="ef-demo__sub ef-r"><strong>7 aulas curtas.</strong><br>Só o que você precisa para configurar e começar a editar.</p>
       <div class="ef-rec__img ef-r" aria-hidden="true">
         <img data-ico="1" src="assets/img/editflow/ic-chip.webp" alt="" width="280" height="280" loading="lazy">
         <img data-ico="2" src="assets/img/editflow/ic-zip.webp" alt="" width="280" height="280" loading="lazy">
         <img data-ico="3" src="assets/img/editflow/ic-aulas.webp" alt="" width="280" height="280" loading="lazy">
         <img data-ico="4" src="assets/img/editflow/ic-bonus.webp" alt="" width="280" height="280" loading="lazy">
       </div>
-      <div class="ef-rec__lista" role="tablist" aria-label="O que vem no EditFlow AI">
-        <button class="ef-rec__item ef-r" type="button" role="tab" aria-selected="true" data-item="1"><b>EditFlow AI</b><span>A inteligência de edição dentro do Claude. Corta, legenda palavra por palavra, anima e põe som. 4 modos e 12 estilos com a sua marca.</span></button>
+      <div class="ef-rec__lista" role="tablist" aria-label="O que vem na Fábrica de Reels">
+        <button class="ef-rec__item ef-r" type="button" role="tab" aria-selected="true" data-item="1"><b>Fábrica de Reels</b><span>A inteligência de edição dentro do Claude. Corta, legenda palavra por palavra, anima e põe som. 4 modos e 12 estilos com a sua marca.</span></button>
         <button class="ef-rec__item ef-r" type="button" role="tab" aria-selected="false" data-item="2"><b>Arquivo .zip</b><span>Tudo que o Claude precisa pra editar de forma profissional. Você envia no app e ele se instala sozinho.</span></button>
         <button class="ef-rec__item ef-r" type="button" role="tab" aria-selected="false" data-item="3"><b>Área de membros + guia</b><span>Aula de instalação, guia em PDF com os problemas comuns e pedidos prontos pra copiar e colar.</span></button>
         <button class="ef-rec__item ef-r" type="button" role="tab" aria-selected="false" data-item="4"><b>Bônus: Pack de Ganchos Virais</b><span>30 ganchos e 5 roteiros prontos pra você fazer o primeiro vídeo hoje.</span></button>
       </div>
     </section>
 
+    <!-- ─────────── Quem criou ─────────── -->
+    <section class="ef-criador">
+      <div class="ef-criador__in">
+        <div class="ef-criador__foto ef-r">
+          <img src="assets/img/editflow/victor-grande.webp" alt="Victor Gomes, criador da Fábrica de Reels" width="720" height="828" decoding="async">
+        </div>
+        <div class="ef-criador__txt ef-r">
+          <p class="ef-criador__eyebrow">QUEM CRIOU A FÁBRICA</p>
+          <h2>Victor Gomes.</h2>
+          <a class="ef-criador__ig" href="https://www.instagram.com/somais1victor/" target="_blank" rel="noopener"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg></span>@somais1victor</a>
+          <p>A Fábrica de Reels é o mesmo arquivo que eu uso para editar os meus vídeos, como os que você viu nesta página: gravar, colar o vídeo na IA e pedir.</p>
+          <p>Eu transformei esse processo num arquivo plug and play pra você fazer o mesmo, sem precisar saber editar.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ─────────── 9 · Oferta (cartão premium preto e dourado) ─────────── -->
     <section class="ef-sec ef-oferta" id="oferta">
       <div class="ef-of ef-r">
-        <div class="ef-of__topo"><span><i class="ef-of__ponto"></i>Pagamento único</span><span class="ef-of__sem">sem mensalidade</span></div>
+        <div class="ef-of__topo"><span><i class="ef-of__ponto"></i>Edite seus vídeos com 1 clique</span></div>
         <div class="ef-of__corpo">
-          <div class="ef-of__prod">
-            <img src="assets/img/editflow/ic-chip.webp" alt="" width="64" height="64">
-            <div><b>EditFlow AI</b><span>A inteligência de edição dentro do seu Claude</span></div>
+          <div class="ef-of__fluxo" aria-hidden="true">
+            <svg class="ef-of__fios" viewBox="0 0 340 200" preserveAspectRatio="none">
+              <path d="M78 86 H126"/><path d="M78 114 H126"/>
+              <path d="M214 90 C236 90 236 52 256 52"/><path d="M214 110 C236 110 236 148 256 148"/>
+            </svg>
+            <div class="ef-of__pasta"><svg viewBox="0 0 64 56"><path class="ef-of__folha" d="M12 10h18l3 4h19v8H12z"/><path class="ef-of__folha ef-of__folha--b" d="M16 6h20v10H16z"/><path d="M4 14a4 4 0 0 1 4-4h14l5 6h29a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg><small>Seus vídeos</small></div>
+            <div class="ef-of__chip"><img src="assets/img/editflow/ic-chip.webp" alt="" width="104" height="104"><small>Arquivo Editor</small></div>
+            <div class="ef-of__ia ef-of__ia--a"><b>Claude</b></div>
+            <div class="ef-of__ia ef-of__ia--b"><b>Codex</b></div>
           </div>
-          <div class="ef-of__modo" role="group" aria-label="Forma de pagamento">
-            <button type="button" data-pag="vista" aria-pressed="true">À vista</button>
-            <button type="button" data-pag="parc" aria-pressed="false">Parcelado</button>
+
+          <h3 class="ef-of__nome"><span class="ef-of__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>Fábrica de <i>Reels</i></h3>
+          <p class="ef-of__desc">Cole o arquivo na sua IA e edite seus Reels com cortes, legendas e animações, só pedindo em português.</p>
+
+          <div class="ef-of__preco2">
+            <p class="ef-of__de">de <s>R$ 197</s> por</p>
+            <p class="ef-of__grande" id="ef-preco-grande" aria-label="R$ 47"><small>R$</small><b>47</b><small>,00</small></p>
+            <p class="ef-of__sub">pagamento único, ou em até 11x de R$ 5,24 no cartão</p>
           </div>
-          <div class="ef-of__preco" data-mostra="vista">
-            <p class="ef-of__de">De <s>R$ 97</s> <em>51% OFF</em></p>
-            <p class="ef-of__valor"><small>R$</small>47</p>
-            <p class="ef-of__sub">no Pix ou no cartão, uma vez só</p>
-          </div>
-          <div class="ef-of__preco" data-mostra="parc" hidden>
-            <p class="ef-of__de">De <s>R$ 97</s> <em>51% OFF</em></p>
-            <p class="ef-of__valor ef-of__valor--parc"><small>11x</small>R$ 5,24</p>
-            <p class="ef-of__sub">no cartão de crédito</p>
-          </div>
-          <a class="ef-of__btn" href="#" data-link="checkoutPluginPlay" data-track="checkoutClick" data-clique="pluginplay">Quero o EditFlow AI <span aria-hidden="true">→</span></a>
-          <p class="ef-of__prova">🎬 O vídeo do topo desta página foi 100% feito pelo EditFlow AI</p>
-          <div class="ef-of__bonus">
-            <img src="assets/img/editflow/ic-bonus.webp" alt="" width="84" height="84" loading="lazy">
-            <div><small>Bônus</small><b>Pack de Ganchos Virais</b><span>30 ganchos e 5 roteiros prontos pra fazer o primeiro vídeo hoje.</span></div>
-          </div>
+
+          <a class="ef-of__btn" href="#" data-link="checkoutPluginPlay" data-track="checkoutClick" data-clique="pluginplay">QUERO A FÁBRICA DE REELS <span aria-hidden="true">→</span></a>
+          <p class="ef-of__ia-nota">Claude ou Codex contratados à parte</p>
+
+          <p class="ef-of__rot2"><span>O que você recebe</span></p>
+          <ul class="ef-of__lista">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Arquivo Fábrica de Reels (plug and play)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>7 aulas curtas de configuração e uso</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Funciona no Claude e no Codex</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Cortes, legendas e animações automáticas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Bônus: Pack de Ganchos Virais (30 ganchos e 5 roteiros)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Acesso na hora, por e-mail</li>
+          </ul>
+
           <div class="ef-of__notas">
             <p><strong>Acesso imediato, liberado no seu e-mail.</strong></p>
             <p>Pagamento por Pix ou cartão.</p>
-            <p>Funciona no computador (Mac ou Windows) com o app do Claude no plano Pro ou superior. Essa assinatura é paga à parte, direto na Anthropic. Não roda no celular.</p>
+            <p>Funciona no computador (Mac ou Windows) com o app do Claude no plano Pro ou superior, ou com o Codex. Essa assinatura é paga à parte, direto na empresa da IA. Não roda no celular.</p>
           </div>
-          <p class="ef-of__rot">O que vem</p>
-          <ul class="ef-of__vem">
-            <li><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>EditFlow AI</b><span>Corta, legenda palavra por palavra, anima e põe som. 12 estilos com a sua marca.</span></div></li>
-            <li><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 9h1M11 12h1M11 15h1"/></svg><div><b>Arquivo .zip</b><span>Tudo que o Claude precisa pra editar de forma profissional.</span></div></li>
-            <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5zM8 21h8"/></svg><div><b>Área de membros + guia</b><span>Aula de instalação, guia em PDF e pedidos prontos.</span></div></li>
-            <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Acesso na hora, por e-mail</b><span>Compra aprovada, acesso liberado.</span></div></li>
-          </ul>
           <div class="ef-of__garantia">
-            <b><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia de 7 dias</b>
-            <p>Se não funcionar pra você ou se você não gostar, peça o reembolso. Você recebe 100% de volta.</p>
+            <div class="ef-selo" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="ef-selo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f0ff"/><stop offset=".55" stop-color="#c4baf5"/><stop offset="1" stop-color="#8f82da"/></linearGradient>
+                  <path id="ef-selo-c" d="M100 100 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/>
+                </defs>
+                <g class="ef-selo__gira">
+                  <polygon points="100.0,2.0 106.5,9.2 113.9,3.0 119.3,11.1 127.6,6.0 131.8,14.7 140.7,10.9 143.6,20.1 153.0,17.6 154.5,27.2 164.2,25.9 164.3,35.7 174.1,35.8 172.8,45.5 182.4,47.0 179.9,56.4 189.1,59.3 185.3,68.2 194.0,72.4 188.9,80.7 197.0,86.1 190.8,93.5 198.0,100.0 190.8,106.5 197.0,113.9 188.9,119.3 194.0,127.6 185.3,131.8 189.1,140.7 179.9,143.6 182.4,153.0 172.8,154.5 174.1,164.2 164.3,164.3 164.2,174.1 154.5,172.8 153.0,182.4 143.6,179.9 140.7,189.1 131.8,185.3 127.6,194.0 119.3,188.9 113.9,197.0 106.5,190.8 100.0,198.0 93.5,190.8 86.1,197.0 80.7,188.9 72.4,194.0 68.2,185.3 59.3,189.1 56.4,179.9 47.0,182.4 45.5,172.8 35.8,174.1 35.7,164.3 25.9,164.2 27.2,154.5 17.6,153.0 20.1,143.6 10.9,140.7 14.7,131.8 6.0,127.6 11.1,119.3 3.0,113.9 9.2,106.5 2.0,100.0 9.2,93.5 3.0,86.1 11.1,80.7 6.0,72.4 14.7,68.2 10.9,59.3 20.1,56.4 17.6,47.0 27.2,45.5 25.9,35.8 35.7,35.7 35.8,25.9 45.5,27.2 47.0,17.6 56.4,20.1 59.3,10.9 68.2,14.7 72.4,6.0 80.7,11.1 86.1,3.0 93.5,9.2" fill="url(#ef-selo-g)"/>
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(11,10,19,.35)" stroke-width="1.2"/>
+                  <text><textPath href="#ef-selo-c" startOffset="0">SATISFAÇÃO OU REEMBOLSO ★ 7 DIAS DE GARANTIA ★</textPath></text>
+                </g>
+                <circle cx="100" cy="100" r="46" fill="#0b0a13" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+                <text x="100" y="108" class="ef-selo__n">7</text>
+                <text x="100" y="128" class="ef-selo__d">DIAS</text>
+              </svg>
+            </div>
+            <b>7 dias de garantia</b>
+            <p>Teste a Fábrica de Reels nos seus vídeos. Se não for pra você, peça o reembolso em até 7 dias e receba 100% de volta.</p>
+            <a class="ef-of__btn" href="#" data-link="checkoutPluginPlay" data-track="checkoutClick" data-clique="pluginplay">QUERO A FÁBRICA DE REELS <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -243,7 +314,7 @@
         <article class="ef-r"><h3>"Mas eu tenho que pagar o Claude Pro."</h3><p>Tem, e ele já vale por si: você ganha um assistente que escreve, pesquisa e agora edita os seus vídeos. Um único vídeo encomendado a um editor custa mais que um mês de Claude.</p></article>
         <article class="ef-r"><h3>"Mas eu não sei instalar nada."</h3><p>Você envia um arquivo no app e escreve "instala pra mim". O próprio Claude instala o resto. Tem guia passo a passo e aula de instalação.</p></article>
         <article class="ef-r"><h3>"Mas vai ficar com cara de IA."</h3><p>Você escolhe o estilo, a cor e a fonte, aprova o roteiro e a prévia, e pede ajustes à vontade. O resultado é do seu jeito.</p></article>
-        <article class="ef-r"><h3>"Mas vídeo sem rosto funciona?"</h3><p>Tem canal sem rosto em praticamente todo nicho. O que segura a pessoa no vídeo é algo mudando na tela a cada 3 segundos: animação, legenda e corte. É isso que o EditFlow faz. O resto é constância, e constância fica fácil quando o vídeo sai em minutos.</p></article>
+        <article class="ef-r"><h3>"Mas vídeo sem rosto funciona?"</h3><p>Tem canal sem rosto em praticamente todo nicho. O que segura a pessoa no vídeo é algo mudando na tela a cada 3 segundos: animação, legenda e corte. É isso que a Fábrica de Reels faz. O resto é constância, e constância fica fácil quando o vídeo sai em minutos.</p></article>
         <article class="ef-r"><h3>"Mas eu só tenho celular."</h3><p>Aí ainda não é para você: a edição roda no computador. Depois é só mandar o MP4 para o celular e postar.</p></article>
       </div>
     </section>
@@ -262,7 +333,7 @@
       <h2 class="ef-h2 ef-r">Perguntas frequentes</h2>
       <div class="ef-faq">
         <details class="ef-r"><summary>Quanto tempo leva para fazer um vídeo?</summary><p>Você gasta 2 a 3 minutos pedindo e aprovando. O computador grava o vídeo em 1 a 3 minutos para cada 30 segundos de vídeo.</p></details>
-        <details class="ef-r"><summary>Serve para quem nunca editou nada?</summary><p>Foi feito para isso. Você conversa em português; o EditFlow AI faz toda a parte técnica.</p></details>
+        <details class="ef-r"><summary>Serve para quem nunca editou nada?</summary><p>Foi feita para isso. Você conversa em português; a Fábrica de Reels faz toda a parte técnica.</p></details>
         <details class="ef-r"><summary>Funciona no celular?</summary><p>Não. Ele roda no app do Claude para computador (Windows ou Mac). Depois você manda o vídeo pronto para o celular e posta.</p></details>
         <details class="ef-r"><summary>Preciso de algum plano do Claude?</summary><p>Sim, o Claude Pro ou superior, assinado direto na Anthropic. O plano grátis não roda plugins.</p></details>
         <details class="ef-r"><summary>Como recebo e instalo?</summary><p>O acesso chega no seu e-mail na hora. Na área de membros você baixa o arquivo, envia em Configurações → Plugins no app do Claude e escreve "instala pra mim". Leva uns 10 minutos.</p></details>
@@ -277,16 +348,15 @@
     <section class="ef-sec ef-fim">
       <h2 class="ef-r">Seu primeiro vídeo sem rosto pode sair <em>ainda hoje.</em></h2>
       <p class="ef-r ef-suave">Sem câmera. Sem editor. Sem aparecer. Você pede, aprova e posta.</p>
-      <a class="ef-btn ef-btn--grande ef-r" href="#oferta">Quero o EditFlow AI por R$ 47 <span aria-hidden="true">→</span></a>
-      <p class="ef-ps ef-r"><strong>P.S.:</strong> um único vídeo animado encomendado custa mais que o EditFlow AI inteiro. E você ainda tem 7 dias para testar sem risco nenhum.</p>
+      <a class="ef-btn ef-btn--grande ef-r" href="#oferta">Quero a Fábrica de Reels por R$ 47 <span aria-hidden="true">→</span></a>
+      <p class="ef-ps ef-r"><strong>P.S.:</strong> um único vídeo animado encomendado custa mais que a Fábrica de Reels inteira. E você ainda tem 7 dias para testar sem risco nenhum.</p>
     </section>
   </main>
 
   <footer class="ef-rodape">
-    <p>© 2026 Victor Gomes. Claude é um produto da Anthropic. O EditFlow AI é um produto independente, sem vínculo com a Anthropic.</p>
+    <p>© 2026 Victor Gomes. Claude é um produto da Anthropic. A Fábrica de Reels é um produto independente, sem vínculo com a Anthropic.</p>
     <p><a href="termos">Termos de uso</a> · <a href="privacidade">Privacidade</a></p>
   </footer>
 
-  <a class="ef-fixo" href="#oferta" id="ef-fixo" aria-label="Quero o EditFlow AI por R$ 47"><span class="ef-fixo__preco"><small>de <s>R$ 97</s></small><b>R$ 47</b></span><span class="ef-fixo__btn">Quero o EditFlow</span></a>
 </body>
 </html>

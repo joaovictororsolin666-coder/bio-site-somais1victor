@@ -137,38 +137,56 @@
         if (v.paused) { v.play(); bt.innerHTML = icPausa; } else { v.pause(); bt.innerHTML = icPlay; }
       });
     };
-    var roteiro = function (r) {
-      caixa.innerHTML = ""; digita.textContent = ""; campo.className = "ef-ia__campo"; digita.classList.remove("ef-cursor");
+    var FRASE = "Faz um reel sobre IA que vende. Não quero aparecer.";
+    var limpa = function () { caixa.innerHTML = ""; digita.textContent = ""; campo.className = "ef-ia__campo"; digita.classList.remove("ef-cursor"); };
+    var pre = function (ate) {
+      msg(svgArq + "<span><b>fabrica-de-reels.zip</b><small>Arquivo zip</small></span>", "ef-ia__m--eu ef-ia__m--arq");
+      msg("Recebi. Vou instalar a Fábrica de Reels aqui.");
+      msg("Instalado ✅ Me diz qual vídeo você quer.");
+      if (ate >= 3) { msg(FRASE, "ef-ia__m--eu"); msg("Fiz roteiro, animação, legenda e som. Ninguém aparece. Ficou assim 👇"); }
+    };
+    var etapa1 = function (r) {
       setPasso(1, "Solte o arquivo");
       return esperar(700, r)
-        .then(function () { msg(svgArq + "<span><b>editflow-ai.zip</b><small>Arquivo zip</small></span>", "ef-ia__m--eu ef-ia__m--arq"); return esperar(500, r); })
-        .then(function () { return ia_diz("Recebi. Vou instalar o EditFlow AI aqui.", r); })
-        .then(function () { return ia_diz("Instalado ✅ Me diz qual vídeo você quer.", r); })
-        .then(function () {
-          setPasso(2, "Peça o vídeo");
-          digita.classList.add("ef-cursor");
-          var frase = "Faz um reel sobre IA que vende. Não quero aparecer.", i = 0;
-          var letra = function () {
-            if (i >= frase.length) return esperar(400, r);
-            digita.textContent = frase.slice(0, ++i);
-            if (i === 1) campo.classList.add("ef-pronto-enviar");
-            return esperar(36, r).then(letra);
-          };
-          return letra();
-        })
+        .then(function () { msg(svgArq + "<span><b>fabrica-de-reels.zip</b><small>Arquivo zip</small></span>", "ef-ia__m--eu ef-ia__m--arq"); return esperar(500, r); })
+        .then(function () { return ia_diz("Recebi. Vou instalar a Fábrica de Reels aqui.", r); })
+        .then(function () { return ia_diz("Instalado ✅ Me diz qual vídeo você quer.", r); });
+    };
+    var etapa2 = function (r) {
+      setPasso(2, "Peça o vídeo");
+      digita.classList.add("ef-cursor");
+      var i = 0;
+      var letra = function () {
+        if (i >= FRASE.length) return esperar(400, r);
+        digita.textContent = FRASE.slice(0, ++i);
+        if (i === 1) campo.classList.add("ef-pronto-enviar");
+        return esperar(36, r).then(letra);
+      };
+      return letra()
         .then(function () { enviar.classList.add("ef-clica"); return esperar(160, r); })
         .then(function () {
           enviar.classList.remove("ef-clica");
           msg(digita.textContent, "ef-ia__m--eu");
           digita.textContent = ""; digita.classList.remove("ef-cursor"); campo.className = "ef-ia__campo";
           return ia_diz("Fiz roteiro, animação, legenda e som. Ninguém aparece. Ficou assim 👇", r);
-        })
-        .then(function () { setPasso(3, "O vídeo volta pronto"); balaoVideo(); return esperar(11500, r); });
+        });
     };
-    var iniciar = function () {
+    var etapa3 = function (r) { setPasso(3, "O vídeo volta pronto"); balaoVideo(); return esperar(11500, r); };
+    var roteiro = function (r, de) {
+      limpa();
+      if (de === 3) { pre(3); return etapa3(r); }
+      if (de === 2) { pre(2); return etapa2(r).then(function () { return etapa3(r); }); }
+      return etapa1(r).then(function () { return etapa2(r); }).then(function () { return etapa3(r); });
+    };
+    var iniciar = function (de) {
       var r = ++rodada; rodando = true;
-      roteiro(r).then(function () { if (r === rodada) iniciar(); }, function () {});
+      roteiro(r, de || 1).then(function () { if (r === rodada) iniciar(); }, function () {});
     };
+    passosLista.forEach(function (li) {
+      var vai = function () { setPausado(false); visivel = true; iniciar(+li.dataset.passo); };
+      li.addEventListener("click", vai);
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } });
+    });
     var setPausado = function (v) {
       pausado = v;
       btPausa.setAttribute("aria-label", v ? "Continuar" : "Pausar");
@@ -177,7 +195,7 @@
     btPausa.addEventListener("click", function () { setPausado(!pausado); });
     ia.querySelector('[data-acao="repete"]').addEventListener("click", function () { setPausado(false); visivel = true; iniciar(); });
     if (semMov) {
-      msg(svgArq + "<span><b>editflow-ai.zip</b><small>Arquivo zip</small></span>", "ef-ia__m--eu ef-ia__m--arq");
+      msg(svgArq + "<span><b>fabrica-de-reels.zip</b><small>Arquivo zip</small></span>", "ef-ia__m--eu ef-ia__m--arq");
       msg("Instalado ✅ Me diz qual vídeo você quer.");
       msg("Faz um reel sobre IA que vende. Não quero aparecer.", "ef-ia__m--eu");
       setPasso(3, "O vídeo volta pronto"); balaoVideo();
@@ -222,7 +240,7 @@
     modo = m; t = 0;
     ed.classList.toggle("ef-modo-pronto", m === "pronto");
     botoes.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.modo === m)); });
-    tit.textContent = m === "pronto" ? "Assim o EditFlow entrega." : "Assim a gravação chegou.";
+    tit.textContent = m === "pronto" ? "Assim a Fábrica de Reels entrega." : "Assim a gravação chegou.";
     rot.textContent = m === "pronto" ? "Pronta para postar" : "Gravação bruta";
     total.textContent = mmss(Math.round(TOT[m]));
   };
@@ -367,7 +385,7 @@
       var antes = modo; modo = m;
       tl.classList.toggle("ef-modo-bruto", m === "bruto");
       botoes.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.modo === m)); });
-      tit.textContent = m === "bruto" ? "Assim a gravação chegou." : "Assim o EditFlow entregou.";
+      tit.textContent = m === "bruto" ? "Assim a gravação chegou." : "Assim a Fábrica de Reels entregou.";
       rot.textContent = m === "bruto" ? "Gravação bruta · só a voz" : "Pronto para postar";
       total.textContent = mmss(m === "bruto" ? D.durBruto : D.dur);
       if (m === "bruto") {
