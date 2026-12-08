@@ -44,7 +44,7 @@ body.ef {
 
 .ef-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 340px; padding: 16px 20px;
   border-radius: 16px; background: var(--grad); color: #0b0716; font-weight: 800; font-size: 16px; text-decoration: none;
-  box-shadow: 0 16px 44px -14px rgba(139, 92, 246, .9); animation: ef-pulsa 1.8s ease-in-out infinite; }
+  box-shadow: 0 16px 44px -14px rgba(139, 92, 246, .9); animation: ef-pulsa 2.6s ease-in-out infinite; }
 .ef-btn:active { transform: scale(.98); }
 .ef-btn--grande { padding: 18px 20px; font-size: 17px; max-width: 360px; }
 @media (prefers-reduced-motion: reduce) { .ef-btn, .ef-som, .ef-dot { animation: none; } }
@@ -697,10 +697,10 @@ body.ef {
 
 
 /* botão do bloco preto: pulsa pra chamar o clique */
-.ef .ef-branca__bloco .ef-btn { animation: ef-pulsa 1.8s ease-in-out infinite; }
+.ef .ef-branca__bloco .ef-btn { animation: ef-pulsa 2.6s ease-in-out infinite; }
 @keyframes ef-pulsa {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139,92,246,.55), 0 10px 30px -10px rgba(139,92,246,.6); }
-  50% { transform: scale(1.035); box-shadow: 0 0 0 14px rgba(139,92,246,0), 0 14px 40px -8px rgba(34,211,238,.55); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139,92,246,.3), 0 10px 30px -10px rgba(139,92,246,.55); }
+  50% { transform: scale(1.015); box-shadow: 0 0 0 9px rgba(139,92,246,0), 0 12px 34px -10px rgba(34,211,238,.4); }
 }
 @media (prefers-reduced-motion: reduce) { .ef .ef-branca__bloco .ef-btn { animation: none; } }
 
@@ -800,9 +800,9 @@ body.ef {
 
 /* botão da oferta: verde e pulsante */
 .ef .ef-of__btn { background: linear-gradient(135deg, #4ade80, #22c55e); color: #04140a; text-shadow: none;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 34px -12px rgba(74,222,128,.7); animation: ef-pulsa-verde 1.8s ease-in-out infinite; }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 14px 34px -12px rgba(74,222,128,.7); animation: ef-pulsa-verde 2.6s ease-in-out infinite; }
 @keyframes ef-pulsa-verde {
-  0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 0 rgba(74,222,128,.55), 0 14px 34px -12px rgba(74,222,128,.7); }
-  50% { transform: scale(1.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 14px rgba(74,222,128,0), 0 18px 40px -8px rgba(74,222,128,.8); }
+  0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 0 rgba(74,222,128,.3), 0 14px 34px -12px rgba(74,222,128,.6); }
+  50% { transform: scale(1.015); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 9px rgba(74,222,128,0), 0 16px 36px -10px rgba(74,222,128,.6); }
 }
 @media (prefers-reduced-motion: reduce) { .ef .ef-of__btn { animation: none; } }
