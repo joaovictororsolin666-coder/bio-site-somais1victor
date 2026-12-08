@@ -575,7 +575,7 @@ function igFxPadrao_() {
       { id: 's2', tipo: 'segue', x: 1660, y: 380 },
       { id: 'm4', tipo: 'mensagem', x: 2000, y: 560, texto: 'Ainda não apareceu que você me segue 😅 Segue o perfil e toca em "Seguindo" de novo ↓', botao: 'respostas', respostas: ['Seguindo'], links: [] },
       { id: 'm3', tipo: 'mensagem', x: 2000, y: 60, texto: 'Pronto! Aqui estão os links ↓\n\n💰 Renda sem aparecer: venda produto digital ou monte um perfil de cortes ou dark, sem mostrar o rosto.\n\n🎬 Editar com IA: seus vídeos cortados, legendados e animados sozinhos, sem você editar nada.',
-        botao: 'link', respostas: [], links: [{ titulo: '💰 SEM APARECER', url: 'https://www.ovictorgomes.com.br/quiz?utm_source=instagram&utm_medium=direct&utm_campaign=vicchat' }, { titulo: '🎬 EDITAR COM IA', url: 'https://www.ovictorgomes.com.br/editflow?utm_source=instagram&utm_medium=direct&utm_campaign=vicchat' }] }
+        botao: 'link', respostas: [], links: [{ titulo: '💰 SEM APARECER', url: 'https://www.ovictorgomes.com.br/quiz?utm_source=instagram&utm_medium=direct&utm_campaign=vicchat' }, { titulo: '🎬 EDITAR COM IA', url: 'https://www.ovictorgomes.com.br/fabrica?utm_source=instagram&utm_medium=direct&utm_campaign=vicchat' }] }
     ],
     ligas: [
       { de: 'g', saida: 'prox', para: 'a' }, { de: 'a', saida: 'prox', para: 'm1' }, { de: 'm1', saida: 'b0', para: 's1' },
