@@ -214,7 +214,7 @@
     var caixa = document.createElement("div");
     caixa.className = "vc-modal";
     caixa.innerHTML = '<form class="vc-modal__caixa" style="max-width:440px;grid-template-rows:auto" role="dialog" aria-modal="true" aria-label="Nova automação"><h3>Nova automação</h3>' +
-      '<label class="fe-campo"><span>Nome</span><input class="vc-input" maxlength="60" required placeholder="Ex.: Reel do EditFlow → link" data-nome></label>' +
+      '<label class="fe-campo"><span>Nome</span><input class="vc-input" maxlength="60" required placeholder="Ex.: Reel da Fábrica de Reels → link" data-nome></label>' +
       '<p class="vc-muted">Ela começa pausada. Depois você escolhe os vídeos (todos ou só os que quiser), as palavras-chave e as mensagens.</p>' +
       '<div class="vc-modal__rodape"><span></span><span><button type="button" class="vc-btn vc-btn--ghost" data-x>Cancelar</button> <button type="submit" class="vc-btn vc-btn--primary">Criar automação</button></span></div></form>';
     document.body.appendChild(caixa);
