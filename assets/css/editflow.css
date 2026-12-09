@@ -827,3 +827,15 @@ body.ef {
 .ef .ef-ed2__leg i::after { content: ""; position: absolute; inset: -3px; pointer-events: none;
   background: linear-gradient(#fff,#fff) 1px 1px / 3px 3px no-repeat, linear-gradient(#fff,#fff) calc(100% - 1px) 1px / 3px 3px no-repeat, linear-gradient(#fff,#fff) 1px calc(100% - 1px) / 3px 3px no-repeat, linear-gradient(#fff,#fff) calc(100% - 1px) calc(100% - 1px) / 3px 3px no-repeat,
     linear-gradient(#8b5cf6,#8b5cf6) 0 0 / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 100% 0 / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 0 100% / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 100% 100% / 5px 5px no-repeat; }
+
+/* demo do editor: seletor de modo (com rosto / sem aparecer) e cenas da animação */
+.ef .ef-ed2__modos { display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 22px auto 0; padding: 4px; border-radius: 999px; background: #111016; border: 1px solid rgba(255,255,255,.1); }
+.ef .ef-ed2__modo { appearance: none; border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px; background: transparent; color: #a5a2ba; font: 800 13.5px 'Manrope', sans-serif; transition: background .25s, color .25s, box-shadow .25s; }
+.ef .ef-ed2__modo[aria-selected="true"] { background: linear-gradient(180deg, #8b5cf6, #6d3fe0); color: #fff; box-shadow: 0 4px 16px -4px rgba(139,92,246,.8); }
+.ef .ef-ed2__modo:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+.ef .ef-ed2__modos + .ef-ed2 { margin-top: 14px; }
+.ef .ef-ed2.ef-anim .ef-ed2__f[data-f="video"] .ef-ed2__seg::before { background-image: url(../img/editflow/editor-anim-tira.webp); }
+.ef .ef-ed2__seg.ef-oculto { opacity: 0; }
+.ef .ef-ed2__seg.ef-oculto.ef-vivo { opacity: 1; }
+.ef .ef-ed2.ef-anim .ef-ed2__f[data-f="video"] .ef-ed2__seg { margin-right: 2px; }
+.ef .ef-ed2.ef-anim .ef-ed2__f[data-f="video"] .ef-ed2__seg:last-child { margin-right: 0; }

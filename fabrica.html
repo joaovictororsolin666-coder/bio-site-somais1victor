@@ -25,12 +25,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/editflow.css?v=13">
+  <link rel="stylesheet" href="assets/css/editflow.css?v=14">
   <link rel="preload" as="image" href="assets/img/editflow/vsl-fabrica-poster.webp" fetchpriority="high">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/editflow.js?v=5" defer></script>
-  <script src="assets/js/editflow-editor.js?v=3" defer></script>
+  <script src="assets/js/editflow-editor.js?v=4" defer></script>
   <script src="assets/js/editflow-pq.js" defer></script>
 </head>
 <body class="ef">
@@ -85,7 +85,11 @@
       <h2 class="ef-h2 ef-r">Veja como <i class="ef-ital">funciona</i><br>na prática</h2>
       <p class="ef-centro ef-suave ef-r">Você só precisa subir o arquivo, enviar seu vídeo e o resto ela faz sozinha.</p>
 
-      <div class="ef-ed2 ef-r" id="ef-ed2" aria-label="Animação: a IA tira as pausas de um vídeo, cola as falas e escreve a legenda">
+      <div class="ef-ed2__modos ef-r" role="tablist" aria-label="Escolha o tipo de vídeo da demonstração">
+        <button class="ef-ed2__modo" type="button" role="tab" data-modo="rosto" aria-selected="true">Com o meu rosto</button>
+        <button class="ef-ed2__modo" type="button" role="tab" data-modo="anim" aria-selected="false">Sem aparecer</button>
+      </div>
+      <div class="ef-ed2 ef-r" id="ef-ed2" aria-label="Animação: a IA edita um vídeo seu ou cria um vídeo só de animação, com roteiro, legenda e som">
         <div class="ef-ed2__topo">
           <span class="ef-ed2__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
           <b>Editor automático</b>
