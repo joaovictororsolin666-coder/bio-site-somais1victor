@@ -793,9 +793,9 @@ body.ef {
 .ef .ef-of__garantia > b { display: block; margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #fff; }
 .ef .ef-of__garantia > p { margin: 0 auto 22px; max-width: 320px; font-size: 15.5px; line-height: 1.5; color: #a5a2ba; }
 @media (prefers-reduced-motion: reduce) { .ef .ef-selo__gira { animation: none; } }
-.ef .ef-selo__gira text { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; fill: #07060d; }
-.ef .ef-selo__d { fill: #4ade80; }
-.ef .ef-selo { filter: drop-shadow(0 10px 26px rgba(139,92,246,.45)) drop-shadow(0 0 2px rgba(255,255,255,.25)); }
+.ef .ef-selo__gira text { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; fill: #fff; }
+.ef .ef-selo__d { fill: #fff; }
+.ef .ef-selo { filter: drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(255,255,255,.2)); }
 
 /* título do topo: fluido e equilibrado em qualquer largura de celular */
 .ef .ef-hero h1 { font-size: clamp(27px, 8.6vw, 46px); line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; max-width: 14em; margin-left: auto; margin-right: auto; }
