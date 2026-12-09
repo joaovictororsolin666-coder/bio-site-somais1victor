@@ -489,13 +489,32 @@
   };
   mede();
   window.addEventListener("resize", function () { mede(); });
-  window.addEventListener("load", function () { mede(); foco(true); });
+  window.addEventListener("load", function () { if (!parado && !emTela && typeof inicio === "function") inicio(); else { mede(); foco(true); } });
   var pausa = function (ms) { parado = Date.now() + (ms || 2500); };
-  requestAnimationFrame(function () { mede(); box.scrollLeft = pos = metade() * 0.5; foco(true); });
+  // começa com o primeiro (melhor) estilo no centro: quem rola a página já vê os melhores primeiro
+  var inicio = function () {
+    mede();
+    var n = cards.length / 2;
+    box.scrollLeft = pos = Math.max(0, (centros[n] || metade() * 0.5) - box.clientWidth / 2);
+    foco(true);
+  };
+  requestAnimationFrame(inicio);
+  var temTransf = false;
   (function quadro(agora) {
-    var dt = ult ? Math.min(.05, (agora - ult) / 1000) : 0; ult = agora;
-    if (!semMov && emTela && !arrasto && Date.now() > parado) { pos += VEL * dt; box.scrollLeft = pos; normaliza(); }
-    else pos = box.scrollLeft;
+    var dt = ult ? Math.min(.1, (agora - ult) / 1000) : 0; ult = agora;
+    if (!semMov && emTela && !arrasto && Date.now() > parado) {
+      // anda em pixels fracionados: o scroll só aceita inteiros (dá soluço), então a parte fracionária vai num translate
+      var m = metade();
+      pos += VEL * dt;
+      if (pos >= m) pos -= m;
+      var inteiro = Math.floor(pos);
+      box.scrollLeft = inteiro;
+      trilho.style.transform = "translate3d(" + (inteiro - pos) + "px,0,0)";
+      temTransf = true;
+    } else {
+      if (temTransf) { trilho.style.transform = ""; temTransf = false; }
+      pos = box.scrollLeft;
+    }
     foco();
     requestAnimationFrame(quadro);
   })(0);
