@@ -597,7 +597,7 @@ body.ef {
 .ef .ef-ed2__meio { display: flex; gap: 12px; margin-top: 12px; }
 .ef .ef-ed2__tela { position: relative; flex: none; width: 36%; max-width: 170px; aspect-ratio: 9/16; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.1); }
 .ef .ef-ed2__tela video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ef .ef-ed2__leg { position: absolute; left: 5%; right: 5%; bottom: 13%; text-align: center; font-family: 'Manrope', sans-serif; font-size: clamp(13px, 3.4vw, 17px); font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.75); opacity: 0; transform: translateY(4px) scale(.96); transition: opacity .15s, transform .15s; pointer-events: none; }
+.ef .ef-ed2__leg { position: absolute; left: 5%; right: 5%; bottom: 13%; text-align: center; font-family: 'Manrope', sans-serif; font-size: clamp(11px, 2.8vw, 14px); font-weight: 800; letter-spacing: -.01em; line-height: 1.4; color: #fff; text-shadow: 0 0 1px #000, 0 1px 0 #000, 0 2px 0 rgba(0,0,0,.9), 0 3px 10px rgba(0,0,0,.85); opacity: 0; transform: translateY(4px) scale(.96); transition: opacity .15s, transform .15s; pointer-events: none; }
 .ef .ef-ed2__leg.ef-on { opacity: 1; transform: none; }
 .ef .ef-ed2__passos { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
 .ef .ef-ed2__passos li { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 12px; background: #17171d; border: 1px solid rgba(255,255,255,.07); opacity: .5; transition: opacity .3s, border-color .3s, background .3s; }
@@ -823,7 +823,7 @@ body.ef {
 
 /* legenda da demo: última palavra no mesmo grifo dos títulos (versão pequena) */
 .ef .ef-ed2__leg i { position: relative; display: inline-block; margin: 0 .12em; padding: 0 .14em; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; text-shadow: none;
-  background: rgba(139,92,246,.3); border: 1px solid #8b5cf6; }
+  background: #7c3aed; border: 1px solid #c4b5fd; box-shadow: 0 0 12px rgba(139,92,246,.75); }
 .ef .ef-ed2__leg i::after { content: ""; position: absolute; inset: -3px; pointer-events: none;
   background: linear-gradient(#fff,#fff) 1px 1px / 3px 3px no-repeat, linear-gradient(#fff,#fff) calc(100% - 1px) 1px / 3px 3px no-repeat, linear-gradient(#fff,#fff) 1px calc(100% - 1px) / 3px 3px no-repeat, linear-gradient(#fff,#fff) calc(100% - 1px) calc(100% - 1px) / 3px 3px no-repeat,
     linear-gradient(#8b5cf6,#8b5cf6) 0 0 / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 100% 0 / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 0 100% / 5px 5px no-repeat, linear-gradient(#8b5cf6,#8b5cf6) 100% 100% / 5px 5px no-repeat; }
