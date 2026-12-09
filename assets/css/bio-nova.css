@@ -357,3 +357,23 @@ body.b2 { --ob: #000; --ob-2: #0b0b0c; }
 .b2-oferta--ouro .b2-oferta__desc { color: #b4ad9c; }
 .b2-cta--ouro { background: linear-gradient(135deg, #f9e6b0 0%, #e3b95f 40%, #b8872f 72%, #f1d38a 100%); color: #1a1205; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 30px -14px rgba(227, 185, 95, .7); animation: none; }
 .b2-cta--ouro .b2-cta__seta { background: rgba(26, 18, 5, .16); }
+/* Grátis para você: 2 mini cards (skills + aulas no YouTube) */
+.b2-gratis { margin-top: 36px; }
+.b2-gratis__tit { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 14px; color: var(--areia); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.b2-gratis__tit svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.b2-gratis__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.b2-gcard { display: flex; flex-direction: column; gap: 12px; padding: 10px 10px 16px; border: 1px solid var(--linha-2); border-radius: 22px; background: linear-gradient(180deg, var(--ob-3), var(--ob-2)); color: var(--marfim); text-decoration: none; transition: transform .25s var(--mola), border-color .25s; }
+.b2-gcard:hover { border-color: rgba(167, 139, 250, .5); transform: translateY(-2px); }
+.b2-gcard:active { transform: scale(.98); }
+.b2-gcard__img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: radial-gradient(90% 70% at 50% 0%, #6d3fd6 0%, #2a1260 55%, #12082c 100%); }
+.b2-gcard__img--skills { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 5px 6px; padding: 8px; }
+.b2-gcard__img--skills i { padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .4); color: #ede9fe; font-size: 10.5px; font-style: normal; font-weight: 600; }
+.b2-gcard__img--skills i:nth-child(odd) { background: rgba(139, 92, 246, .35); transform: rotate(-3deg); }
+.b2-gcard__img--skills i:nth-child(even) { transform: rotate(2.5deg); }
+.b2-gcard__img--aulas { display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 0%, #7a3fe0 0%, #2d0f66 55%, #12082c 100%); }
+.b2-gcard__img--aulas b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #a78bfa, #7c4ee8); box-shadow: 0 12px 30px -8px rgba(124, 78, 232, .9); }
+.b2-gcard__img--aulas b svg { width: 28px; height: 28px; margin-left: 3px; fill: #fff; }
+.b2-gcard__img--aulas em { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 4px 9px; border-radius: 8px; background: rgba(255, 255, 255, .12); color: #ede9fe; font-size: 11px; font-style: normal; white-space: nowrap; }
+.b2-gcard__nome { padding: 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; text-transform: uppercase; }
+.b2-gcard__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 0 6px; color: var(--areia); font-size: 14px; font-weight: 600; }
+.b2-gcard__cta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
