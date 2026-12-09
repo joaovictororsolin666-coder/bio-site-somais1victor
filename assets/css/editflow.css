@@ -516,7 +516,19 @@ body.ef {
 
 /* ───── Estilo "plug and play": títulos com palavra em itálico, selos em caixa-alta, cartões de vidro ───── */
 .ef i.ef-ital { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; letter-spacing: -.01em;
-  padding: 0 .12em; border-radius: 6px; outline: 1.5px solid rgba(139, 92, 246, .75); outline-offset: 2px; color: #fff; }
+  position: relative; display: inline-block; margin: 0 .1em; padding: 0 .14em; line-height: 1.12; color: #fff;
+  background: rgba(139, 92, 246, .2); border: 1px solid #8b5cf6; border-radius: 1px; outline: 0; }
+/* alças de seleção nos 4 cantos (quadradinho branco com borda roxa) */
+.ef i.ef-ital::after { content: ""; position: absolute; inset: -5px; pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) 2px 2px / 5px 5px no-repeat,
+    linear-gradient(#fff, #fff) calc(100% - 2px) 2px / 5px 5px no-repeat,
+    linear-gradient(#fff, #fff) 2px calc(100% - 2px) / 5px 5px no-repeat,
+    linear-gradient(#fff, #fff) calc(100% - 2px) calc(100% - 2px) / 5px 5px no-repeat,
+    linear-gradient(#8b5cf6, #8b5cf6) 0 0 / 9px 9px no-repeat,
+    linear-gradient(#8b5cf6, #8b5cf6) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(#8b5cf6, #8b5cf6) 0 100% / 9px 9px no-repeat,
+    linear-gradient(#8b5cf6, #8b5cf6) 100% 100% / 9px 9px no-repeat; }
 .ef-hero h1 b, .ef .ef-h2 b { font-weight: 800; color: #fff; }
 .ef-hero h1 em { font-style: normal; }
 .ef-tag--caps { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; padding: 9px 18px; border-color: rgba(139, 92, 246, .45);
