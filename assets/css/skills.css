@@ -10,7 +10,12 @@
 .sk-top { padding: 18px 0 0; }
 .sk-top__in { display: flex; align-items: center; justify-content: space-between; }
 .sk-marca { display: inline-flex; align-items: center; gap: 10px; color: var(--txt); text-decoration: none; font-size: 14px; font-weight: 500; }
-.sk-marca b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #a78bfa, #7c4ee8); color: #fff; font-size: 12px; font-weight: 700; }
+.sk-avatar { flex: none; display: block; width: 48px; height: 48px; padding: 2.5px; border-radius: 50%; background: conic-gradient(from 200deg, #f9a03f, #e1306c, #833ab4, #6a1fa0, #e1306c, #f9a03f); }
+.sk-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #050507; }
+.sk-id { display: grid; gap: 1px; line-height: 1.15; }
+.sk-id strong { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.sk-id em { color: var(--mut); font-size: 13px; font-style: normal; }
+.sk-check { width: 16px; height: 16px; flex: none; }
 .sk-tag { padding: 5px 10px; border-radius: 999px; background: rgba(139, 92, 246, .14); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .35); color: var(--roxo-2); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 
 .sk-hero { padding: 44px 0 8px; }
