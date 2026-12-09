@@ -196,6 +196,22 @@
       "</svg>"
   };
 
+  // Conteúdo dos bônus: serve para a tela "bonus" e para o popup que abre ao raspar o presente
+  function bonusBody(s, ctaAttrs) {
+    return '<h1 class="qz-title">' + s.title + "</h1>" +
+      (s.text ? '<p class="qz-sub">' + s.text + "</p>" : "") +
+      '<div class="qz-bonus-grid">' +
+      s.items.map(function (b) {
+        return '<article class="qz-bonus">' + img(b.image, "qz-bonus__img") +
+          '<div class="qz-bonus__body"><span class="qz-pill">' + b.tag + "</span>" +
+          '<h2 class="qz-h2">' + b.title + "</h2><p>" + b.text + "</p>" +
+          '<span class="qz-included">✓ INCLUSO</span></div></article>';
+      }).join("") +
+      "</div>" +
+      (s.warning ? '<p class="qz-warning">' + s.warning + "</p>" : "") +
+      cta(s.cta, ctaAttrs);
+  }
+
   function cta(label, attrs, extraCls) {
     return '<button class="btn btn--primary btn--pulse qz-cta ' + (extraCls || "") + '" type="button" ' + (attrs || "data-next") + '>' +
       '<span class="btn__label">' + label + "</span>" + ARROW + "</button>";
@@ -370,7 +386,7 @@
     return '<div class="qz-xb">' +
       (b.eyebrow ? '<p class="qz-xb__eyebrow">' + b.eyebrow + "</p>" : "") +
       '<h2 class="qz-h2 qz-center">' + b.title + "</h2>" +
-      '<ul class="qz-xb__extras qz-xb__extras--main">' + cards + "</ul>" +
+      (cards ? '<ul class="qz-xb__extras qz-xb__extras--main">' + cards + "</ul>" : "") +
       (extras ? (b.extrasTitle ? '<p class="qz-xb__eyebrow qz-xb__eyebrow--gap">' + b.extrasTitle + "</p>" : "") +
         '<ul class="qz-xb__extras">' + extras + "</ul>" : "") +
       "</div>";
@@ -453,6 +469,32 @@
         return '<li' + (i === 0 || i === t.chips.length - 1 ? ' class="is-on"' : "") + ">" + c + "</li>";
       }).join("") + "</ul>" : "") +
       "</div>";
+  }
+
+  // "Tudo o que você leva hoje": cartões de valor (miniatura, etiqueta, título, linha curta e o valor de cada item)
+  function valueStackHtml(v) {
+    var toN = function (x) { return parseFloat(String(x || "").replace(/[^\d,]/g, "").replace(",", ".")) || 0; };
+    return '<div class="qz-vs">' +
+      (v.eyebrow ? '<p class="qz-vs__eyebrow">' + v.eyebrow + "</p>" : "") +
+      '<h2 class="qz-vs__title">' + v.title + "</h2>" +
+      '<ul class="qz-vs__list">' + v.items.map(function (it, i) {
+        var right = it.de ? '<div class="qz-vs__val"><small>valor</small><s>' + it.de + "</s></div>" :
+          '<span class="qz-vs__inc">' + (it.inc || "Incluso") + "</span>";
+        return '<li class="qz-vs__item' + (it.main ? " is-main" : "") + '" style="--i:' + i + '">' +
+          '<span class="qz-vs__thumb' + (it.contain ? " is-contain" : "") + '"><img src="' + it.image + '" alt="" width="56" height="56" loading="lazy" decoding="async"></span>' +
+          '<div class="qz-vs__body"><span class="qz-vs__tag">' + it.tag + "</span><strong>" + it.title + "</strong><p>" + it.text + "</p></div>" +
+          right + "</li>";
+      }).join("") + "</ul>" +
+      '</div>';
+  }
+  function bindValueStack(root) {
+    var items = $$(".qz-vs__item", root);
+    if (!items.length) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) { items.forEach(function (li) { li.classList.add("is-in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { threshold: .25 });
+    items.forEach(function (li) { io.observe(li); });
   }
 
   // Barra do caminho até começar; enche (com o número subindo junto) quando a pessoa chega nela
@@ -879,6 +921,19 @@
 
     gift: function () {
       var s = D.gift;
+      if (s.raspar) {
+        return '<section class="qz-screen qz-center">' +
+          '<h1 class="qz-title">' + s.title + "</h1>" +
+          '<p class="qz-sub">' + s.text + "</p>" +
+          '<div class="qz-scratch" data-scratch>' +
+          '<div class="qz-scratch__prize"><b>' + s.prize + "</b><ul>" +
+          s.prizeItems.map(function (t) { return "<li>✓ " + t + "</li>"; }).join("") +
+          "</ul></div>" +
+          '<canvas class="qz-scratch__cv" aria-hidden="true" data-cover="' + s.cover + '"></canvas></div>' +
+          '<p class="qz-note">👆 ' + s.hint + "</p>" +
+          '<button class="qz-scratch__skip" type="button" data-reveal>' + s.skip + "</button>" +
+          "</section>";
+      }
       return '<section class="qz-screen qz-center">' +
         '<h1 class="qz-title">' + s.title + "</h1>" +
         '<p class="qz-sub">' + s.text + "</p>" +
@@ -895,21 +950,7 @@
     },
 
     bonus: function () {
-      var s = D.bonus;
-      return '<section class="qz-screen qz-center">' +
-        '<h1 class="qz-title">' + s.title + "</h1>" +
-        '<p class="qz-sub">' + s.text + "</p>" +
-        '<div class="qz-bonus-grid">' +
-        s.items.map(function (b) {
-          return '<article class="qz-bonus">' + img(b.image, "qz-bonus__img") +
-            '<div class="qz-bonus__body"><span class="qz-pill">' + b.tag + "</span>" +
-            '<h2 class="qz-h2">' + b.title + "</h2><p>" + b.text + "</p>" +
-            '<span class="qz-included">✓ INCLUSO</span></div></article>';
-        }).join("") +
-        "</div>" +
-        '<p class="qz-warning">' + s.warning + "</p>" +
-        cta(s.cta) +
-        "</section>";
+      return '<section class="qz-screen qz-center">' + bonusBody(D.bonus, "data-next") + "</section>";
     },
 
     offer: function () {
@@ -969,14 +1010,15 @@
         bonusSectionHtml(s.bonusSection) +
 
         '<div class="qz-stack" id="qz-price">' +
-        barraHtml(s.barra) +
-        '<h2 class="qz-h2 qz-center">' + (blackAtiva() && s.black.stackTitle ? s.black.stackTitle : s.stackTitle) + "</h2>" +
-        '<ul class="qz-stack__list">' + s.stack.map(function (it) {
-          return "<li>" + (it.image ? '<img src="' + it.image + '" alt="" width="48" height="60" loading="lazy" decoding="async">' : '<span class="qz-stack__check" aria-hidden="true">✓</span>') +
-            "<div><strong>" + it.title + "</strong>" + (it.text ? "<span>" + it.text + "</span>" : "") + "</div>" +
-            (it.de ? '<s class="qz-stack__de">' + it.de + "</s>" : "") +
-            (it.inc ? '<span class="qz-stack__de qz-stack__inc">' + it.inc + "</span>" : "") + "</li>";
-        }).join("") + "</ul>" +
+        (s.valueStack ? valueStackHtml(s.valueStack) :
+          barraHtml(s.barra) +
+          '<h2 class="qz-h2 qz-center">' + (blackAtiva() && s.black.stackTitle ? s.black.stackTitle : s.stackTitle) + "</h2>" +
+          '<ul class="qz-stack__list">' + s.stack.map(function (it) {
+            return "<li>" + (it.image ? '<img src="' + it.image + '" alt="" width="48" height="60" loading="lazy" decoding="async">' : '<span class="qz-stack__check" aria-hidden="true">✓</span>') +
+              "<div><strong>" + it.title + "</strong>" + (it.text ? "<span>" + it.text + "</span>" : "") + "</div>" +
+              (it.de ? '<s class="qz-stack__de">' + it.de + "</s>" : "") +
+              (it.inc ? '<span class="qz-stack__de qz-stack__inc">' + it.inc + "</span>" : "") + "</li>";
+          }).join("") + "</ul>") +
         priceHtml +
         countdownHtml() +
         (isMinor ? minorBlock(s.minor) :
@@ -1092,6 +1134,8 @@
   });
 
   window.addEventListener("popstate", function (e) {
+    // Com o popup dos bônus aberto, voltar do celular não faz nada (a única saída é o botão do popup)
+    if (popOpen) { history.pushState({ qz: state.step }, "", location.pathname + location.search); return; }
     var step = e.state && typeof e.state.qz === "number" ? e.state.qz : 0;
     // Voltar do celular/navegador a partir dos bônus ou da oferta: continua na mesma tela
     var trava = TRAVA_VOLTA ? FLOW.indexOf(TRAVA_VOLTA) : -1;
@@ -1203,7 +1247,70 @@
     audio.addEventListener("ended", function () { fill.style.width = "0%"; time.textContent = initial; });
   }
 
+  // Raspadinha: camada dourada num canvas; abre sozinha com ~45% raspado. O botão "revelar" é a reserva.
+  var popOpen = false;
+  function bindScratch(root) {
+    var box = $("[data-scratch]", root), cv = $("canvas", box), skip = $("[data-reveal]", root), ctx = cv.getContext("2d");
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, done = false, drawing = false, last = null, moves = 0;
+    function paint() {
+      var r = box.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#c9a24a"); g.addColorStop(.5, "#f4df9f"); g.addColorStop(1, "#b88a2c");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.2)";
+      for (var i = -H; i < W; i += 20) { ctx.save(); ctx.translate(i, 0); ctx.rotate(Math.PI / 4); ctx.fillRect(0, 0, 7, H * 2); ctx.restore(); }
+      ctx.fillStyle = "#4b3507"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 22px " + (getComputedStyle(box).fontFamily || "sans-serif");
+      ctx.fillText(cv.getAttribute("data-cover"), W / 2, H / 2);
+    }
+    function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function percent() {
+      var d = ctx.getImageData(0, 0, cv.width, cv.height).data, n = 0, t = 0;
+      for (var i = 3; i < d.length; i += 64) { t++; if (d[i] < 128) n++; }
+      return n / t;
+    }
+    function reveal() {
+      if (done) return; done = true; vibrate();
+      cv.classList.add("is-open"); box.classList.add("is-open"); skip.hidden = true;
+      var dica = $(".qz-note", root); if (dica) dica.hidden = true;
+      setTimeout(D.gift.popup ? abrirPopup : next, reduceMotion ? 200 : (D.gift.popup ? 650 : 1500));
+    }
+    // Popup com os 2 bônus por cima do presente. Pula a tela "bonus" (conta como alcançada) e leva direto à oferta.
+    function abrirPopup() {
+      if (popOpen) return;
+      popOpen = true;
+      var bi = FLOW.indexOf("bonus"); if (bi > -1) Journey.step(bi);
+      var pop = document.createElement("div");
+      pop.className = "qz-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true");
+      pop.innerHTML = '<div class="qz-pop__card">' + bonusBody(D.bonus, "data-pop-go") + "</div>";
+      document.body.appendChild(pop);
+      requestAnimationFrame(function () { pop.classList.add("is-on"); });
+      var go2 = $("[data-pop-go]", pop);
+      if (go2) go2.addEventListener("click", function () {
+        popOpen = false; pop.remove(); vibrate();
+        go(FLOW.indexOf("offer"));
+      });
+    }
+    function scratch(from, to) {
+      ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46;
+      ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+    }
+    cv.addEventListener("pointerdown", function (e) { if (done) return; drawing = true; last = pos(e); scratch(last, { x: last.x + .1, y: last.y }); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } e.preventDefault(); });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drawing || done) return;
+      var p = pos(e); scratch(last, p); last = p;
+      if (++moves % 6 === 0 && percent() > .45) reveal();
+    });
+    var stop = function () { drawing = false; if (!done && moves && percent() > .45) reveal(); };
+    cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
+    skip.addEventListener("click", reveal);
+    requestAnimationFrame(paint);
+  }
+
   function bindGift(root) {
+    if ($("[data-scratch]", root)) { bindScratch(root); return; }
     var grid = $(".qz-gifts", root);
     $$("[data-gift]", root).forEach(function (g) {
       g.addEventListener("click", function () {
@@ -1239,6 +1346,7 @@
     bindModules(root);
     bindCountdown(root);
     bindBarra(root);
+    bindValueStack(root);
 
     $$("[data-checkout]", root).forEach(function (a) { bindCheckout(a); });
   }

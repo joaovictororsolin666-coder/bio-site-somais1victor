@@ -222,11 +222,18 @@ window.QUIZ_DATA = {
   },
 
   gift: {
-    title: '🎁 Preparei um presente especial para te ajudar a começar!',
-    text: 'Escolha uma das caixas abaixo para descobrir os bônus que acompanham o treinamento.',
+    title: '🎁 Preparei um presente para te ajudar a começar!',
+    text: 'Raspe o cartão abaixo para descobrir os bônus que acompanham o treinamento.',
     image: 'assets/img/quiz/presente.webp',
-    hint: 'Toque em uma caixa para revelar seus bônus',
-    loading: 'Preparando seus bônus especiais...'
+    hint: 'Passe o dedo no cartão para raspar',
+    loading: 'Preparando seus bônus especiais...',
+    // raspadinha (uma só): o cartão abre com ~45% raspado; o botão "Revelar" é a reserva para quem não conseguir raspar
+    raspar: true,
+    popup: true, // ao raspar, os 2 bônus abrem num popup (pula a tela "bonus" e vai direto para a oferta)
+    cover: '🎁 RASPE AQUI',
+    prize: '🎉 2 bônus liberados!',
+    prizeItems: ['Estrutura de Vendas', '+2.500 Vídeos Prontos'],
+    skip: 'Não consegue raspar? Toque para revelar'
   },
 
   bonus: {
@@ -236,13 +243,13 @@ window.QUIZ_DATA = {
       {
         tag: 'BÔNUS 01',
         title: 'Estrutura de Vendas',
-        text: 'Tenha toda a estrutura que me fez ganhar mais de 100 mil reais em poucos meses sem vender curso e sem aparecer.',
+        text: 'Minha estrutura de vendas, pronta pra usar.',
         image: { src: 'assets/img/quiz/bonus-1-v2.webp', w: 600, h: 600, alt: 'Bônus Estrutura de Vendas' }
       },
       {
         tag: 'BÔNUS 02',
         title: '+2.500 Vídeos Prontos',
-        text: 'Acesse mais de 2.500 vídeos virais prontos pra postar, viralizar e vender todos os dias. Mais fácil que isso não existe!',
+        text: 'Vídeos virais prontos pra postar todo dia.',
         image: { src: 'assets/img/quiz/bonus-2-v2.webp', w: 600, h: 600, alt: 'Bônus +2.500 vídeos prontos' }
       }
     ],
@@ -295,32 +302,22 @@ window.QUIZ_DATA = {
         'assets/img/quiz/modulo-07.webp', 'assets/img/quiz/modulo-08.webp', 'assets/img/quiz/modulo-09.webp',
         'assets/img/quiz/modulo-10.webp'
       ],
-      chips: [
-        'Passo a passo atualizado',
-        'Estratégia pronta pra copiar, colar e vender',
-        'Produtos prontos e já validados',
-        'Área de membros completa',
-        'Robô que vende por você'
-      ]
+      // Cartões de destaque tirados (repetiam os blocos de cima e o resumo); a página fica mais curta
+      chips: []
     },
     // Bônus em destaque antes do resumo (como na página de referência): exclusivos em cards + extras com "De R$ X por R$ 0"
     bonusSection: {
-      eyebrow: 'Bônus exclusivos',
-      title: 'E para <span class="hl">acelerar seus resultados</span>, você ainda recebe esses bônus:',
-      // Só os títulos (a pessoa já viu a descrição na tela dos presentes)
-      items: [
-        { tag: 'Bônus 01', title: 'Estrutura de Vendas', image: 'assets/img/quiz/bonus-1-v2.webp' },
-        { tag: 'Bônus 02', title: '+2.500 Vídeos Prontos', image: 'assets/img/quiz/bonus-2-v2.webp' }
-      ],
-      extrasTitle: 'Bônus extras',
+      // Os 2 bônus principais (Estrutura e Vídeos) já aparecem no popup do presente e no resumo do preço: aqui ficam só os extras
+      title: 'Mais 2 <span class="hl">bônus extras</span> pra você:',
+      items: [],
       extras: [
         {
           tag: 'Bônus especial 01', title: 'Grupo VIP no WhatsApp', image: 'assets/img/quiz/extra-1.webp',
-          text: 'Dentro do MPV você terá acesso a uma comunidade de networking, com conteúdos exclusivos para você vender na internet e pessoas com o mesmo objetivo que você.'
+          text: 'Comunidade para trocar ideia e aprender com quem tem o mesmo objetivo que você.'
         },
         {
           tag: 'Bônus especial 02', title: 'Robô de Vendas no Automático', image: 'assets/img/quiz/robo-vendas.webp',
-          text: 'Como aluno do MPV, você ativa o meu robô de vendas criado por inteligência artificial, que vai vender pra você todos os dias no automático.'
+          text: 'Meu robô de vendas com IA, que vende pra você todos os dias no automático.'
         }
       ]
     },
@@ -333,8 +330,20 @@ window.QUIZ_DATA = {
     },
     // Preço fixo (R$ 67 sempre visível) com um brilho pulsando; a animação de queda saiu em 20/11
     priceGlow: true,
-    // Barra fina acima do resumo: mostra o caminho da própria pessoa até começar (não é contagem de vagas)
-    barra: { title: 'Você está a 1 passo de começar', pct: 91, sub: 'Quiz concluído e bônus liberados: falta só garantir o seu acesso.' },
+    // Barra "a 1 passo de começar" removida (a pedido); o resumo agora é o "valueStack" abaixo
+    // Resumo de valor acima do preço: cartões com miniatura, etiqueta, linha curta e o valor de cada item (soma R$ 297)
+    valueStack: {
+      eyebrow: 'O que você leva hoje',
+      title: 'Tudo isso <span class="hl">na sua mão</span>, de uma vez',
+      items: [
+        { main: true, tag: 'Treinamento', title: 'Método Primeira Venda', text: '10 módulos, do zero à 1ª venda', image: 'assets/img/quiz/logo-mpv.webp', de: 'R$ 97' },
+        { tag: 'Bônus 01', title: 'Estrutura de Vendas', text: 'Pronta pra usar', image: 'assets/img/quiz/bonus-1-v2.webp', de: 'R$ 103' },
+        { tag: 'Bônus 02', title: '+2.500 Vídeos Prontos', text: 'Pra postar todo dia', image: 'assets/img/quiz/bonus-2-v2.webp', de: 'R$ 97' },
+        { tag: 'Bônus especial', title: 'Grupo VIP no WhatsApp', text: 'Comunidade de quem vende', image: 'assets/img/quiz/extra-1.webp', inc: 'Incluso' },
+        { tag: 'Bônus especial', title: 'Robô de Vendas', text: 'Vende por você, no automático', image: 'assets/img/quiz/robo-vendas.webp', contain: true, inc: 'Incluso' },
+        { tag: 'Sem risco', title: 'Garantia de 7 dias', text: 'Não gostou? O dinheiro volta', image: 'assets/img/quiz/garantia.webp', contain: true, inc: 'Incluso' }
+      ]
+    },
     // Resumo da oferta logo acima do preço: títulos + valor de referência riscado ("de")
     stackTitle: '🎁 Tudo o que você recebe hoje',
     stack: [

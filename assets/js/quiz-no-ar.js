@@ -36,6 +36,16 @@
     var base = window.QUIZ_DATA, C = window.SITE_CONFIG || {};
     if (!quiz || !quiz.dados || !Array.isArray(quiz.dados.questions) || !quiz.dados.questions.length || !quiz.dados.intro || !quiz.dados.offer) return;
     var D = completar(limpar(quiz.dados), base);
+    // Blocos que o SITE controla (o que foi publicado no painel não os substitui): presente com raspadinha, popup dos bônus,
+    // barra "a 1 passo de começar" (sem contagem de vagas), bônus extras da oferta e a faixa do tour sem os cartões repetidos.
+    D.gift = base.gift;
+    D.bonus = base.bonus;
+    if (D.offer && base.offer) {
+      D.offer.barra = base.offer.barra; // (removida: fica indefinida)
+      D.offer.valueStack = base.offer.valueStack;
+      D.offer.bonusSection = base.offer.bonusSection;
+      if (D.offer.tour && base.offer.tour) D.offer.tour.chips = base.offer.tour.chips;
+    }
     D.id = base.id;
     D.painel = base.painel;
 
@@ -59,7 +69,7 @@
     aberto = true;
     try { aplicar(quiz); } catch (e) { /* segue com a original */ }
     var s = document.createElement("script");
-    s.src = "/assets/js/quiz.js?v=15";
+    s.src = "/assets/js/quiz.js?v=17";
     document.body.appendChild(s);
   }
 
