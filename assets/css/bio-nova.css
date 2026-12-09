@@ -360,6 +360,9 @@ body.b2 { --ob: #000; --ob-2: #0b0b0c; }
 /* Grátis para você: 2 mini cards (skills + aulas no YouTube) */
 .b2-gratis { margin-top: 36px; }
 .b2-gratis__tit { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 14px; color: var(--areia); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.b2-ia .b2-gratis__tit { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; }
+.b2-ia__topo { justify-content: center; }
+.b2-ia .b2-gratis__tit svg { fill: currentColor; stroke: none; }
 .b2-gratis__tit svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .b2-gratis__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .b2-gcard { display: flex; flex-direction: column; gap: 12px; padding: 10px 10px 16px; border: 1px solid var(--linha-2); border-radius: 22px; background: linear-gradient(180deg, var(--ob-3), var(--ob-2)); color: var(--marfim); text-decoration: none; transition: transform .25s var(--mola), border-color .25s; }
@@ -368,8 +371,31 @@ body.b2 { --ob: #000; --ob-2: #0b0b0c; }
 .b2-gcard__img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: radial-gradient(90% 70% at 50% 0%, #6d3fd6 0%, #2a1260 55%, #12082c 100%); }
 .b2-gcard__img--skills { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 5px 6px; padding: 8px; }
 .b2-gcard__img--skills i { padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .4); color: #ede9fe; font-size: 10.5px; font-style: normal; font-weight: 600; }
-.b2-gcard__img--skills i:nth-child(odd) { background: rgba(139, 92, 246, .35); transform: rotate(-3deg); }
-.b2-gcard__img--skills i:nth-child(even) { transform: rotate(2.5deg); }
+.b2-gcard__img--skills i:nth-child(odd) { background: rgba(139, 92, 246, .35); --rot: -3deg; }
+.b2-gcard__img--skills i:nth-child(even) { --rot: 2.5deg; }
+
+/* Animacao leve (so CSS, sem GIF): chips flutuam e acendem um por vez; brilho varre o card; play pulsa */
+.b2-gcard__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); animation: b2-varre 4.5s ease-in-out infinite; pointer-events: none; }
+.b2-gcard__img--aulas::after { animation-delay: 1.2s; }
+.b2-gcard__img--skills i { transform: rotate(var(--rot, 0deg)); animation: b2-flutua 3.6s ease-in-out infinite, b2-acende 6s ease-in-out infinite; }
+.b2-gcard__img--skills i:nth-child(1) { animation-delay: 0s, 0s; }
+.b2-gcard__img--skills i:nth-child(2) { animation-delay: -.6s, 1s; }
+.b2-gcard__img--skills i:nth-child(3) { animation-delay: -1.2s, 2s; }
+.b2-gcard__img--skills i:nth-child(4) { animation-delay: -1.8s, 3s; }
+.b2-gcard__img--skills i:nth-child(5) { animation-delay: -2.4s, 4s; }
+.b2-gcard__img--skills i:nth-child(6) { animation-delay: -3s, 5s; }
+.b2-gcard__img--aulas b { position: relative; animation: b2-pulsa 2.4s ease-in-out infinite; }
+.b2-gcard__img--aulas b::before, .b2-gcard__img--aulas b::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(196, 181, 253, .7); animation: b2-onda 2.4s ease-out infinite; }
+.b2-gcard__img--aulas b::after { animation-delay: 1.2s; }
+.b2-gcard__img--aulas em { overflow: hidden; }
+.b2-gcard__img--aulas em::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #a78bfa; transform-origin: left; animation: b2-carrega 4.5s linear infinite; }
+@keyframes b2-varre { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes b2-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes b2-acende { 0%, 16%, 100% { box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .4); } 6% { box-shadow: inset 0 0 0 1px #c4b5fd, 0 0 16px rgba(167, 139, 250, .9); } }
+@keyframes b2-pulsa { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+@keyframes b2-onda { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes b2-carrega { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .b2-gcard__img::after, .b2-gcard__img *, .b2-gcard__img *::before, .b2-gcard__img *::after { animation: none !important; } }
 .b2-gcard__img--aulas { display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 0%, #7a3fe0 0%, #2d0f66 55%, #12082c 100%); }
 .b2-gcard__img--aulas b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #a78bfa, #7c4ee8); box-shadow: 0 12px 30px -8px rgba(124, 78, 232, .9); }
 .b2-gcard__img--aulas b svg { width: 28px; height: 28px; margin-left: 3px; fill: #fff; }
