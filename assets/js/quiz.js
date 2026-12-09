@@ -471,6 +471,25 @@
       "</div>";
   }
 
+  // Selo de garantia de 7 dias (SVG: borda serrilhada dourada, anel de texto girando, "7" grande e escudo)
+  function selo7Html() {
+    var pts = [], i, a, r, n = 40;
+    for (i = 0; i < n * 2; i++) { a = (Math.PI * i) / n; r = i % 2 ? 91 : 98; pts.push((100 + r * Math.sin(a)).toFixed(1) + "," + (100 - r * Math.cos(a)).toFixed(1)); }
+    return '<div class="qz-selo7" role="img" aria-label="Garantia de 7 dias, satisfação ou reembolso">' +
+      '<svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">' +
+      '<defs><linearGradient id="qs7-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e6e6"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient>' +
+      '<radialGradient id="qs7-c" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#5a5a5a"/><stop offset="1" stop-color="#2f2f2f"/></radialGradient>' +
+      '<path id="qs7-arco" d="M100,100 m-69,0 a69,69 0 1,1 138,0 a69,69 0 1,1 -138,0"/></defs>' +
+      '<polygon points="' + pts.join(" ") + '" fill="url(#qs7-p)"/>' +
+      '<circle cx="100" cy="100" r="86" fill="#232323" stroke="#8a8a8a" stroke-width="1"/>' +
+      '<g class="qz-selo7__gira"><text font-size="11" font-weight="700" letter-spacing="1.2" fill="#e8e8e8"><textPath href="#qs7-arco" textLength="432" lengthAdjust="spacing">SATISFAÇÃO OU REEMBOLSO ★ 7 DIAS DE GARANTIA ★</textPath></text></g>' +
+      '<circle cx="100" cy="100" r="50" fill="url(#qs7-c)" stroke="url(#qs7-p)" stroke-width="3"/>' +
+      '<circle cx="100" cy="100" r="44" fill="none" stroke="#bdbdbd" stroke-opacity=".7" stroke-width="1" stroke-dasharray="2 3"/>' +
+      '<text x="100" y="114" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">7</text>' +
+      '<text x="100" y="131" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="3" fill="#e0e0e0">DIAS</text>' +
+      '</svg></div>';
+  }
+
   // "Tudo o que você leva hoje": cartões de valor (miniatura, etiqueta, título, linha curta e o valor de cada item)
   function valueStackHtml(v) {
     var toN = function (x) { return parseFloat(String(x || "").replace(/[^\d,]/g, "").replace(",", ".")) || 0; };
@@ -481,7 +500,8 @@
         var right = it.de ? '<div class="qz-vs__val"><small>valor</small><s>' + it.de + "</s></div>" :
           '<span class="qz-vs__inc">' + (it.inc || "Incluso") + "</span>";
         return '<li class="qz-vs__item' + (it.main ? " is-main" : "") + '" style="--i:' + i + '">' +
-          '<span class="qz-vs__thumb' + (it.contain ? " is-contain" : "") + '"><img src="' + it.image + '" alt="" width="56" height="56" loading="lazy" decoding="async"></span>' +
+          (it.seal ? '<span class="qz-vs__thumb is-seal">' + selo7Html() + "</span>" :
+            '<span class="qz-vs__thumb' + (it.contain ? " is-contain" : "") + '"><img src="' + it.image + '" alt="" width="56" height="56" loading="lazy" decoding="async"></span>') +
           '<div class="qz-vs__body"><span class="qz-vs__tag">' + it.tag + "</span><strong>" + it.title + "</strong><p>" + it.text + "</p></div>" +
           right + "</li>";
       }).join("") + "</ul>" +
@@ -1030,7 +1050,7 @@
         // Com o "tour" no alto da oferta, o carrossel antigo de módulos não aparece mais aqui embaixo
         (s.tour ? "" : modulesHtml(s.modules)) +
 
-        '<div class="qz-guarantee">' + img(s.guarantee.image, "qz-guarantee__seal") +
+        '<div class="qz-guarantee">' + selo7Html() +
         '<h2 class="qz-h2">' + s.guarantee.title + "</h2>" +
         '<p class="qz-text">' + s.guarantee.text + "</p>" +
         '<ul class="qz-guarantee__list">' + s.guarantee.list.map(function (t) { return "<li>✅ " + t + "</li>"; }).join("") + "</ul>" +

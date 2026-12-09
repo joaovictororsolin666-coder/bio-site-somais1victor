@@ -341,7 +341,7 @@ window.QUIZ_DATA = {
         { tag: 'Bônus 02', title: '+2.500 Vídeos Prontos', text: 'Pra postar todo dia', image: 'assets/img/quiz/bonus-2-v2.webp', de: 'R$ 97' },
         { tag: 'Bônus especial', title: 'Grupo VIP no WhatsApp', text: 'Comunidade de quem vende', image: 'assets/img/quiz/extra-1.webp', inc: 'Incluso' },
         { tag: 'Bônus especial', title: 'Robô de Vendas', text: 'Vende por você, no automático', image: 'assets/img/quiz/robo-vendas.webp', contain: true, inc: 'Incluso' },
-        { tag: 'Sem risco', title: 'Garantia de 7 dias', text: 'Não gostou? O dinheiro volta', image: 'assets/img/quiz/garantia.webp', contain: true, inc: 'Incluso' }
+        { tag: 'Sem risco', title: 'Garantia de 7 dias', text: 'Não gostou? O dinheiro volta', image: 'assets/img/quiz/garantia.webp', seal: true, inc: 'Incluso' }
       ]
     },
     // Resumo da oferta logo acima do preço: títulos + valor de referência riscado ("de")
@@ -371,7 +371,7 @@ window.QUIZ_DATA = {
     },
     // {preco} vira o preço à vista do config.js (oferta.precoVista)
     // Antes: 'SIM! QUERO COMPRAR POR {preco}' (quebrava em 2 linhas no celular)
-    cta: 'QUERO COMEÇAR AGORA',
+    cta: 'QUERO SER MEU PRÓPRIO CHEFE',
     // Deixa claro que é uma compra (muita gente achava que era grátis)
     payNote: 'Leva 1 minuto: preencha seus dados, pague no Pix e o acesso chega no seu e-mail na hora.',
     trust: '🔒 Pagamento seguro · 🛡️ 7 dias de garantia',

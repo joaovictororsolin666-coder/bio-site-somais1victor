@@ -340,6 +340,9 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 .qz-vs__thumb { flex: none; display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; border-radius: 13px; background: #000; box-shadow: 0 0 0 1px rgba(var(--green-rgb), .35); }
 .qz-vs__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .qz-vs__thumb.is-contain img { object-fit: contain; padding: 4px; }
+.qz-vs__thumb.is-seal { overflow: visible; background: none; box-shadow: none; width: 58px; height: 58px; }
+.qz-vs__thumb.is-seal .qz-selo7 { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
+.qz-vs__thumb.is-seal .qz-selo7__gira { animation: none; }
 .qz-vs__body { min-width: 0; flex: 1; }
 .qz-vs__tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(var(--green-rgb), .16); color: var(--green); font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .qz-vs__body strong { display: block; margin-top: 3px; font-size: 15px; line-height: 1.25; }
@@ -585,6 +588,12 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 .qz-trust { margin: 12px 0 0; color: var(--dim); font-size: 12.5px; text-align: center; }
 
 .qz-guarantee { margin-top: 30px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 22px; background: #101010; text-align: center; }
+.qz-selo7 { width: 180px; height: 180px; margin: 0 auto 14px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); }
+.qz-selo7 svg { display: block; width: 100%; height: 100%; }
+.qz-selo7__gira { transform-origin: 100px 100px; animation: qz-selo7-gira 26s linear infinite; }
+@keyframes qz-selo7-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .qz-selo7__gira { animation: none; } }
+.qz-selo7 svg { display: block; width: 100%; height: 100%; }
 .qz-guarantee__seal { display: block; width: 200px; max-width: 70%; height: auto; margin: 0 auto 12px; }
 .qz-guarantee__list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 600; }
 .qz-guarantee__footer { margin: 16px 0 0; color: var(--green); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }

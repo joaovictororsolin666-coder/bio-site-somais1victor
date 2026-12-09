@@ -43,6 +43,7 @@
     if (D.offer && base.offer) {
       D.offer.barra = base.offer.barra; // (removida: fica indefinida)
       D.offer.valueStack = base.offer.valueStack;
+      D.offer.cta = base.offer.cta;
       D.offer.bonusSection = base.offer.bonusSection;
       if (D.offer.tour && base.offer.tour) D.offer.tour.chips = base.offer.tour.chips;
     }
@@ -69,7 +70,7 @@
     aberto = true;
     try { aplicar(quiz); } catch (e) { /* segue com a original */ }
     var s = document.createElement("script");
-    s.src = "/assets/js/quiz.js?v=17";
+    s.src = "/assets/js/quiz.js?v=25";
     document.body.appendChild(s);
   }
 
