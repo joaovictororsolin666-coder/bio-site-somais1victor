@@ -28,7 +28,7 @@
 
   // 3. Carrossel infinito com os 12 estilos (vídeos curtos em loop; imagem para quem prefere menos movimento)
   // [número do arquivo estilo-NN, nome]: os melhores primeiro
-  var estilos = [[21, "Você falando + legenda"], [13, "Cubo 3D"], [18, "Cinema 3D"], [2, "Texto Impacto"],
+  var estilos = [[29, "Você falando + legenda"], [13, "Cubo 3D"], [18, "Cinema 3D"], [2, "Texto Impacto"],
                  [16, "Oficina 3D com sua marca"], [22, "Legenda em destaque"], [14, "Máquina 3D"], [19, "Cena realista com IA"],
                  [5, "Gráfico Subindo"], [15, "Personagem animado"], [24, "Calculadora animada"], [1, "Neon Noturno"],
                  [20, "Suspense"], [17, "Pixel Art"], [25, "Funil animado"], [6, "Moeda 3D"],
