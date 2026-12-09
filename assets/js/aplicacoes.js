@@ -119,20 +119,41 @@
       .catch(function () { r.status = antigo; render(); status("Sem conexão: o status não foi salvo.", true); });
   }
 
+  /* Limpar painel: marca todas as ativas como "Descartado" (some de "Todas"; nada é apagado da planilha) */
+  function descartarTodas() {
+    var alvo = state.rows.filter(function (r) { return r.status !== "descartado"; });
+    if (!alvo.length) { status("Não há aplicações ativas para limpar."); return; }
+    if (!window.confirm("Marcar " + alvo.length + " aplicações como Descartado?\n\nElas saem da lista \"Todas\", mas continuam na planilha e podem ser vistas no filtro \"Descartado\".")) return;
+    status("Limpando… 0/" + alvo.length);
+    var feitas = 0, falhas = 0;
+    alvo.reduce(function (p, r) {
+      return p.then(function () {
+        if (DEMO) { r.status = "descartado"; return; }
+        return request({ action: "status", senha: state.senha, linha: r.linha, whatsapp: r.whatsapp, status: "descartado" })
+          .then(function (res) { if (res && res.ok) r.status = "descartado"; else falhas++; })
+          .catch(function () { falhas++; })
+          .then(function () { feitas++; status("Limpando… " + feitas + "/" + alvo.length); render(); });
+      });
+    }, Promise.resolve()).then(function () {
+      render();
+      status(falhas ? falhas + " não foram salvas. Clique em atualizar e tente de novo." : "Painel limpo. As aplicações descartadas ficam no filtro \"Descartado\".", !!falhas);
+    });
+  }
+
   /* ───────────── Lista ───────────── */
 
   function visiveis() {
     var q = state.busca.toLowerCase(), qd = q.replace(/\D/g, "");
     return state.rows.filter(function (r) {
-      if (state.filtro !== "todas" && r.status !== state.filtro) return false;
+      if (state.filtro === "todas" ? r.status === "descartado" : r.status !== state.filtro) return false;
       if (!q) return true;
       return (r.nome + " " + r.instagram).toLowerCase().indexOf(q) > -1 || (qd && String(r.whatsapp).replace(/\D/g, "").indexOf(qd) > -1);
     });
   }
 
   function renderFiltros() {
-    var cont = { todas: state.rows.length };
-    state.rows.forEach(function (r) { cont[r.status] = (cont[r.status] || 0) + 1; });
+    var cont = { todas: 0 };
+    state.rows.forEach(function (r) { cont[r.status] = (cont[r.status] || 0) + 1; if (r.status !== "descartado") cont.todas++; });
     var opcoes = [{ id: "todas", label: "Todas" }].concat(STATUS);
     $("#filtros").innerHTML = opcoes.map(function (o) {
       return '<button type="button" class="ap-filtro' + (o.id === state.filtro ? " is-active" : "") + '" data-filtro="' + o.id + '" aria-pressed="' + (o.id === state.filtro) + '">' +
@@ -217,6 +238,7 @@
 
   $("#busca").addEventListener("input", function (e) { state.busca = e.target.value.trim(); render(); });
 
+  $("#limpar").addEventListener("click", descartarTodas);
   $("#filtros").addEventListener("click", function (e) {
     var b = e.target.closest("[data-filtro]");
     if (b) { state.filtro = b.dataset.filtro; render(); }
