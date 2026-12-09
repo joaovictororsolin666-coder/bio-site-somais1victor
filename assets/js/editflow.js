@@ -57,7 +57,7 @@
           var v = e.target;
           if (e.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
         });
-      }, { rootMargin: "0px 120px 0px 120px" });
+      }, { rootMargin: "0px" });
       trilho.querySelectorAll("video").forEach(function (v) { v.autoplay = false; v.removeAttribute("autoplay"); io.observe(v); });
     }
   }
@@ -467,16 +467,31 @@
     else if (box.scrollLeft <= 0) box.scrollLeft += m;
     pos = box.scrollLeft;
   };
-  var foco = function () {
-    var c = box.scrollLeft + box.clientWidth / 2, melhor = null, dist = 1e9;
-    cards.forEach(function (el) {
-      var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c);
-      if (d < dist) { dist = d; melhor = el; }
-    });
-    cards.forEach(function (el) { el.classList.toggle("ef-foco", el === melhor); });
+  // posições dos cards guardadas (ler offsetLeft a cada quadro força o navegador a recalcular o layout e trava)
+  var centros = [], atual = null, ultFoco = 0;
+  var mede = function () {
+    centros = [];
+    cards.forEach(function (el) { centros.push(el.offsetLeft + el.offsetWidth / 2); });
   };
+  var foco = function (forca) {
+    var t = Date.now();
+    if (!forca && t - ultFoco < 120) return;
+    ultFoco = t;
+    var c = box.scrollLeft + box.clientWidth / 2, melhor = 0, dist = 1e9;
+    for (var i = 0; i < centros.length; i++) {
+      var d = Math.abs(centros[i] - c);
+      if (d < dist) { dist = d; melhor = i; }
+    }
+    if (cards[melhor] !== atual) {
+      if (atual) atual.classList.remove("ef-foco");
+      atual = cards[melhor]; atual.classList.add("ef-foco");
+    }
+  };
+  mede();
+  window.addEventListener("resize", function () { mede(); });
+  window.addEventListener("load", function () { mede(); foco(true); });
   var pausa = function (ms) { parado = Date.now() + (ms || 2500); };
-  requestAnimationFrame(function () { box.scrollLeft = pos = metade() * 0.5; foco(); });
+  requestAnimationFrame(function () { mede(); box.scrollLeft = pos = metade() * 0.5; foco(true); });
   (function quadro(agora) {
     var dt = ult ? Math.min(.05, (agora - ult) / 1000) : 0; ult = agora;
     if (!semMov && emTela && !arrasto && Date.now() > parado) { pos += VEL * dt; box.scrollLeft = pos; normaliza(); }

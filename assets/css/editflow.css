@@ -107,7 +107,8 @@ body.ef {
 .ef-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ef-seta--esq { left: 8px; } .ef-seta--dir { right: 8px; }
 .ef .ef-carrossel-dica { margin: 6px 0 0; text-align: center; color: #71717a; font-size: 13px; }
-.ef-estilo { flex: none; width: 170px; margin: 0; }
+.ef-estilo { flex: none; width: 170px; margin: 0; will-change: transform; backface-visibility: hidden; }
+.ef-carrossel { transform: translateZ(0); }
 .ef-estilo video, .ef-estilo img { display: block; width: 170px; height: 302px; object-fit: cover; border-radius: 18px; border: 1px solid var(--borda); background: #000; }
 .ef-estilo figcaption { margin-top: 8px; text-align: center; font-size: 13px; font-weight: 800; color: #d9d6e8; }
 
