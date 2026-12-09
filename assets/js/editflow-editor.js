@@ -26,6 +26,11 @@
   var trkV = $('[data-f="video"] .ef-ed2__trk'), trkL = $('[data-f="leg"] .ef-ed2__trk'), trkA = $('[data-f="audio"] .ef-ed2__trk');
   var cabeca = $(".ef-ed2__cabeca"), txt = $(".ef-ed2__txt"), env = $(".ef-ed2__env"), dur = $(".ef-ed2__dur b"),
       video = $(".ef-ed2__tela video"), legTela = $(".ef-ed2__leg"), passos = raiz.querySelectorAll(".ef-ed2__passos li");
+  // legenda no estilo dos títulos da página: texto em negrito e a última palavra em itálico dentro da caixa roxa
+  var legHtml = function (s) {
+    var m = s.match(/^(.*?)(\S+)$/);
+    return m ? m[1] + "<i>" + m[2] + "</i>" : s;
+  };
   var fmt = function (x) { return x.toFixed(1).replace(".", ",") + " s"; };
 
   // ── monta as faixas ──
@@ -141,7 +146,7 @@
           chips.forEach(function (c, i) { if (t >= c.a) { c.el.classList.add("ef-on"); if (t < c.b) atual = i; } });
           if (atual !== ult) {
             ult = atual;
-            legTela.textContent = atual >= 0 ? chips[atual].txt : "";
+            legTela.innerHTML = atual >= 0 ? legHtml(chips[atual].txt) : "";
             legTela.classList.toggle("ef-on", atual >= 0);
           }
         });
