@@ -738,7 +738,7 @@ body.ef {
 @keyframes ef-of-folha { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .ef .ef-of__pasta small, .ef .ef-of__chip small { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #cbc8de; }
 .ef .ef-of__chip { position: absolute; left: 50%; top: 50%; width: 27%; transform: translate(-50%, -56%); text-align: center; }
-.ef .ef-of__chip img { width: 100%; height: auto; display: block; border-radius: 18px; animation: ef-of-pulsa-chip 2s ease-in-out infinite; }
+.ef .ef-of__chip img { width: 100%; height: auto; display: block; box-sizing: border-box; padding: 17%; background: #06050e; border: 1px solid rgba(160,140,255,.28); border-radius: 18px; animation: ef-of-pulsa-chip 2s ease-in-out infinite; }
 @keyframes ef-of-pulsa-chip { 0%,100% { filter: drop-shadow(0 0 8px rgba(139,92,246,.5)); transform: scale(1); } 50% { filter: drop-shadow(0 0 22px rgba(34,211,238,.85)); transform: scale(1.05); } }
 .ef .ef-of__ia { position: absolute; left: 75.3%; width: 19%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; background: #14121f; border: 1px solid rgba(255,255,255,.14); transform: translateY(-50%); animation: ef-of-ia 3s ease-in-out infinite; }
 .ef .ef-of__ia b { font-size: 12.5px; font-weight: 800; color: #fff; }
