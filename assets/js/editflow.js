@@ -27,14 +27,22 @@
   }
 
   // 3. Carrossel infinito com os 12 estilos (vídeos curtos em loop; imagem para quem prefere menos movimento)
-  var nomes = ["Neon Noturno", "Texto Impacto", "Tela de App", "Números", "Gráfico Subindo", "Cena 3D",
-               "Mapa Animado", "Quadro Branco", "Recorte de Papel", "Retrô 8-bit", "Antes e Depois", "Logo em Movimento"];
+  // [número do arquivo estilo-NN, nome]: os melhores primeiro
+  var estilos = [[21, "Você falando + legenda"], [13, "Cubo 3D"], [18, "Cinema 3D"], [2, "Texto Impacto"],
+                 [16, "Oficina 3D com sua marca"], [22, "Legenda em destaque"], [14, "Máquina 3D"], [19, "Cena realista com IA"],
+                 [5, "Gráfico Subindo"], [15, "Personagem animado"], [24, "Calculadora animada"], [1, "Neon Noturno"],
+                 [20, "Suspense"], [17, "Pixel Art"], [25, "Funil animado"], [6, "Moeda 3D"],
+                 [23, "Infográfico de canal"], [26, "Cards neon"], [10, "Retrô 8-bit"], [27, "Balão 3D"],
+                 [3, "Tela de App"], [28, "Lousa verde"], [4, "Números"], [7, "Mapa Animado"],
+                 [8, "Quadro Branco"], [9, "Recorte de Papel"], [11, "Antes e Depois"], [12, "Logo em Movimento"]];
+  var nomes = estilos.map(function (e) { return e[1]; });
   var trilho = document.getElementById("ef-trilho");
   if (trilho) {
     var html = "";
     for (var volta = 0; volta < 2; volta++) {
       nomes.forEach(function (n, i) {
-        var arq = "assets/img/editflow/estilo-" + (i < 9 ? "0" : "") + (i + 1);
+        var num = estilos[i][0];
+        var arq = "assets/img/editflow/estilo-" + (num < 10 ? "0" : "") + num;
         var midia = semMov
           ? '<img src="' + arq + '.webp" alt="" width="300" height="534" loading="lazy">'
           : '<video src="' + arq + '.mp4" poster="' + arq + '.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>';
@@ -42,16 +50,15 @@
       });
     }
     trilho.innerHTML = html;
-    // só toca os vídeos quando o carrossel está na tela (economiza bateria e dados)
+    // cada vídeo só carrega e toca quando está visível na tela (são 28 estilos: economiza bateria e dados)
     if ("IntersectionObserver" in window) {
-      var vids = trilho.querySelectorAll("video");
-      new IntersectionObserver(function (es) {
+      var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          vids.forEach(function (v) {
-            if (e.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
-          });
+          var v = e.target;
+          if (e.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
         });
-      }).observe(trilho);
+      }, { rootMargin: "0px 120px 0px 120px" });
+      trilho.querySelectorAll("video").forEach(function (v) { v.autoplay = false; v.removeAttribute("autoplay"); io.observe(v); });
     }
   }
 
