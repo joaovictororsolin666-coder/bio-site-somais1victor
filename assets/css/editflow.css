@@ -786,7 +786,7 @@ body.ef {
 .ef .ef-selo { width: 190px; height: 190px; margin: 0 auto 14px; filter: drop-shadow(0 10px 24px rgba(139,92,246,.35)); }
 .ef .ef-selo svg { width: 100%; height: 100%; overflow: visible; stroke: none; }
 .ef .ef-selo text { stroke: none; }
-.ef .ef-selo__gira { transform-origin: 100px 100px; animation: ef-selo-gira 16s linear infinite; }
+.ef .ef-selo__gira { transform-origin: 100px 100px; animation: ef-selo-gira 12s linear infinite; }
 .ef .ef-selo__gira text { font: 800 11.5px 'Manrope', sans-serif; letter-spacing: .09em; fill: #0b0a13; }
 .ef .ef-selo__n { text-anchor: middle; font: 800 62px 'Manrope', sans-serif; fill: #fff; letter-spacing: -.02em; }
 .ef .ef-selo__d { text-anchor: middle; font: 800 13px 'Manrope', sans-serif; letter-spacing: .2em; fill: #cbc8de; }
