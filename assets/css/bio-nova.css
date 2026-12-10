@@ -407,6 +407,9 @@ body.b2 { --ob: #000; --ob-2: #0b0b0c; }
 .b2-mais { margin-top: 18px; }
 .b2-mais .b2-item { padding: 10px 14px; }
 .b2-mais .b2-item img, .b2-mais__vg { flex: none; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
-.b2-mais__vg { display: grid; place-items: center; border: 1px solid rgba(227, 185, 95, .6); color: #e3b95f; font: italic 800 15px Georgia, serif; }
+.b2-mais__skills { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #d97757; }
+.b2-mais__skills svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+/* mesma logo VG do topo da página /aplicacao */
+.b2-mais__vg { display: grid; place-items: center; background: #fff; color: #000; font-family: "Geist", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .b2-mais .b2-item__nome { font-size: 15px; }
 .b2-mais .b2-item__desc { font-size: 13px; }
