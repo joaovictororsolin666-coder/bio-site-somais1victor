@@ -403,3 +403,10 @@ body.b2 { --ob: #000; --ob-2: #0b0b0c; }
 .b2-gcard__nome { padding: 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; text-transform: uppercase; }
 .b2-gcard__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 0 6px; color: var(--areia); font-size: 14px; font-weight: 600; }
 .b2-gcard__cta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Bio enxuta (10/12): só o MPV em destaque, o resto em linhas pequenas */
+.b2-mais { margin-top: 18px; }
+.b2-mais .b2-item { padding: 10px 14px; }
+.b2-mais .b2-item img, .b2-mais__vg { flex: none; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.b2-mais__vg { display: grid; place-items: center; border: 1px solid rgba(227, 185, 95, .6); color: #e3b95f; font: italic 800 15px Georgia, serif; }
+.b2-mais .b2-item__nome { font-size: 15px; }
+.b2-mais .b2-item__desc { font-size: 13px; }

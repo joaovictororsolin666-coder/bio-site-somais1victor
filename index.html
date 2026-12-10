@@ -35,7 +35,7 @@
   <script>document.documentElement.classList.add("js-rolar")</script>
   <!-- style.css segue servindo o banner de cookies, o toast e os botões pequenos -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/bio-nova.css?v=15">
+  <link rel="stylesheet" href="assets/css/bio-nova.css?v=16">
   <link rel="preload" as="image" href="assets/img/mpv-painel-800.webp" imagesrcset="assets/img/mpv-painel-800.webp 800w, assets/img/mpv-painel-1200.webp 1200w" imagesizes="(min-width: 520px) 444px, calc(100vw - 38px)">
 
   <script src="assets/js/config.js" defer></script>
@@ -82,8 +82,8 @@
       </div>
       <div class="b2-oferta__body">
         <span class="b2-etiqueta">Passo a passo</span>
-        <h2>Monetize com vídeos curtos e vendas sem aparecer</h2>
-        <p class="b2-oferta__desc">Do zero aos 3k/mês com vídeos curtos sem aparecer e vendas de infoprodutos.</p>
+        <h2>Ganhe dinheiro com vídeos curtos sem precisar aparecer</h2>
+        <p class="b2-oferta__desc">Do zero aos 3k/mês criando vídeos curtos e vendendo infoprodutos.</p>
         <!-- O link é definido em assets/js/config.js → links.metodoPrimeiraRenda -->
         <a class="b2-cta" href="#" data-link="metodoPrimeiraRenda" data-track="mprClick" data-clique="mpr" data-card-action>
           <span>Quero começar</span>
@@ -92,81 +92,29 @@
       </div>
     </article>
 
-    <!-- ─────────── Fábrica de Reels (roxo do site da Fábrica) ─────────── -->
-    <article class="b2-oferta b2-oferta--card b2-oferta--roxo b2-in" style="--i:4" data-card>
-      <div class="b2-oferta__media">
-        <img src="assets/img/editflow/logo-fabrica.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
-      </div>
-      <div class="b2-oferta__body">
-        <span class="b2-etiqueta">Skill</span>
-        <h2>Fábrica de Reels</h2>
-        <p class="b2-oferta__desc">Cole essa skill no Claude e transforme-o numa máquina de criar vídeos curtos.</p>
-        <a class="b2-cta b2-cta--roxo" href="fabrica" data-clique="editflow" data-card-action>
-          <span>Quero a Fábrica</span>
-          <span class="b2-cta__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-      </div>
-    </article>
-    <!-- ─────────── Mentoria (funil de aplicação em /aplicacao) ─────────── -->
-    <article class="b2-oferta b2-oferta--card b2-oferta--ouro b2-in" style="--i:5" data-card>
-      <div class="b2-oferta__media">
-        <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><defs><linearGradient id="vg-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e6b0"/><stop offset=".5" stop-color="#e3b95f"/><stop offset="1" stop-color="#9a7030"/></linearGradient></defs><path d="M50 8 92 50 50 92 8 50Z" fill="none" stroke="url(#vg-ouro)" stroke-width="1.6"/><path d="M50 18 82 50 50 82 18 50Z" fill="none" stroke="url(#vg-ouro)" stroke-width=".8" opacity=".6"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="1" fill="url(#vg-ouro)" style="font-family:Georgia,'Times New Roman',serif;font-style:italic">VG</text></svg>
-      </div>
-      <div class="b2-oferta__body">
-        <span class="b2-etiqueta">Mentoria</span>
-        <h2>Mentoria &amp; Implementação</h2>
-        <p class="b2-oferta__desc">Crie conteúdo aparecendo, use IA ou monte seu negócio digital com o meu acompanhamento.</p>
-        <a class="b2-cta b2-cta--ouro" href="aplicacao" data-track="mentoriaClick" data-clique="mentoria" data-card-action>
-          <span>Quero aplicar</span>
-          <span class="b2-cta__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-      </div>
-    </article>
-    <!-- ─────────── Sites de IA que eu uso ─────────── -->
-    <section class="b2-ia" aria-labelledby="b2-ia-titulo">
-      <div class="b2-ia__topo b2-rolar" style="--r:0">
-        <h2 id="b2-ia-titulo" class="b2-gratis__tit">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
-          Sites de IA que eu uso
-        </h2>
-      </div>
-      <ul class="b2-lista">
-        <li class="b2-rolar" style="--r:2">
-          <a class="b2-item b2-item--kooko" href="https://www.kooko.ai/?fr=somais1victor" target="_blank" rel="noopener sponsored" data-clique="kooko">
-            <img src="assets/img/kooko-ai.svg" alt="" width="192" height="192" loading="lazy" decoding="async">
-            <span class="b2-item__txt">
-              <span class="b2-item__nome">Kooko AI</span>
-              <span class="b2-item__desc">Pesquisas, apresentações, imagens e vídeos com IA, tudo num só lugar.</span>
-            </span>
-            <svg class="b2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ─────────── Grátis pra você: skills + aulas (YouTube) ─────────── -->
-    <section class="b2-gratis" aria-labelledby="b2-gratis-titulo">
-      <h2 class="b2-gratis__tit b2-rolar" id="b2-gratis-titulo" style="--r:0">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
-        Grátis para você
-      </h2>
-      <div class="b2-gratis__grid">
-        <a class="b2-gcard b2-rolar" style="--r:1" href="skills" data-clique="skills_bio">
-          <span class="b2-gcard__img b2-gcard__img--skills" aria-hidden="true">
-            <i>Grill Me</i><i>Caveman</i><i>SEO Audit</i><i>Pricing</i><i>Video Use</i><i>Canvas</i>
+    <!-- ─────────── Outras opções: linhas pequenas para não disputar com o MPV ─────────── -->
+    <ul class="b2-lista b2-mais">
+      <li class="b2-rolar" style="--r:0">
+        <a class="b2-item" href="fabrica" data-clique="editflow">
+          <img src="assets/img/editflow/logo-fabrica.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          <span class="b2-item__txt">
+            <span class="b2-item__nome">Fábrica de Reels</span>
+            <span class="b2-item__desc">O Claude cria seus vídeos curtos.</span>
           </span>
-          <span class="b2-gcard__nome">13 Skills<br>do Claude</span>
-          <span class="b2-gcard__cta">Copiar skills <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          <svg class="b2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
-        <a class="b2-gcard b2-rolar" style="--r:2" href="https://www.youtube.com/@Victor_orsolin" target="_blank" rel="noopener" data-clique="youtube_bio">
-          <span class="b2-gcard__img b2-gcard__img--aulas" aria-hidden="true">
-            <b><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><em>aula_01.mp4</em>
+      </li>
+      <li class="b2-rolar" style="--r:1">
+        <a class="b2-item" href="aplicacao" data-track="mentoriaClick" data-clique="mentoria">
+          <span class="b2-mais__vg" aria-hidden="true">VG</span>
+          <span class="b2-item__txt">
+            <span class="b2-item__nome">Mentoria &amp; Implementação</span>
+            <span class="b2-item__desc">Com o meu acompanhamento.</span>
           </span>
-          <span class="b2-gcard__nome">AULAS<br>GRATUITAS</span>
-          <span class="b2-gcard__cta">Ver aulas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          <svg class="b2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
-      </div>
-    </section>
+      </li>
+    </ul>
 
     <!-- ─────────── Rodapé ─────────── -->
     <footer class="b2-rodape b2-rolar" style="--r:1">
