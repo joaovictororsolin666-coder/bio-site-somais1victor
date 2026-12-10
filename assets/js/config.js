@@ -44,9 +44,10 @@ window.SITE_CONFIG = {
     // por WhatsApp e cobra em dólar) e 40% para a NeonPay. Quem está fora do Brasil vai sempre para a Cakto.
     // Para voltar a mandar todo o Brasil para a NeonPay, troque modo: "sorteio" por modo: "pais".
     // Para mudar a divisão, altere "cakto" (0.6 = 60% Cakto, o resto NeonPay).
+    // 10/12: fim do teste. Brasil 100% NeonPay; Cakto fica só para quem está fora do Brasil.
     testeCheckout: {
       ativo: true,
-      modo: "sorteio",
+      modo: "pais",
       cakto: 0.6,
       link: "https://checkout.neonpay.com.br/checkout/cmv6sesvu022k01of5d632afj?offer=VNOV5FS",
       utms: { utm_campaign: "mpr", utm_content: "funil_quiz_neonpay", src: "quiz_mpr" },
@@ -76,6 +77,17 @@ window.SITE_CONFIG = {
     precoDe: "R$ 297", // ancoragem: aparece primeiro e "cai" para o preço à vista
     precoVista: "R$ 97",
     parcelas: "12x de R$ 11,11" // conferido no checkout da NeonPay em 19/11
+  },
+
+  /* ── Oferta de Natal no quiz do MPV: aviso no preço + pop-up para quem viu o preço e não clicou ──
+     Passou de "ate", os dois somem sozinhos. NO DIA 26/12: trocar precoVista para R$ 97 aqui
+     (ofertaNeon e ofertaCakto) e nos checkouts da NeonPay e da Cakto. */
+  natal: {
+    inicio: "2026-12-01T00:00:00-03:00", // de onde a barra de dias começa a encher
+    ate: "2026-12-25T23:59:59-03:00",
+    dia: "25/12",
+    diaDepois: "26/12",
+    precoDepois: "R$ 97"
   },
 
   /* ── Preço exibido na oferta para quem cai na NeonPay no teste de checkout ── */

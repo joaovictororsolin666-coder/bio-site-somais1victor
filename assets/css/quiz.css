@@ -100,6 +100,7 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 .qz-media img { display: block; width: 100%; height: auto; }
 .qz-media--sm { max-width: 360px; margin-left: auto; margin-right: auto; }
 .qz-media--portrait { max-width: 320px; margin-left: auto; margin-right: auto; }
+.qz-media--topo { max-width: 220px; margin: 12px auto 16px; border-radius: 16px; } /* foto pequena acima da pergunta */
 .qz-media--flush { margin-top: 0; }
 .qz-media--print { max-width: 320px; margin: 18px auto 0; border-color: var(--line-2); border-radius: 16px; }
 
@@ -805,6 +806,45 @@ mark { padding: 0 .25em; border-radius: 4px; background: rgba(var(--green-rgb), 
 .qz-xb-extra--desc { align-items: flex-start; gap: 14px; padding: 14px; }
 .qz-xb-extra--desc img { width: 72px; height: 72px; border-radius: 12px; }
 .qz-xb-extra__text { margin: 2px 0 0; color: #c9c9c9; font-size: 13.5px; line-height: 1.45; }
+
+/* Bônus especiais em dourado: entram um a um ao rolar e um brilho passa por cima */
+.qz-xb h2 .hl { color: #f2cc6b; }
+.qz-xb__extras:not(.qz-xb__extras--main) { gap: 12px; margin-top: 16px; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra { position: relative; overflow: hidden; border: 1.5px solid #d9ad4b; background: linear-gradient(135deg, #2b210b 0%, #151108 55%, #241b09 100%); box-shadow: 0 0 22px rgba(232, 189, 88, .22); }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra img { border: 1px solid #d9ad4b; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-card__tag { background: linear-gradient(135deg, #fbe7a6, #d9a93f); color: #2a1d02; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-card__tag::after { content: " · grátis"; }
+.qz-xb__extras:not(.qz-xb__extras--main) strong { color: #fbe7a6; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 236, 170, .22), transparent); transform: skewX(-18deg); pointer-events: none; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra.is-hide { opacity: 0; transform: translateY(28px) scale(.95); }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra.is-in { transition: opacity .6s ease, transform .7s cubic-bezier(.2, 1.3, .4, 1); }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra.is-in:nth-child(2) { transition-delay: .25s; }
+.qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra.is-in::after { animation: qz-brilho-ouro 3.6s ease-in-out .7s infinite; }
+@keyframes qz-brilho-ouro { 0% { left: -60%; } 35%, 100% { left: 130%; } }
+
+/* Oferta de Natal: aviso embaixo do preço e pop-up para quem não clicou */
+.qz-natal { margin: 0 0 20px; padding: 16px 14px 14px; border: 1.5px solid #d9ad4b; border-radius: 14px; background: linear-gradient(135deg, #4a0f14, #2a0a0d); color: #fff; text-align: center; box-shadow: 0 0 22px rgba(232, 189, 88, .2); }
+.qz-natal p { margin: 0; line-height: 1.35; }
+.qz-natal .qz-natal__tit { color: #fbe7a6; font-size: 15px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.qz-natal .qz-natal__ate { margin-top: 2px; font-size: 22px; font-weight: 800; }
+.qz-natal__trilho { height: 12px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .14); }
+.qz-natal__trilho i { display: block; height: 100%; border-radius: inherit; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .35) 0 8px, transparent 8px 16px), linear-gradient(90deg, #d9a93f, #fbe7a6); background-size: 36px 100%, 100% 100%; animation: qz-natal-encher 1.8s cubic-bezier(.2, .8, .3, 1), qz-natal-listras 1s linear infinite; }
+.qz-natal .qz-natal__falta { margin-top: 8px; color: #fbe7a6; font-size: 14px; font-weight: 800; }
+@keyframes qz-natal-encher { from { width: 0; } }
+@keyframes qz-natal-listras { to { background-position: 36px 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .qz-natal__trilho i { animation: none; } }
+.qz-aviso { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .78); animation: qz-aviso-fundo .25s ease; }
+.qz-aviso__caixa { position: relative; width: 100%; max-width: 360px; padding: 28px 20px 14px; border: 1.5px solid #d9ad4b; border-radius: 20px; background: linear-gradient(160deg, #4a0f14, #150607 70%); color: #fff; text-align: center; box-shadow: 0 0 50px rgba(232, 189, 88, .3); animation: qz-aviso-caixa .4s cubic-bezier(.2, 1.3, .4, 1); }
+.qz-aviso__caixa h2 { margin: 10px 0; font-size: 21px; line-height: 1.25; }
+.qz-aviso__caixa p { margin: 0; color: #ecdede; font-size: 15px; line-height: 1.5; }
+.qz-aviso__caixa p strong { color: #fbe7a6; }
+.qz-aviso__caixa .qz-aviso__selo { color: #fbe7a6; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.qz-aviso__caixa .qz-cta { margin-top: 18px; width: 100%; }
+.qz-aviso__x { position: absolute; top: 6px; right: 10px; padding: 6px; border: 0; background: none; color: #cbb; font-size: 24px; line-height: 1; cursor: pointer; }
+.qz-aviso__nao { margin-top: 6px; padding: 10px; border: 0; background: none; color: #bda9a9; font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; }
+@keyframes qz-aviso-fundo { from { opacity: 0; } }
+@keyframes qz-aviso-caixa { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .qz-xb__extras .qz-xb-extra::after { display: none; } }
 /* Resumo da oferta: valor de referência riscado à direita de cada item */
 .qz-stack__de { flex: none; margin-left: auto; padding-left: 8px; color: #f87171; font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration-thickness: 2px; }
 

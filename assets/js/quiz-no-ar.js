@@ -6,7 +6,8 @@
 (function () {
   "use strict";
 
-  var GUARDADO = "vg_quiz_no_ar", ESPERA = 3000;
+  // Espera máxima pela versão publicada na primeira visita; passou disso, abre com o quiz-data.js do site
+  var GUARDADO = "vg_quiz_no_ar", ESPERA = 800;
 
   // Os textos podem ter só estas marcas (as mesmas que o quiz usa); todo o resto vira texto comum
   function limpar(v, chave) {
@@ -70,7 +71,7 @@
     aberto = true;
     try { aplicar(quiz); } catch (e) { /* segue com a original */ }
     var s = document.createElement("script");
-    s.src = "/assets/js/quiz.js?v=25";
+    s.src = "/assets/js/quiz.js?v=29";
     document.body.appendChild(s);
   }
 
@@ -79,7 +80,10 @@
   }
 
   if (!window.fetch) return abrir(null);
-  var relogio = setTimeout(function () { abrir(ultima()); }, ESPERA);
+  // Quem já veio antes abre na hora com a versão guardada; a consulta abaixo atualiza para a próxima visita
+  var salvo = ultima();
+  var relogio = salvo ? 0 : setTimeout(function () { abrir(null); }, ESPERA);
+  if (salvo) abrir(salvo);
   (window.QUIZ_NO_AR || fetch("/api/quiz-publicado").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }))
     .then(function (r) {
       try { if (r.quiz) localStorage.setItem(GUARDADO, JSON.stringify(r.quiz)); else localStorage.removeItem(GUARDADO); } catch (e) { /* sem espaço */ }

@@ -507,6 +507,88 @@
       }).join("") + "</ul>" +
       '</div>';
   }
+  // Oferta de Natal (config.js → natal): só no quiz do MPV e só até a data
+  function natal() {
+    var n = CFG.natal;
+    if (!n || D.checkoutKey || !(Date.now() < Date.parse(n.ate))) return null;
+    return n;
+  }
+  // Faixa no alto do resumo da oferta; a barra mostra quanto do período (de "inicio" até "ate") já passou
+  function natalHtml() {
+    var n = natal();
+    if (!n) return "";
+    var fim = Date.parse(n.ate), ini = Date.parse(n.inicio);
+    var dias = Math.floor((fim - Date.now()) / 86400000);
+    var pct = Math.max(6, Math.min(96, Math.round((Date.now() - ini) / (fim - ini) * 100))) || 50;
+    var falta = dias < 1 ? "Último dia!" : dias === 1 ? "Falta só 1 dia" : "Faltam " + dias + " dias";
+    return '<div class="qz-natal"><p class="qz-natal__tit">🎄 Oferta especial de Natal</p>' +
+      '<p class="qz-natal__ate">Até ' + n.dia + "</p>" +
+      '<div class="qz-natal__trilho" role="img" aria-label="' + falta + '"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="qz-natal__falta">⏳ ' + falta + "</p></div>";
+  }
+  // Pop-up para quem viu o preço e não clicou: depois de um tempo, ao voltar para a aba ou ao levar o mouse para fechar.
+  // Aparece uma vez por visita.
+  function bindNatal(root) {
+    var n = natal(), bloco = $(".qz-natal", root) && $(".qz-price", root);
+    if (!n || !bloco || !("IntersectionObserver" in window)) return;
+    var preco = (CFG[ofertaChave()] || {}).precoVista || "";
+    var viu = false, clicou = false, caixa = null;
+    $$("[data-checkout]", root).forEach(function (a) { a.addEventListener("click", function () { clicou = true; }); });
+
+    function fechar() { if (caixa) caixa.remove(); }
+    function parar() {
+      document.removeEventListener("visibilitychange", voltou);
+      document.removeEventListener("mouseout", saindo);
+    }
+    function mostrar() {
+      if (!root.isConnected) return parar();
+      if (caixa || clicou || !viu || document.hidden) return;
+      try {
+        if (sessionStorage.getItem("vg_natal_aviso")) return parar();
+        sessionStorage.setItem("vg_natal_aviso", "1");
+      } catch (e) { /* sem storage: vale o controle desta tela */ }
+      parar();
+      caixa = document.createElement("div");
+      caixa.className = "qz-aviso";
+      caixa.innerHTML = '<div class="qz-aviso__caixa" role="dialog" aria-modal="true" aria-labelledby="qz-aviso-tit">' +
+        '<button class="qz-aviso__x" type="button" data-fechar aria-label="Fechar">×</button>' +
+        '<p class="qz-aviso__selo">🎄 Preço de Natal</p>' +
+        '<h2 id="qz-aviso-tit">Antes de sair: esse valor é só até ' + n.dia + "</h2>" +
+        "<p>Hoje você leva tudo por <strong>" + preco + "</strong>. No dia " + n.diaDepois + " passa para <strong>" + n.precoDepois + "</strong>.</p>" +
+        checkoutCta("GARANTIR POR " + preco, "aviso_natal") +
+        '<button class="qz-aviso__nao" type="button" data-fechar>Agora não</button></div>';
+      document.body.appendChild(caixa);
+      $$("[data-fechar]", caixa).forEach(function (b) { b.addEventListener("click", fechar); });
+      caixa.addEventListener("click", function (e) { if (e.target === caixa) fechar(); });
+      var link = $("[data-checkout]", caixa);
+      bindCheckout(link);
+      link.addEventListener("click", fechar);
+      window.addEventListener("popstate", fechar, { once: true });
+    }
+    function voltou() { if (!document.hidden) setTimeout(mostrar, 600); }
+    function saindo(e) { if (!e.relatedTarget && e.clientY <= 0) mostrar(); }
+
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      viu = true;
+      setTimeout(mostrar, 25000);
+    }, { threshold: .6 });
+    io.observe(bloco);
+    document.addEventListener("visibilitychange", voltou);
+    document.addEventListener("mouseout", saindo);
+  }
+
+  // Bônus especiais: ficam escondidos até a pessoa rolar até eles
+  function bindBonusExtras(root) {
+    var items = $$(".qz-xb__extras:not(.qz-xb__extras--main) .qz-xb-extra", root);
+    if (!items.length || reduceMotion || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("is-hide"); e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { threshold: .35 });
+    items.forEach(function (li) { li.classList.add("is-hide"); io.observe(li); });
+  }
+
   function bindValueStack(root) {
     var items = $$(".qz-vs__item", root);
     if (!items.length) return;
@@ -787,9 +869,9 @@
       var chosen = state.answers[q.key];
       return '<section class="qz-screen">' +
         '<p class="qz-step">' + (D.stepLabel || "Pergunta") + " " + (i + 1) + " de " + Q.length + "</p>" +
+        (q.image ? '<div class="qz-media qz-media--topo">' + img(q.image, "", true) + "</div>" : "") +
         '<h1 class="qz-title">' + q.title + "</h1>" +
         (q.subtitle ? '<p class="qz-sub">' + q.subtitle + "</p>" : "") +
-        (q.image ? '<div class="qz-media qz-media--sm">' + img(q.image, "", true) + "</div>" : "") +
         (q.layout === "carousel" ? nichesHtml(q, chosen) : '<div class="qz-options">' +
         q.options.map(function (o, j) {
           return '<button class="qz-option' + (chosen === j ? " is-selected" : "") + '" type="button" data-answer="' + j + '" aria-pressed="' + (chosen === j) + '">' +
@@ -1030,6 +1112,7 @@
         bonusSectionHtml(s.bonusSection) +
 
         '<div class="qz-stack" id="qz-price">' +
+        (isMinor ? "" : natalHtml()) +
         (s.valueStack ? valueStackHtml(s.valueStack) :
           barraHtml(s.barra) +
           '<h2 class="qz-h2 qz-center">' + (blackAtiva() && s.black.stackTitle ? s.black.stackTitle : s.stackTitle) + "</h2>" +
@@ -1367,8 +1450,10 @@
     bindCountdown(root);
     bindBarra(root);
     bindValueStack(root);
+    bindBonusExtras(root);
 
     $$("[data-checkout]", root).forEach(function (a) { bindCheckout(a); });
+    bindNatal(root);
   }
 
   function bindCheckout(a) {
