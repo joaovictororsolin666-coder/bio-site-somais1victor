@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/editflow.css?v=15">
-  <link rel="preload" as="image" href="assets/img/editflow/vsl-fabrica-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/editflow.css?v=16">
+  <link rel="preload" as="image" href="assets/img/editflow/vsl-fabrica-v3-poster.webp" fetchpriority="high">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/editflow.js?v=6" defer></script>
+  <script src="assets/js/editflow.js?v=7" defer></script>
   <script src="assets/js/editflow-editor.js?v=4" defer></script>
   <script src="assets/js/editflow-pq.js" defer></script>
 </head>
@@ -41,10 +41,10 @@
     <p class="ef-sub ef-r">Transforme o seu Claude numa verdadeira máquina de vídeos, com ou sem rosto: <strong>roteiro, animações, legendas e som</strong>, tudo no piloto automático. Você só aprova.</p>
 
     <div class="ef-vsl ef-r">
-      <video id="ef-vsl" src="assets/img/editflow/vsl-fabrica.mp4?v=2" poster="assets/img/editflow/vsl-fabrica-poster.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação da Fábrica de Reels"></video>
+      <video id="ef-vsl" src="assets/img/editflow/vsl-fabrica-v3.mp4?v=1" poster="assets/img/editflow/vsl-fabrica-v3-poster.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de apresentação da Fábrica de Reels"></video>
       <button class="ef-som" id="ef-som" type="button">🔊 Toque para ouvir</button>
     </div>
-    <p class="ef-vsl__nota ef-r">ninguém na câmera · feito 100% pela Fábrica de Reels</p>
+    <p class="ef-vsl__nota ef-r">feito 100% pela Fábrica de Reels · com ou sem rosto</p>
 
     <a class="ef-btn ef-r" href="#oferta">QUERO A FÁBRICA DE REELS <span aria-hidden="true">→</span></a>
 
@@ -183,6 +183,24 @@
       </article>
     </section>
 
+    <!-- ─────────── Aparecendo ou não (clipes da VSL 3) ─────────── -->
+    <section class="ef-sec ef-clipes">
+      <p class="ef-eyebrow ef-r">APARECENDO OU NÃO</p>
+      <h2 class="ef-h2 ef-r">Com o seu rosto ou <i class="ef-ital">sem aparecer</i>.<br><b>A IA edita.</b></h2>
+      <div class="ef-clipes__grade">
+        <article class="ef-clipe ef-r">
+          <div class="ef-clipe__tela"><video class="ef-clipe__v" data-src="assets/img/editflow/fr-aparece.mp4?v=1" poster="assets/img/editflow/fr-aparece.webp?v=1" muted loop playsinline preload="none" aria-label="Antes e depois: gravação bruta e o vídeo editado pela Fábrica de Reels"></video></div>
+          <h3>Você grava. Ela edita.</h3>
+          <p>Manda a gravação do jeito que saiu: ela tira silêncios e erros, dá zoom nas partes fortes e põe legenda palavra por palavra.</p>
+        </article>
+        <article class="ef-clipe ef-r">
+          <div class="ef-clipe__tela"><video class="ef-clipe__v" data-src="assets/img/editflow/fr-sem-rosto.mp4?v=1" poster="assets/img/editflow/fr-sem-rosto.webp?v=1" muted loop playsinline preload="none" aria-label="Vídeos animados feitos com a Fábrica de Reels e um perfil temático de exemplo"></video></div>
+          <h3>Não quer aparecer? Tudo bem.</h3>
+          <p>Você dá o assunto e o Claude cria o roteiro, a animação, a legenda e os efeitos. Dá até pra montar um perfil temático só com vídeo de IA.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- ─────────── Faixa branca: a saída é uma só ─────────── -->
     <section class="ef-branca">
       <div class="ef-branca__bloco ef-r">
@@ -196,6 +214,7 @@
     <section class="ef-sec ef-sec--larga">
       <h2 class="ef-h2 ef-r"><b>Estilos de sobra.</b> Todos com a <i class="ef-ital">sua</i> marca.</h2>
       <p class="ef-centro ef-suave ef-r">Com ou sem rosto: 3D, personagens, gráficos e legenda palavra por palavra. Sua cor, sua fonte e seu @ salvos uma vez e usados em todo vídeo.</p>
+      <div class="ef-clipe ef-clipe--solo ef-r"><div class="ef-clipe__tela"><video class="ef-clipe__v" data-src="assets/img/editflow/fr-estilos.mp4?v=1" poster="assets/img/editflow/fr-estilos.webp?v=1" muted loop playsinline preload="none" aria-label="Os 12 estilos de edição da Fábrica de Reels, um por um"></video></div></div>
       <div class="ef-carrossel-box">
         <div class="ef-carrossel" id="ef-carrossel" aria-label="Exemplos de estilos de vídeo. Arraste para ver mais.">
           <div class="ef-trilho" id="ef-trilho">

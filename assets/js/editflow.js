@@ -577,4 +577,20 @@
       precos.forEach(function (p) { p.hidden = p.dataset.mostra !== b.dataset.pag; });
     });
   });
+
+  // Clipes da VSL 3: carregam e tocam só quando aparecem na tela
+  var clipes = document.querySelectorAll(".ef-clipe__v");
+  if (clipes.length) {
+    var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var olho = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.getAttribute("data-src");
+          if (!reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: "200px 0px" }) : null;
+    clipes.forEach(function (v) { if (olho) olho.observe(v); else v.src = v.getAttribute("data-src"); });
+  }
 })();
